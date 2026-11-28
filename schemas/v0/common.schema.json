@@ -14,6 +14,15 @@
       "type": "string",
       "pattern": "^[a-z][a-z0-9_]*$"
     },
+    "scribe_id": {
+      "description": "A Scribe: scribe_ and the first 12 hex digits of its character id (of its session id in training).",
+      "type": "string",
+      "pattern": "^scribe_[0-9a-f]{12}$"
+    },
+    "group_status": {
+      "description": "present: on the map, waiting; in_rift: someone is fighting it in a Rift there.",
+      "enum": ["present", "in_rift"]
+    },
     "text_key": {
       "description": "Catalog key, e.g. creature.formless_wanderer.name.",
       "type": "string",
@@ -78,9 +87,10 @@
           "description": "Stepping on it takes the Scribe to the map to.",
           "properties": { "id": { "$ref": "#/$defs/id" }, "kind": { "const": "passage" }, "at": { "$ref": "#/$defs/tile" },
                           "to": { "$ref": "#/$defs/named" } } },
-        { "type": "object", "additionalProperties": false, "required": ["id", "kind", "at", "encounter", "tags"],
+        { "type": "object", "additionalProperties": false, "required": ["id", "kind", "at", "status", "encounter", "tags"],
           "properties": {
             "id": { "$ref": "#/$defs/id" }, "kind": { "const": "group" }, "at": { "$ref": "#/$defs/tile" },
+            "status": { "$ref": "#/$defs/group_status" },
             "encounter": {
               "type": "object", "additionalProperties": false, "required": ["id", "name_key", "level"],
               "properties": { "id": { "$ref": "#/$defs/id" }, "name_key": { "$ref": "#/$defs/text_key" },

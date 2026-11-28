@@ -186,7 +186,7 @@
   },
   "world": {
     "tick_ms": 250,
-    "vision_radius": 6,
+    "vision_radius": 6, "group_respawn_seconds": 300, "group_heal_seconds": 120,
     "starting_map": "first_clearing",
     "terrains": {
       "ground": {

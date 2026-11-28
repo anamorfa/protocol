@@ -163,7 +163,7 @@ Every message is in the envelope (`envelope`, `client-message`, `server-message`
 The connection stays alive only while the player's access does. Before the access token expires,
 refresh it and send the new one:
 
-    { "api_v": "0.6", "type": "reauth", "payload": { "access_token": "<new token>" } }
+    { "api_v": "0.7", "type": "reauth", "payload": { "access_token": "<new token>" } }
 
 There is no reply when it is accepted. The token must belong to the same player and client and carry
 `play`. If it does not, or if the access expires first (for example because the player revoked the
@@ -224,14 +224,47 @@ Only Scribes' turns have a clock; enemy turns resolve at once.
   the fight also holds `rift_ended` (`won`: the group is gone and the reward is given; `lost`: a
   `respawned` event follows at the bound Anchor, with full hp and Ink, and the group heals; `fled`:
   the group stays, wounded), and the Scribe is back on the map.
+- **Groups are shared.** A map's groups are the same for every Scribe on it. A group in sight carries
+  its `status`: `present`, or `in_rift` while someone fights it (only they can enter; asking for help
+  comes later). When another Scribe opens a Rift with a group you see, or a group you see comes back
+  or heals, you get `group_changed {group, status}`. A group someone beat leaves everyone's sight
+  (`entity_lost`); `rift_ended` on a win says when it comes back (`respawn_at`), for everyone,
+  whole. After a flight the group keeps its wounds for everyone, and heals by itself if nobody
+  fights it for a while (`world.group_heal_seconds` in `GET /rules`).
 - World rejections (`reason_key`): `action.rejected.unknown_tile`, `blocked`, `unreachable`,
   `already_there`, `not_moving`, `no_anchor`, `unknown_group`, `not_adjacent`, `in_rift`,
   `not_in_rift`; `leave_rift` away from the rear gives `action.rejected.not_at_rear`.
 
+## Other Scribes
+
+Every Scribe on the map is real, and you see the others exactly as you see groups: within the
+vision radius, with line of sight. Scribes never block each other: several may stand on one tile.
+
+- Your own Scribe's id is in `world.scribe.id` and `turn.actor`, as `scribe_` and twelve hex digits.
+  Use it as `actor_id`; never assume `scribe_1`.
+- The snapshot lists the others in sight in `world.others`: each with `entity`, `name`, `at`,
+  `facing` and the hands of its active set (`main_hand`, `off_hand`: essence and form), for its look.
+  Their hp and Ink are never sent.
+- Changes come in `presence` messages, at most one per tick:
+
+  ```json
+  { "api_v": "0.7", "type": "presence", "payload": {
+      "seen":  [ { "entity": "scribe_0b44e1d9a2f3", "name": "Ilúria", "at": [12, 7], "facing": "s",
+                   "main_hand": { "essence": "cut", "form": "polearm" }, "off_hand": null } ],
+      "moved": [ { "entity": "scribe_51aa09c2bb10", "at": [13, 7], "facing": "e" } ],
+      "lost":  [ "scribe_7d01aa44c3b2" ] } }
+  ```
+
+  `seen` came into sight, `moved` changed tile while in sight, `lost` left sight or the map: forget it.
+- **`presence` has no `seq`.** It is not part of your session's log, is never stored, and is never
+  replayed: where others stand only matters now. Do not count it when you keep the highest `seq`.
+  After a reconnection with `since`, the replay ends with one `presence` holding everyone in sight
+  (all in `seen`); without `since`, the snapshot's `world.others` does.
+
 ## Versions
 
 Every message carries `api_v` (`MAJOR.MINOR`). While the major is 0, a different minor version is
-incompatible: a server on 0.6 answers `message.unsupported_version` to a client on 0.5, and the
+incompatible: a server on 0.7 answers `message.unsupported_version` to a client on 0.6, and the
 other way round.
 
 ## 6. Reconnect

@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://anamorfa.github.io/protocol/schemas/v0/presence.schema.json",
+  "title": "Presence",
+  "description": "What changed among the other Scribes the player sees, since the last presence: seen came into sight (with what the client needs to draw them), moved changed tile, lost left sight or the map. Sent at most once per tick. The snapshot, and the end of a replay, carry everyone in sight.",
+  "type": "object",
+  "required": [
+    "seen",
+    "moved",
+    "lost"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "seen": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/other"
+      }
+    },
+    "moved": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "entity",
+          "at",
+          "facing"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "entity": {
+            "$ref": "common.schema.json#/$defs/scribe_id"
+          },
+          "at": {
+            "$ref": "common.schema.json#/$defs/tile"
+          },
+          "facing": {
+            "$ref": "common.schema.json#/$defs/facing"
+          }
+        }
+      }
+    },
+    "lost": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/scribe_id"
+      }
+    }
+  },
+  "$defs": {
+    "other": {
+      "description": "Another Scribe: who it is, where, and the hands of its active set, for its look. Never its hp nor its Ink.",
+      "type": "object",
+      "required": [
+        "entity",
+        "name",
+        "at",
+        "facing",
+        "main_hand",
+        "off_hand"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "entity": {
+          "$ref": "common.schema.json#/$defs/scribe_id"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "at": {
+          "$ref": "common.schema.json#/$defs/tile"
+        },
+        "facing": {
+          "$ref": "common.schema.json#/$defs/facing"
+        },
+        "main_hand": {
+          "$ref": "#/$defs/hand"
+        },
+        "off_hand": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/hand"
+            }
+          ]
+        }
+      }
+    },
+    "hand": {
+      "type": "object",
+      "required": [
+        "essence",
+        "form"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "essence": {
+          "$ref": "common.schema.json#/$defs/essence"
+        },
+        "form": {
+          "$ref": "common.schema.json#/$defs/form"
+        }
+      }
+    }
+  }
+}
