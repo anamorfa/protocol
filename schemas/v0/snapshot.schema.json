@@ -36,7 +36,7 @@
   "$defs": {
     "world": {
       "type": "object",
-      "required": ["map", "scribe", "bound_anchor", "tiles", "entities", "path"],
+      "required": ["map", "scribe", "bound_anchor", "tiles", "entities", "path", "others"],
       "properties": {
         "map": { "$ref": "common.schema.json#/$defs/map_ref" },
         "scribe": { "$ref": "#/$defs/walker" },
@@ -46,7 +46,9 @@
         "entities": { "description": "The Anchors, passages and groups in sight.", "type": "array",
                       "items": { "$ref": "common.schema.json#/$defs/world_entity" } },
         "path": { "description": "The steps still to walk; empty when standing still.", "type": "array",
-                  "items": { "$ref": "common.schema.json#/$defs/tile" } }
+                  "items": { "$ref": "common.schema.json#/$defs/tile" } },
+        "others": { "description": "The other Scribes in sight now. Later changes come in presence messages.",
+                    "type": "array", "items": { "$ref": "presence.schema.json#/$defs/other" } }
       },
       "additionalProperties": false
     },
@@ -56,7 +58,7 @@
       "required": ["id", "player_name", "at", "facing", "hp", "max_hp", "ink", "max_ink", "attack_bonus", "defense",
                    "sets", "active_set"],
       "properties": {
-        "id": { "$ref": "common.schema.json#/$defs/id" },
+        "id": { "$ref": "common.schema.json#/$defs/scribe_id" },
         "player_name": { "type": "string", "minLength": 1 },
         "at": { "$ref": "common.schema.json#/$defs/tile" },
         "facing": { "$ref": "common.schema.json#/$defs/facing" },
@@ -93,7 +95,7 @@
       "required": ["id", "kind", "player_name", "side", "line", "hp", "max_hp", "ink", "max_ink",
                    "attack_bonus", "defense", "sets", "active_set"],
       "properties": {
-        "id": { "$ref": "common.schema.json#/$defs/id" },
+        "id": { "$ref": "common.schema.json#/$defs/scribe_id" },
         "kind": { "const": "scribe" },
         "player_name": { "type": "string", "minLength": 1 },
         "side": { "$ref": "common.schema.json#/$defs/side" },

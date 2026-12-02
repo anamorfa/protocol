@@ -1,31 +1,31 @@
 {
-  "api_v": "0.6",
+  "api_v": "0.7",
   "type": "event",
   "seq": 31,
   "payload": {
     "events": [
       {
         "e": "turn_timed_out",
-        "entity": "scribe_1",
+        "entity": "scribe_7c9e66797425",
         "missed": 1
       },
       {
         "e": "turn_ended",
-        "entity": "scribe_1"
+        "entity": "scribe_7c9e66797425"
       },
       {
         "e": "turn_started",
-        "entity": "scribe_1"
+        "entity": "scribe_7c9e66797425"
       }
     ],
     "turn": {
-      "actor": "scribe_1",
+      "actor": "scribe_7c9e66797425",
       "time_left_ms": 30000,
       "reserve_left_ms": 0,
       "available_actions": [
         {
           "action": "end_turn",
-          "actor_id": "scribe_1",
+          "actor_id": "scribe_7c9e66797425",
           "params": {}
         }
       ]

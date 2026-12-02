@@ -1,5 +1,5 @@
 {
-  "api_v": "0.6",
+  "api_v": "0.7",
   "type": "snapshot",
   "seq": 20,
   "payload": {
@@ -17,7 +17,7 @@
         "height": 16
       },
       "scribe": {
-        "id": "scribe_1",
+        "id": "scribe_7c9e66797425",
         "player_name": "Ronald",
         "at": [
           11,
@@ -67,7 +67,7 @@
       "winner": null,
       "participants": [
         {
-          "id": "scribe_1",
+          "id": "scribe_7c9e66797425",
           "kind": "scribe",
           "player_name": "Ronald",
           "side": "scribes",
@@ -114,11 +114,11 @@
       ]
     },
     "turn": {
-      "actor": "scribe_1",
+      "actor": "scribe_7c9e66797425",
       "available_actions": [
         {
           "action": "leave_rift",
-          "actor_id": "scribe_1",
+          "actor_id": "scribe_7c9e66797425",
           "params": {},
           "cost": {
             "uses": "action"
@@ -126,7 +126,7 @@
         },
         {
           "action": "end_turn",
-          "actor_id": "scribe_1",
+          "actor_id": "scribe_7c9e66797425",
           "params": {}
         }
       ]

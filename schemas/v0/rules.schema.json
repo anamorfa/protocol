@@ -61,10 +61,12 @@
     "world": {
       "description": "What clients need to draw the world: terrain, maps and the pace of a walk.",
       "type": "object", "additionalProperties": false,
-      "required": ["tick_ms", "vision_radius", "starting_map", "terrains", "maps"],
+      "required": ["tick_ms", "vision_radius", "group_respawn_seconds", "group_heal_seconds", "starting_map", "terrains", "maps"],
       "properties": {
         "tick_ms": { "description": "Milliseconds between two steps of a walking Scribe.", "type": "integer", "minimum": 1 },
         "vision_radius": { "description": "How far a Scribe sees, in steps.", "type": "integer", "minimum": 1 },
+        "group_respawn_seconds": { "description": "How long a beaten group stays away, unless its map says otherwise.", "type": "integer", "minimum": 1 },
+        "group_heal_seconds": { "description": "How long a wounded group nobody fights takes to heal.", "type": "integer", "minimum": 1 },
         "starting_map": { "$ref": "common.schema.json#/$defs/id" },
         "terrains": {
           "type": "object",

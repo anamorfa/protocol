@@ -1,5 +1,5 @@
 {
-  "api_v": "0.6",
+  "api_v": "0.7",
   "type": "event",
   "seq": 24,
   "request_id": "c-14",
@@ -7,7 +7,7 @@
     "events": [
       {
         "e": "fled",
-        "entity": "scribe_1"
+        "entity": "scribe_7c9e66797425"
       },
       {
         "e": "combat_ended",
@@ -21,11 +21,11 @@
       }
     ],
     "turn": {
-      "actor": "scribe_1",
+      "actor": "scribe_7c9e66797425",
       "available_actions": [
         {
           "action": "move_to",
-          "actor_id": "scribe_1",
+          "actor_id": "scribe_7c9e66797425",
           "params": {},
           "open_params": [
             "x",
@@ -38,7 +38,7 @@
         },
         {
           "action": "enter_rift",
-          "actor_id": "scribe_1",
+          "actor_id": "scribe_7c9e66797425",
           "params": {
             "group_id": "group_trial"
           }

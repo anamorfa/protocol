@@ -23,7 +23,9 @@ This repository holds the contract between the server and any client:
 
 ## Status
 
-Protocol 0.6 — persistence: characters that outlive sessions (`/characters`), one open session per
+Protocol 0.7 — the shared world: other Scribes on the map in unnumbered `presence` messages,
+unique Scribe ids, and groups shared by every Scribe on a map (`status`, `group_changed`, respawn and
+heal). On top of 0.6, persistence: characters that outlive sessions (`/characters`), one open session per
 account, answers sent once stored, a turn clock in fights (`turn_timed_out`, `removed`), and content
 that retires definitions (`content_converted`). On top of 0.5, accounts: OIDC sign-in with PKCE,
 scopes and `reauth`. And 0.4, the world:

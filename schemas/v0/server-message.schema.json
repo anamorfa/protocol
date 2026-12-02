@@ -9,6 +9,7 @@
     { "$ref": "#/$defs/action_rejected" },
     { "$ref": "#/$defs/event" },
     { "$ref": "#/$defs/snapshot" },
+    { "$ref": "#/$defs/presence" },
     { "$ref": "#/$defs/error" }
   ],
   "$defs": {
@@ -68,6 +69,17 @@
         "type": { "const": "snapshot" },
         "seq": { "type": "integer", "minimum": 1 },
         "payload": { "$ref": "snapshot.schema.json" }
+      },
+      "additionalProperties": false
+    },
+    "presence": {
+      "description": "Other Scribes that came into sight, moved, or left it. No seq: it is not part of the session's log and is never replayed.",
+      "type": "object",
+      "required": ["api_v", "type", "payload"],
+      "properties": {
+        "api_v": { "$ref": "#/$defs/api_v" },
+        "type": { "const": "presence" },
+        "payload": { "$ref": "presence.schema.json" }
       },
       "additionalProperties": false
     },
