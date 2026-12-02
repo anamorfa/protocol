@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://anamorfa.github.io/protocol/schemas/v0/rift-view.schema.json",
+  "title": "Rift view",
+  "description": "What a spectator sees of a Rift, as it happens, with no delay. full: the whole fight (the first message, and again after reconnecting); events: what just happened, with whose turn it is now; end: watching ended (ended: the fight is over; stopped: the spectator asked; left: it walked, entered a Rift or its session closed). A spectator never has actions here.",
+  "type": "object",
+  "required": ["group", "kind"],
+  "properties": {
+    "group": { "$ref": "common.schema.json#/$defs/id" },
+    "kind": { "enum": ["full", "events", "end"] },
+    "rift": { "$ref": "snapshot.schema.json#/$defs/rift" },
+    "events": { "type": "array", "items": { "$ref": "event.schema.json" }, "minItems": 1 },
+    "turn": { "$ref": "#/$defs/turn" },
+    "reason": { "enum": ["ended", "stopped", "left"] }
+  },
+  "additionalProperties": false,
+  "allOf": [
+    { "if": { "properties": { "kind": { "const": "full" } }, "required": ["kind"] },
+      "then": { "required": ["rift", "turn"], "properties": { "rift": true, "turn": true, "events": false, "reason": false } } },
+    { "if": { "properties": { "kind": { "const": "events" } }, "required": ["kind"] },
+      "then": { "required": ["events", "turn"], "properties": { "events": true, "turn": true, "rift": false, "reason": false } } },
+    { "if": { "properties": { "kind": { "const": "end" } }, "required": ["kind"] },
+      "then": { "required": ["reason"], "properties": { "reason": true, "rift": false, "events": false, "turn": false } } }
+  ],
+  "$defs": {
+    "turn": {
+      "description": "Whose turn it is in the fight; null once it is over. A Scribe's turn carries its clock.",
+      "type": "object",
+      "required": ["actor"],
+      "properties": {
+        "actor": { "type": ["string", "null"], "pattern": "^[a-z][a-z0-9_]*$" },
+        "time_left_ms": { "type": "integer", "minimum": 0 },
+        "reserve_left_ms": { "type": "integer", "minimum": 0 }
+      },
+      "additionalProperties": false
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "api_v": "0.8",
+  "type": "rift_view",
+  "payload": {
+    "group": "group_first_steps",
+    "kind": "end",
+    "reason": "left",
+    "events": [
+      {
+        "e": "turn_ended",
+        "entity": "scribe_7c9e66797425"
+      }
+    ]
+  }
+}

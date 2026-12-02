@@ -20,8 +20,12 @@
       "pattern": "^scribe_[0-9a-f]{12}$"
     },
     "group_status": {
-      "description": "present: on the map, waiting; in_rift: someone is fighting it in a Rift there.",
-      "enum": ["present", "in_rift"]
+      "description": "present: on the map, waiting; in_rift: someone is fighting it in a Rift there; asking_help: a Rift there asks for help, and a Scribe beside it may enter while slots are free.",
+      "enum": ["present", "in_rift", "asking_help"]
+    },
+    "slots": {
+      "description": "Free places in a Rift that asks for help.",
+      "type": "integer", "minimum": 1
     },
     "text_key": {
       "description": "Catalog key, e.g. creature.formless_wanderer.name.",
@@ -88,9 +92,14 @@
           "properties": { "id": { "$ref": "#/$defs/id" }, "kind": { "const": "passage" }, "at": { "$ref": "#/$defs/tile" },
                           "to": { "$ref": "#/$defs/named" } } },
         { "type": "object", "additionalProperties": false, "required": ["id", "kind", "at", "status", "encounter", "tags"],
+          "description": "slots comes with asking_help, and only then.",
+          "if": { "properties": { "status": { "const": "asking_help" } }, "required": ["status"] },
+          "then": { "required": ["slots"], "properties": { "slots": true } },
+          "else": { "properties": { "slots": false } },
           "properties": {
             "id": { "$ref": "#/$defs/id" }, "kind": { "const": "group" }, "at": { "$ref": "#/$defs/tile" },
             "status": { "$ref": "#/$defs/group_status" },
+            "slots": { "$ref": "#/$defs/slots" },
             "encounter": {
               "type": "object", "additionalProperties": false, "required": ["id", "name_key", "level"],
               "properties": { "id": { "$ref": "#/$defs/id" }, "name_key": { "$ref": "#/$defs/text_key" },

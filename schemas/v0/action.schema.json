@@ -11,7 +11,8 @@
       "type": "object",
       "required": ["action", "actor_id", "params"],
       "properties": {
-        "action": { "enum": ["attack", "reshape", "fix", "move", "end_turn", "leave_rift", "move_to", "stop", "rest", "enter_rift"] },
+        "action": { "enum": ["attack", "reshape", "fix", "move", "end_turn", "leave_rift", "move_to", "stop", "rest", "enter_rift",
+                              "ask_help", "cancel_help", "watch_rift", "stop_watching"] },
         "actor_id": { "$ref": "common.schema.json#/$defs/id" },
         "params": { "type": "object" }
       },
@@ -25,7 +26,11 @@
         { "type": "object", "properties": { "action": { "const": "move_to" }, "params": { "$ref": "#/$defs/move_to_params" } } },
         { "type": "object", "properties": { "action": { "const": "stop" }, "params": { "$ref": "#/$defs/no_params" } } },
         { "type": "object", "properties": { "action": { "const": "rest" }, "params": { "$ref": "#/$defs/no_params" } } },
-        { "type": "object", "properties": { "action": { "const": "enter_rift" }, "params": { "$ref": "#/$defs/enter_rift_params" } } }
+        { "type": "object", "properties": { "action": { "const": "enter_rift" }, "params": { "$ref": "#/$defs/enter_rift_params" } } },
+        { "type": "object", "properties": { "action": { "const": "ask_help" }, "params": { "$ref": "#/$defs/no_params" } } },
+        { "type": "object", "properties": { "action": { "const": "cancel_help" }, "params": { "$ref": "#/$defs/no_params" } } },
+        { "type": "object", "properties": { "action": { "const": "watch_rift" }, "params": { "$ref": "#/$defs/watch_rift_params" } } },
+        { "type": "object", "properties": { "action": { "const": "stop_watching" }, "params": { "$ref": "#/$defs/no_params" } } }
       ]
     },
     "attack_params": {
@@ -61,8 +66,15 @@
       "properties": { "x": { "type": "integer", "minimum": 0 }, "y": { "type": "integer", "minimum": 0 } },
       "additionalProperties": false
     },
+    "watch_rift_params": {
+      "description": "Watch the Rift with this group, which stands next to the Scribe.",
+      "type": "object",
+      "required": ["group_id"],
+      "properties": { "group_id": { "$ref": "common.schema.json#/$defs/id" } },
+      "additionalProperties": false
+    },
     "enter_rift_params": {
-      "description": "Open a Rift with this group, which stands next to the Scribe.",
+      "description": "Open a Rift with this group, which stands next to the Scribe, or enter its Rift when it asks for help.",
       "type": "object",
       "required": ["group_id"],
       "properties": { "group_id": { "$ref": "common.schema.json#/$defs/id" } },

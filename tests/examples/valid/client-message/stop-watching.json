@@ -1,0 +1,10 @@
+{
+  "api_v": "0.8",
+  "type": "action",
+  "request_id": "r-stop-watching",
+  "payload": {
+    "action": "stop_watching",
+    "actor_id": "scribe_0b44e1d9a2f3",
+    "params": {}
+  }
+}

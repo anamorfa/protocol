@@ -1,0 +1,21 @@
+{
+  "api_v": "0.8",
+  "type": "rift_view",
+  "payload": {
+    "group": "group_first_steps",
+    "kind": "events",
+    "events": [
+      {
+        "e": "turn_ended",
+        "entity": "scribe_7c9e66797425"
+      },
+      {
+        "e": "turn_started",
+        "entity": "formless_1"
+      }
+    ],
+    "turn": {
+      "actor": "formless_1"
+    }
+  }
+}

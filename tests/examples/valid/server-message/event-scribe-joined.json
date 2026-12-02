@@ -1,0 +1,62 @@
+{
+  "api_v": "0.8",
+  "type": "event",
+  "seq": 22,
+  "payload": {
+    "events": [
+      {
+        "e": "scribe_joined",
+        "entity": "scribe_0b44e1d9a2f3",
+        "name": "Ilúria",
+        "d20": 14,
+        "total": 16,
+        "line": "rear",
+        "plays_from_round": 3,
+        "participant": {
+          "id": "scribe_0b44e1d9a2f3",
+          "kind": "scribe",
+          "player_name": "Ilúria",
+          "side": "scribes",
+          "line": "rear",
+          "hp": 20,
+          "max_hp": 20,
+          "ink": 6,
+          "max_ink": 6,
+          "attack_bonus": 4,
+          "defense": 13,
+          "sets": [
+            {
+              "main_hand": {
+                "essence": "cut",
+                "form": "polearm",
+                "grip": "two_hands"
+              }
+            }
+          ],
+          "active_set": 0
+        }
+      },
+      {
+        "e": "help_cancelled",
+        "entity": "scribe_7c9e66797425"
+      }
+    ],
+    "turn": {
+      "actor": "scribe_7c9e66797425",
+      "time_left_ms": 28000,
+      "reserve_left_ms": 60000,
+      "available_actions": [
+        {
+          "action": "cancel_help",
+          "actor_id": "scribe_7c9e66797425",
+          "params": {}
+        },
+        {
+          "action": "end_turn",
+          "actor_id": "scribe_7c9e66797425",
+          "params": {}
+        }
+      ]
+    }
+  }
+}

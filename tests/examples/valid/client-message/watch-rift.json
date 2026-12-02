@@ -1,0 +1,12 @@
+{
+  "api_v": "0.8",
+  "type": "action",
+  "request_id": "r-watch-rift",
+  "payload": {
+    "action": "watch_rift",
+    "actor_id": "scribe_0b44e1d9a2f3",
+    "params": {
+      "group_id": "group_first_steps"
+    }
+  }
+}
