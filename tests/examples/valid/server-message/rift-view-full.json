@@ -1,0 +1,47 @@
+{
+  "api_v": "0.8",
+  "type": "rift_view",
+  "payload": {
+    "group": "group_first_steps",
+    "kind": "full",
+    "rift": {
+      "group": "group_trial",
+      "encounter": {
+        "id": "rift_trial",
+        "name_key": "encounter.rift_trial.name"
+      },
+      "round": 2,
+      "winner": null,
+      "participants": [
+        {
+          "id": "scribe_7c9e66797425",
+          "kind": "scribe",
+          "player_name": "Ronald",
+          "side": "scribes",
+          "line": "rear",
+          "hp": 14,
+          "max_hp": 20,
+          "ink": 4,
+          "max_ink": 6,
+          "attack_bonus": 4,
+          "defense": 13,
+          "sets": [
+            {
+              "main_hand": {
+                "essence": "pierce",
+                "form": "projectile",
+                "grip": "two_hands"
+              }
+            }
+          ],
+          "active_set": 0
+        }
+      ]
+    },
+    "turn": {
+      "actor": "scribe_7c9e66797425",
+      "time_left_ms": 21000,
+      "reserve_left_ms": 60000
+    }
+  }
+}

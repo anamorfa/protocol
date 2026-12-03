@@ -1,0 +1,18 @@
+{
+  "api_v": "0.8",
+  "type": "event",
+  "seq": 15,
+  "payload": {
+    "events": [
+      {
+        "e": "group_changed",
+        "group": "group_first_steps",
+        "status": "asking_help"
+      }
+    ],
+    "turn": {
+      "actor": "scribe_0b44e1d9a2f3",
+      "available_actions": []
+    }
+  }
+}

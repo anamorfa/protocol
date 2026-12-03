@@ -1,4 +1,4 @@
-{ "api_v": "0.7", "type": "event", "seq": 12, "request_id": "c-5",
+{ "api_v": "0.8", "type": "event", "seq": 12, "request_id": "c-5",
   "payload": {
     "events": [ { "e": "path_planned", "entity": "scribe_7c9e66797425", "path": [ [5, 4], [6, 5] ] } ],
     "turn": { "actor": "scribe_7c9e66797425", "available_actions": [

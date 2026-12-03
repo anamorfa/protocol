@@ -1,4 +1,4 @@
-{ "api_v": "0.7", "type": "snapshot", "seq": 1,
+{ "api_v": "0.8", "type": "snapshot", "seq": 1,
   "payload": {
     "session_id": "s-7f3a91c2", "character_id": null, "mode": "rift", "world": null,
     "rift": {

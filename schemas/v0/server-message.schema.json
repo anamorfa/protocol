@@ -10,6 +10,7 @@
     { "$ref": "#/$defs/event" },
     { "$ref": "#/$defs/snapshot" },
     { "$ref": "#/$defs/presence" },
+    { "$ref": "#/$defs/rift_view" },
     { "$ref": "#/$defs/error" }
   ],
   "$defs": {
@@ -80,6 +81,17 @@
         "api_v": { "$ref": "#/$defs/api_v" },
         "type": { "const": "presence" },
         "payload": { "$ref": "presence.schema.json" }
+      },
+      "additionalProperties": false
+    },
+    "rift_view": {
+      "description": "The fight of a Rift the player watches. No seq: it is not part of the session's log and is never replayed; after reconnecting, a spectator gets the whole fight again.",
+      "type": "object",
+      "required": ["api_v", "type", "payload"],
+      "properties": {
+        "api_v": { "$ref": "#/$defs/api_v" },
+        "type": { "const": "rift_view" },
+        "payload": { "$ref": "rift-view.schema.json" }
       },
       "additionalProperties": false
     },

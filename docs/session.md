@@ -163,7 +163,7 @@ Every message is in the envelope (`envelope`, `client-message`, `server-message`
 The connection stays alive only while the player's access does. Before the access token expires,
 refresh it and send the new one:
 
-    { "api_v": "0.7", "type": "reauth", "payload": { "access_token": "<new token>" } }
+    { "api_v": "0.8", "type": "reauth", "payload": { "access_token": "<new token>" } }
 
 There is no reply when it is accepted. The token must belong to the same player and client and carry
 `play`. If it does not, or if the access expires first (for example because the player revoked the
@@ -225,15 +225,15 @@ Only Scribes' turns have a clock; enemy turns resolve at once.
   `respawned` event follows at the bound Anchor, with full hp and Ink, and the group heals; `fled`:
   the group stays, wounded), and the Scribe is back on the map.
 - **Groups are shared.** A map's groups are the same for every Scribe on it. A group in sight carries
-  its `status`: `present`, or `in_rift` while someone fights it (only they can enter; asking for help
-  comes later). When another Scribe opens a Rift with a group you see, or a group you see comes back
+  its `status`: `present`, `in_rift` while someone fights it, or `asking_help` (with `slots`) while
+  its Rift asks for help (see "Rifts with several Scribes"). When another Scribe opens a Rift with a group you see, or a group you see comes back
   or heals, you get `group_changed {group, status}`. A group someone beat leaves everyone's sight
   (`entity_lost`); `rift_ended` on a win says when it comes back (`respawn_at`), for everyone,
   whole. After a flight the group keeps its wounds for everyone, and heals by itself if nobody
   fights it for a while (`world.group_heal_seconds` in `GET /rules`).
 - World rejections (`reason_key`): `action.rejected.unknown_tile`, `blocked`, `unreachable`,
   `already_there`, `not_moving`, `no_anchor`, `unknown_group`, `not_adjacent`, `in_rift`,
-  `not_in_rift`; `leave_rift` away from the rear gives `action.rejected.not_at_rear`.
+  `not_in_rift`, `rift_closed`, `rift_full`, `no_rift`, `spectators_full`, `help_not_yours`; `leave_rift` away from the rear gives `action.rejected.not_at_rear`.
 
 ## Other Scribes
 
@@ -248,7 +248,7 @@ vision radius, with line of sight. Scribes never block each other: several may s
 - Changes come in `presence` messages, at most one per tick:
 
   ```json
-  { "api_v": "0.7", "type": "presence", "payload": {
+  { "api_v": "0.8", "type": "presence", "payload": {
       "seen":  [ { "entity": "scribe_0b44e1d9a2f3", "name": "Ilúria", "at": [12, 7], "facing": "s",
                    "main_hand": { "essence": "cut", "form": "polearm" }, "off_hand": null } ],
       "moved": [ { "entity": "scribe_51aa09c2bb10", "at": [13, 7], "facing": "e" } ],
@@ -261,10 +261,51 @@ vision radius, with line of sight. Scribes never block each other: several may s
   After a reconnection with `since`, the replay ends with one `presence` holding everyone in sight
   (all in `seen`); without `since`, the snapshot's `world.others` does.
 
+## Rifts with several Scribes
+
+Up to `rift_max_scribes` (`GET /rules`) Scribes fight in one Rift. Nobody enters a Rift uninvited:
+someone inside asks for help.
+
+- **Asking for help.** Any Scribe in the Rift, standing or down, may send `ask_help` at any time (not
+  only on its turn; it costs nothing). Everyone in the Rift gets `help_asked {entity, slots}`; those
+  who see the group get `group_changed` with `status: "asking_help"` and `slots`, the free places.
+  The request is the asker's: only that Scribe may send `cancel_help` (`help_cancelled`; the group is
+  `in_rift` again); another gets `action.rejected.help_not_yours`. The request also ends with the
+  fight, when the slots run out, and when the Scribe who asked leaves the Rift (`help_cancelled`).
+  `available_actions` offers `ask_help` while nobody asks, and `cancel_help` to the asker.
+- **Joining.** Beside a group `asking_help`, `enter_rift` lets you in. Without a request the answer is
+  `action.rejected.rift_closed`; with no slot left, `rift_full`. You roll initiative and take your
+  place in the order by it, stand in the `rear` line, and play from the next round
+  (`scribe_joined {entity, name, d20, total, line, plays_from_round, participant}`, which everyone
+  in the Rift gets; `participant` is the Scribe as the snapshot draws one). Your snapshot and messages carry the whole fight, every Scribe in it.
+- **Turns.** `turn.actor` is whoever plays now. `available_actions` holds your actions only on your
+  own turn (and `ask_help`/`cancel_help` at any time). Each Scribe has its own turn clock and reserve.
+- **Falling.** A Scribe at 0 hp is `down`: it stays in its line, watching, until the fight ends, and
+  still takes a slot. At the end it reappears at its Anchor (`rift_ended` `lost`, then `respawned`),
+  even if its side won.
+- **The end.** Victory: standing Scribes are back on the map on the tile they entered from
+  (`rift_ended` `won`); the group leaves the map. Nobody standing and someone fled: no winner, the
+  group keeps its wounds. All down: defeat, the group heals. Fleeing (`leave_rift`, from the rear)
+  puts you back on the map at once while the others fight on.
+- **Watching.** Beside a group `in_rift` or `asking_help`, `watch_rift {group_id}` answers with your
+  own numbered `watch_started`, then the fight comes in unnumbered `rift_view` messages:
+
+  ```json
+  { "api_v": "0.8", "type": "rift_view", "payload": { "group": "group_first_steps", "kind": "full",
+      "rift": { "...": "as in the snapshot" }, "turn": { "actor": "scribe_7c9e66797425" } } }
+  ```
+
+  `kind` is `full` (the whole fight: first, and again after reconnecting), `events` (what just
+  happened, and whose turn it is) or `end` (`reason`: `ended`, the fight is over; `stopped`, you sent
+  `stop_watching`, which also gets a numbered `watch_stopped`; `left`, you walked, entered a Rift or
+  your session closed). There is no delay. Like `presence`, `rift_view` has no `seq` and is never
+  replayed. At most `rift_max_spectators` watch one Rift: beyond that, `spectators_full`; with no
+  fight there, `no_rift`.
+
 ## Versions
 
 Every message carries `api_v` (`MAJOR.MINOR`). While the major is 0, a different minor version is
-incompatible: a server on 0.7 answers `message.unsupported_version` to a client on 0.6, and the
+incompatible: a server on 0.8 answers `message.unsupported_version` to a client on 0.7, and the
 other way round.
 
 ## 6. Reconnect

@@ -1,0 +1,34 @@
+{
+  "api_v": "0.8",
+  "type": "event",
+  "seq": 15,
+  "payload": {
+    "events": [
+      {
+        "e": "group_changed",
+        "group": "group_first_steps",
+        "status": "asking_help",
+        "slots": 4
+      }
+    ],
+    "turn": {
+      "actor": "scribe_0b44e1d9a2f3",
+      "available_actions": [
+        {
+          "action": "enter_rift",
+          "actor_id": "scribe_0b44e1d9a2f3",
+          "params": {
+            "group_id": "group_first_steps"
+          }
+        },
+        {
+          "action": "watch_rift",
+          "actor_id": "scribe_0b44e1d9a2f3",
+          "params": {
+            "group_id": "group_first_steps"
+          }
+        }
+      ]
+    }
+  }
+}

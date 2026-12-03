@@ -1,0 +1,24 @@
+{
+  "api_v": "0.8",
+  "type": "event",
+  "seq": 16,
+  "request_id": "w-1",
+  "payload": {
+    "events": [
+      {
+        "e": "watch_started",
+        "group": "group_first_steps"
+      }
+    ],
+    "turn": {
+      "actor": "scribe_0b44e1d9a2f3",
+      "available_actions": [
+        {
+          "action": "stop_watching",
+          "actor_id": "scribe_0b44e1d9a2f3",
+          "params": {}
+        }
+      ]
+    }
+  }
+}

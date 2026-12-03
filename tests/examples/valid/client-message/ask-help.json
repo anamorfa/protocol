@@ -1,0 +1,10 @@
+{
+  "api_v": "0.8",
+  "type": "action",
+  "request_id": "r-ask-help",
+  "payload": {
+    "action": "ask_help",
+    "actor_id": "scribe_7c9e66797425",
+    "params": {}
+  }
+}

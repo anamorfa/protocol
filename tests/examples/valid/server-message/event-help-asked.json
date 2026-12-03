@@ -1,0 +1,32 @@
+{
+  "api_v": "0.8",
+  "type": "event",
+  "seq": 21,
+  "request_id": "h-1",
+  "payload": {
+    "events": [
+      {
+        "e": "help_asked",
+        "entity": "scribe_7c9e66797425",
+        "slots": 5
+      }
+    ],
+    "turn": {
+      "actor": "scribe_7c9e66797425",
+      "time_left_ms": 28000,
+      "reserve_left_ms": 60000,
+      "available_actions": [
+        {
+          "action": "cancel_help",
+          "actor_id": "scribe_7c9e66797425",
+          "params": {}
+        },
+        {
+          "action": "end_turn",
+          "actor_id": "scribe_7c9e66797425",
+          "params": {}
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "api_v": "0.8",
+  "type": "rift_view",
+  "seq": 3,
+  "payload": {
+    "group": "group_first_steps",
+    "kind": "end",
+    "reason": "ended"
+  }
+}

@@ -186,7 +186,9 @@
   },
   "world": {
     "tick_ms": 250,
-    "vision_radius": 6, "group_respawn_seconds": 300, "group_heal_seconds": 120,
+    "vision_radius": 6,
+    "group_respawn_seconds": 300,
+    "group_heal_seconds": 120,
     "starting_map": "first_clearing",
     "terrains": {
       "ground": {
@@ -232,5 +234,7 @@
         "obsolete": true
       }
     }
-  }
+  },
+  "rift_max_scribes": 6,
+  "rift_max_spectators": 20
 }
