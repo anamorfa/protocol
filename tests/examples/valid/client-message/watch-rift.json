@@ -1,5 +1,5 @@
 {
-  "api_v": "0.8",
+  "api_v": "0.9",
   "type": "action",
   "request_id": "r-watch-rift",
   "payload": {
