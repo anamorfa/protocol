@@ -1,1 +1,1 @@
-{"api_v": "0.9", "type": "event", "seq": 30, "payload": {"events": [{"e": "faded", "entity": "scribe_7c9e66797425", "until": "2026-12-04T12:10:00Z"}], "turn": {"actor": "scribe_7c9e66797425", "available_actions": [{"action": "end_turn", "actor_id": "scribe_7c9e66797425", "params": {}}]}}}
+{"api_v": "0.10", "type": "event", "seq": 30, "payload": {"events": [{"e": "faded", "entity": "scribe_7c9e66797425", "until": "2026-12-04T12:10:00Z"}], "turn": {"actor": "scribe_7c9e66797425", "available_actions": [{"action": "end_turn", "actor_id": "scribe_7c9e66797425", "params": {}}]}}}

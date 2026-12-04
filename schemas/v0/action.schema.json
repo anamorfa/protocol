@@ -12,7 +12,7 @@
       "required": ["action", "actor_id", "params"],
       "properties": {
         "action": { "enum": ["attack", "reshape", "fix", "move", "end_turn", "leave_rift", "move_to", "stop", "rest", "enter_rift",
-                              "ask_help", "cancel_help", "watch_rift", "stop_watching"] },
+                              "ask_help", "cancel_help", "watch_rift", "stop_watching", "talk_to", "choose", "end_talk"] },
         "actor_id": { "$ref": "common.schema.json#/$defs/id" },
         "params": { "type": "object" }
       },
@@ -30,7 +30,10 @@
         { "type": "object", "properties": { "action": { "const": "ask_help" }, "params": { "$ref": "#/$defs/no_params" } } },
         { "type": "object", "properties": { "action": { "const": "cancel_help" }, "params": { "$ref": "#/$defs/no_params" } } },
         { "type": "object", "properties": { "action": { "const": "watch_rift" }, "params": { "$ref": "#/$defs/watch_rift_params" } } },
-        { "type": "object", "properties": { "action": { "const": "stop_watching" }, "params": { "$ref": "#/$defs/no_params" } } }
+        { "type": "object", "properties": { "action": { "const": "stop_watching" }, "params": { "$ref": "#/$defs/no_params" } } },
+        { "type": "object", "properties": { "action": { "const": "talk_to" }, "params": { "$ref": "#/$defs/talk_to_params" } } },
+        { "type": "object", "properties": { "action": { "const": "choose" }, "params": { "$ref": "#/$defs/choose_params" } } },
+        { "type": "object", "properties": { "action": { "const": "end_talk" }, "params": { "$ref": "#/$defs/no_params" } } }
       ]
     },
     "attack_params": {
@@ -73,11 +76,25 @@
       "properties": { "group_id": { "$ref": "common.schema.json#/$defs/id" } },
       "additionalProperties": false
     },
+    "talk_to_params": {
+      "description": "Talk to this NPC, which stands next to the Scribe.",
+      "type": "object",
+      "required": ["npc_id"],
+      "properties": { "npc_id": { "$ref": "common.schema.json#/$defs/id" } },
+      "additionalProperties": false
+    },
+    "choose_params": {
+      "description": "Choose this option of the current line.",
+      "type": "object",
+      "required": ["option_id"],
+      "properties": { "option_id": { "$ref": "common.schema.json#/$defs/id" } },
+      "additionalProperties": false
+    },
     "enter_rift_params": {
-      "description": "Open a Rift with this group, which stands next to the Scribe, or enter its Rift when it asks for help.",
+      "description": "Open a Rift with this group, which stands next to the Scribe, or enter its Rift when it asks for help. With a group beaten once per Scribe, entering opens the Scribe's own Rift, and help joins the oldest of its Rifts that asks for help.",
       "type": "object",
       "required": ["group_id"],
-      "properties": { "group_id": { "$ref": "common.schema.json#/$defs/id" } },
+      "properties": { "group_id": { "$ref": "common.schema.json#/$defs/id" }, "help": { "const": true } },
       "additionalProperties": false
     }
   }

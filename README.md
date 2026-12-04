@@ -23,7 +23,8 @@ This repository holds the contract between the server and any client:
 
 ## Status
 
-Protocol 0.9 — Progression and death: levels, XP and Seals (`level`, `xp`, `xp_next`, `seals` on the
+Protocol 0.10 — Quests and dialogues: NPCs, conversations (`talk_to`, `choose`, `end_talk`), quests with
+steps, groups beaten once per Scribe, and gear sets that a character earns. On top of 0.9, progression and death: levels, XP and Seals (`level`, `xp`, `xp_next`, `seals` on the
 Scribe), attunement in fights, remaking a fallen ally with `fix`, fading, and the events `level_up`,
 `revived`, `faded` and `fade_ended`. On top of 0.8, Rifts with several Scribes: asking for help (`ask_help`, `cancel_help`, groups
 `asking_help` with `slots`), joining a fight in progress (`scribe_joined`), and watching a Rift

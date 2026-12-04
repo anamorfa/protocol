@@ -1,0 +1,32 @@
+{
+  "api_v": "0.10",
+  "type": "event",
+  "seq": 30,
+  "payload": {
+    "events": [
+      {
+        "e": "quest_progress",
+        "quest": {
+          "quest_id": "shape_the_hand",
+          "name_key": "quest.shape_the_hand.name",
+          "step": {
+            "step_id": "beat_four",
+            "text_key": "quest.shape_the_hand.beat_four",
+            "count": -1,
+            "of": 4
+          }
+        }
+      }
+    ],
+    "turn": {
+      "actor": "scribe_7c9e66797425",
+      "available_actions": [
+        {
+          "action": "end_turn",
+          "actor_id": "scribe_7c9e66797425",
+          "params": {}
+        }
+      ]
+    }
+  }
+}

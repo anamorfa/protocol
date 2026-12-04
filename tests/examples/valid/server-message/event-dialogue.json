@@ -1,0 +1,34 @@
+{
+  "api_v": "0.10",
+  "type": "event",
+  "seq": 30,
+  "payload": {
+    "events": [
+      {
+        "e": "dialogue_line",
+        "npc_id": "guide",
+        "text_key": "dialogue.guide.welcome",
+        "options": [
+          {
+            "option_id": "accept",
+            "text_key": "dialogue.guide.accept"
+          }
+        ]
+      },
+      {
+        "e": "dialogue_ended",
+        "npc_id": "guide"
+      }
+    ],
+    "turn": {
+      "actor": "scribe_7c9e66797425",
+      "available_actions": [
+        {
+          "action": "end_turn",
+          "actor_id": "scribe_7c9e66797425",
+          "params": {}
+        }
+      ]
+    }
+  }
+}

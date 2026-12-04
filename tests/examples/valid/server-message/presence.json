@@ -1,4 +1,4 @@
-{ "api_v": "0.9", "type": "presence",
+{ "api_v": "0.10", "type": "presence",
   "payload": { "seen": [ { "entity": "scribe_0b44e1d9a2f3", "name": "Ilúria", "at": [12, 7], "facing": "s",
                            "main_hand": { "essence": "echo", "form": "conduit" },
                            "off_hand": { "essence": "echo", "form": "amplifier" } } ],

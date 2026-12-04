@@ -165,7 +165,7 @@ Every message is in the envelope (`envelope`, `client-message`, `server-message`
 The connection stays alive only while the player's access does. Before the access token expires,
 refresh it and send the new one:
 
-    { "api_v": "0.9", "type": "reauth", "payload": { "access_token": "<new token>" } }
+    { "api_v": "0.10", "type": "reauth", "payload": { "access_token": "<new token>" } }
 
 There is no reply when it is accepted. The token must belong to the same player and client and carry
 `play`. If it does not, or if the access expires first (for example because the player revoked the
@@ -250,7 +250,7 @@ vision radius, with line of sight. Scribes never block each other: several may s
 - Changes come in `presence` messages, at most one per tick:
 
   ```json
-  { "api_v": "0.9", "type": "presence", "payload": {
+  { "api_v": "0.10", "type": "presence", "payload": {
       "seen":  [ { "entity": "scribe_0b44e1d9a2f3", "name": "Ilúria", "at": [12, 7], "facing": "s",
                    "main_hand": { "essence": "cut", "form": "polearm" }, "off_hand": null } ],
       "moved": [ { "entity": "scribe_51aa09c2bb10", "at": [13, 7], "facing": "e" } ],
@@ -294,7 +294,7 @@ someone inside asks for help.
   own numbered `watch_started`, then the fight comes in unnumbered `rift_view` messages:
 
   ```json
-  { "api_v": "0.9", "type": "rift_view", "payload": { "group": "group_first_steps", "kind": "full",
+  { "api_v": "0.10", "type": "rift_view", "payload": { "group": "group_first_steps", "kind": "full",
       "rift": { "...": "as in the snapshot" }, "turn": { "actor": "scribe_7c9e66797425" } } }
   ```
 
@@ -326,10 +326,28 @@ someone inside asks for help.
   `faded {entity, until}`, with lowered attributes. It ends at that time or when it rests at an
   Anchor: `fade_ended {entity}`.
 
+## Quests and dialogues
+
+- **NPCs** are entities of kind `npc`, known while in sight. Next to one, `available_actions` offers
+  `talk_to {npc_id}`. Several Scribes may talk to the same NPC, each in its own conversation.
+- **Dialogues.** `dialogue_line {npc_id, text_key, options}` is what the NPC says. Answer with
+  `choose {option_id}`; the server sends only the options this Scribe may choose. `end_talk` leaves.
+  Walking, entering a Rift or connecting again also ends it: `dialogue_ended {npc_id}`.
+- **Quests.** `quest_started` and `quest_progress` carry the quest with its current step (`count` of
+  `of`); `quest_completed` carries the reward, and a `level_up` may follow. `world.quests` in the
+  snapshot lists the active ones. A Rift won advances every Scribe that gets its reward.
+- **Gear sets.** A character may prepare `max_sets` of its own (in the snapshot's Scribe and in `GET
+  /characters`); quests raise it, up to the `max_sets` of `GET /rules`.
+- **Groups beaten once.** Some groups are beaten once per Scribe: `rift_ended` then has no
+  `respawn_at`, and the group is gone for that Scribe only. Several Scribes fight it at once, each in
+  its own Rift. When one of those asks for help, `available_actions` also offers
+  `enter_rift {group_id, help: true}`, which joins it.
+- **Rejections:** `action.rejected.not_beside_npc`, `not_talking`, `no_such_option`, `no_help_asked`.
+
 ## Versions
 
 Every message carries `api_v` (`MAJOR.MINOR`). While the major is 0, a different minor version is
-incompatible: a server on 0.9 answers `message.unsupported_version` to a client on 0.8, and the
+incompatible: a server on 0.10 answers `message.unsupported_version` to a client on 0.9, and the
 other way round.
 
 ## 6. Reconnect
