@@ -1,4 +1,4 @@
-{ "api_v": "0.9", "type": "event", "seq": 2, "request_id": "c-1",
+{ "api_v": "0.10", "type": "event", "seq": 2, "request_id": "c-1",
   "payload": {
     "events": [
       { "e": "attack_rolled", "actor": "scribe_7c9e66797425", "target": "formless_wanderer_1", "essence": "cut",

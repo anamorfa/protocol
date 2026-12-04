@@ -1,2 +1,2 @@
-{ "api_v": "0.9", "type": "action", "request_id": "c-4",
+{ "api_v": "0.10", "type": "action", "request_id": "c-4",
   "payload": { "action": "reshape", "actor_id": "scribe_7c9e66797425", "params": { "set": -1 } } }

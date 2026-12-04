@@ -36,17 +36,19 @@
   "$defs": {
     "world": {
       "type": "object",
-      "required": ["map", "scribe", "bound_anchor", "tiles", "entities", "path", "others"],
+      "required": ["map", "scribe", "bound_anchor", "tiles", "entities", "path", "quests", "others"],
       "properties": {
         "map": { "$ref": "common.schema.json#/$defs/map_ref" },
         "scribe": { "$ref": "#/$defs/walker" },
         "bound_anchor": { "$ref": "common.schema.json#/$defs/id" },
         "tiles": { "description": "Every tile of the map the Scribe has seen.", "type": "array",
                    "items": { "$ref": "common.schema.json#/$defs/known_tile" } },
-        "entities": { "description": "The Anchors, passages and groups in sight.", "type": "array",
+        "entities": { "description": "The Anchors, passages, NPCs and groups in sight.", "type": "array",
                       "items": { "$ref": "common.schema.json#/$defs/world_entity" } },
         "path": { "description": "The steps still to walk; empty when standing still.", "type": "array",
                   "items": { "$ref": "common.schema.json#/$defs/tile" } },
+        "quests": { "description": "The Scribe's active quests.", "type": "array",
+                    "items": { "$ref": "common.schema.json#/$defs/quest" } },
         "others": { "description": "The other Scribes in sight now. Later changes come in presence messages.",
                     "type": "array", "items": { "$ref": "presence.schema.json#/$defs/other" } }
       },
@@ -56,7 +58,7 @@
       "description": "The Scribe on the map.",
       "type": "object",
       "required": ["id", "player_name", "at", "facing", "hp", "max_hp", "ink", "max_ink", "attack_bonus", "defense",
-                   "sets", "active_set", "level", "xp", "seals", "faded_until"],
+                   "sets", "active_set", "level", "xp", "seals", "max_sets", "faded_until"],
       "properties": {
         "id": { "$ref": "common.schema.json#/$defs/scribe_id" },
         "player_name": { "type": "string", "minLength": 1 },
@@ -64,6 +66,7 @@
         "xp": { "description": "Total XP earned.", "type": "integer", "minimum": 0 },
         "xp_next": { "description": "Total XP of the next level; absent at the maximum level.", "type": "integer", "minimum": 1 },
         "seals": { "type": "integer", "minimum": 0 },
+        "max_sets": { "description": "How many gear sets this character may prepare.", "type": "integer", "minimum": 1 },
         "faded_until": { "description": "While fading (after a fall nobody remade): when it ends, or sooner if the Scribe rests at an Anchor. null when not fading.",
                          "oneOf": [{ "type": "string", "format": "date-time" }, { "type": "null" }] },
         "at": { "$ref": "common.schema.json#/$defs/tile" },

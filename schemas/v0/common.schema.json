@@ -82,8 +82,18 @@
         "obsolete": { "const": true, "description": "Only in GET /rules, and only for a map content no longer uses: Scribes on it are moved to its replacement." }
       }
     },
+    "quest": {
+      "description": "An active quest and its current step, with how much of it is done.",
+      "type": "object", "additionalProperties": false, "required": ["quest_id", "name_key", "step"],
+      "properties": {
+        "quest_id": { "$ref": "#/$defs/id" }, "name_key": { "$ref": "#/$defs/text_key" },
+        "step": { "type": "object", "additionalProperties": false, "required": ["step_id", "text_key", "count", "of"],
+                  "properties": { "step_id": { "$ref": "#/$defs/id" }, "text_key": { "$ref": "#/$defs/text_key" },
+                                  "count": { "type": "integer", "minimum": 0 }, "of": { "type": "integer", "minimum": 1 } } }
+      }
+    },
     "world_entity": {
-      "description": "An Anchor, a passage to another map or an enemy group the Scribe sees.",
+      "description": "An Anchor, a passage to another map, an NPC or an enemy group the Scribe sees.",
       "oneOf": [
         { "type": "object", "additionalProperties": false, "required": ["id", "kind", "at"],
           "properties": { "id": { "$ref": "#/$defs/id" }, "kind": { "const": "anchor" }, "at": { "$ref": "#/$defs/tile" } } },
@@ -91,6 +101,11 @@
           "description": "Stepping on it takes the Scribe to the map to.",
           "properties": { "id": { "$ref": "#/$defs/id" }, "kind": { "const": "passage" }, "at": { "$ref": "#/$defs/tile" },
                           "to": { "$ref": "#/$defs/named" } } },
+        { "type": "object", "additionalProperties": false, "required": ["id", "kind", "at", "name_key", "tags"],
+          "description": "Someone to talk to, standing next to them.",
+          "properties": { "id": { "$ref": "#/$defs/id" }, "kind": { "const": "npc" }, "at": { "$ref": "#/$defs/tile" },
+                          "name_key": { "$ref": "#/$defs/text_key" },
+                          "tags": { "type": "array", "items": { "$ref": "#/$defs/id" }, "uniqueItems": true } } },
         { "type": "object", "additionalProperties": false, "required": ["id", "kind", "at", "status", "encounter", "tags"],
           "description": "slots comes with asking_help, and only then.",
           "if": { "properties": { "status": { "const": "asking_help" } }, "required": ["status"] },

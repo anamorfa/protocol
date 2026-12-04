@@ -1,0 +1,10 @@
+{
+  "api_v": "0.10",
+  "type": "action",
+  "request_id": "c-7",
+  "payload": {
+    "action": "end_talk",
+    "actor_id": "scribe_7c9e66797425",
+    "params": {}
+  }
+}
