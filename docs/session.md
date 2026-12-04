@@ -235,7 +235,7 @@ Only Scribes' turns have a clock; enemy turns resolve at once.
   fights it for a while (`world.group_heal_seconds` in `GET /rules`).
 - World rejections (`reason_key`): `action.rejected.unknown_tile`, `blocked`, `unreachable`,
   `already_there`, `not_moving`, `no_anchor`, `unknown_group`, `not_adjacent`, `in_rift`,
-  `not_in_rift`, `rift_closed`, `rift_full`, `no_rift`, `spectators_full`, `help_not_yours`, `level_too_low`, `revive_too_late`, `not_down`; `leave_rift` away from the rear gives `action.rejected.not_at_rear`.
+  `not_in_rift`, `rift_closed`, `rift_full`, `no_rift`, `spectators_full`, `help_not_yours`, `level_too_low`; `leave_rift` away from the rear gives `action.rejected.not_at_rear`.
 
 ## Other Scribes
 
