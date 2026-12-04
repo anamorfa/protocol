@@ -152,7 +152,9 @@ Every message is in the envelope (`envelope`, `client-message`, `server-message`
   is rejected with `server.storage_unavailable` and nothing happened: try again shortly.
 - `reshape {set}` switches the active gear set to the set at that index and costs the action
   (and Ink, see `GET /rules`). `fix {target_id}` takes only a target: it stabilizes the target
-  and costs the action and Ink.
+  and costs the action and Ink; on a fallen ally it remakes it (see Progression). `GET /rules`
+  gives `ink_cost` for `reshape` and `fix` only; the remake's Ink is in that `fix` action's
+  `cost.ink`.
 - An `event` message holds every event of your action and of the enemy turns that follow, and the
   new `turn`. `seq` grows by one per `event` message; the fight's opening is `seq` 1.
 - Malformed messages get an `error` with `message.malformed`, `message.unknown_type` or
@@ -163,7 +165,7 @@ Every message is in the envelope (`envelope`, `client-message`, `server-message`
 The connection stays alive only while the player's access does. Before the access token expires,
 refresh it and send the new one:
 
-    { "api_v": "0.8", "type": "reauth", "payload": { "access_token": "<new token>" } }
+    { "api_v": "0.9", "type": "reauth", "payload": { "access_token": "<new token>" } }
 
 There is no reply when it is accepted. The token must belong to the same player and client and carry
 `play`. If it does not, or if the access expires first (for example because the player revoked the
@@ -233,7 +235,7 @@ Only Scribes' turns have a clock; enemy turns resolve at once.
   fights it for a while (`world.group_heal_seconds` in `GET /rules`).
 - World rejections (`reason_key`): `action.rejected.unknown_tile`, `blocked`, `unreachable`,
   `already_there`, `not_moving`, `no_anchor`, `unknown_group`, `not_adjacent`, `in_rift`,
-  `not_in_rift`, `rift_closed`, `rift_full`, `no_rift`, `spectators_full`, `help_not_yours`; `leave_rift` away from the rear gives `action.rejected.not_at_rear`.
+  `not_in_rift`, `rift_closed`, `rift_full`, `no_rift`, `spectators_full`, `help_not_yours`, `level_too_low`; `leave_rift` away from the rear gives `action.rejected.not_at_rear`.
 
 ## Other Scribes
 
@@ -248,7 +250,7 @@ vision radius, with line of sight. Scribes never block each other: several may s
 - Changes come in `presence` messages, at most one per tick:
 
   ```json
-  { "api_v": "0.8", "type": "presence", "payload": {
+  { "api_v": "0.9", "type": "presence", "payload": {
       "seen":  [ { "entity": "scribe_0b44e1d9a2f3", "name": "Ilúria", "at": [12, 7], "facing": "s",
                    "main_hand": { "essence": "cut", "form": "polearm" }, "off_hand": null } ],
       "moved": [ { "entity": "scribe_51aa09c2bb10", "at": [13, 7], "facing": "e" } ],
@@ -281,8 +283,9 @@ someone inside asks for help.
 - **Turns.** `turn.actor` is whoever plays now. `available_actions` holds your actions only on your
   own turn (and `ask_help`/`cancel_help` at any time). Each Scribe has its own turn clock and reserve.
 - **Falling.** A Scribe at 0 hp is `down`: it stays in its line, watching, until the fight ends, and
-  still takes a slot. At the end it reappears at its Anchor (`rift_ended` `lost`, then `respawned`),
-  even if its side won.
+  still takes a slot. At the end it reappears at its Anchor, even if its side won, in this order:
+  `rift_ended` `lost` (with its reward when its side won, see Progression), then `respawned`, then
+  `faded`.
 - **The end.** Victory: standing Scribes are back on the map on the tile they entered from
   (`rift_ended` `won`); the group leaves the map. Nobody standing and someone fled: no winner, the
   group keeps its wounds. All down: defeat, the group heals. Fleeing (`leave_rift`, from the rear)
@@ -291,7 +294,7 @@ someone inside asks for help.
   own numbered `watch_started`, then the fight comes in unnumbered `rift_view` messages:
 
   ```json
-  { "api_v": "0.8", "type": "rift_view", "payload": { "group": "group_first_steps", "kind": "full",
+  { "api_v": "0.9", "type": "rift_view", "payload": { "group": "group_first_steps", "kind": "full",
       "rift": { "...": "as in the snapshot" }, "turn": { "actor": "scribe_7c9e66797425" } } }
   ```
 
@@ -302,10 +305,31 @@ someone inside asks for help.
   replayed. At most `rift_max_spectators` watch one Rift: beyond that, `spectators_full`; with no
   fight there, `no_rift`.
 
+## Progression
+
+- **XP and Seals.** A Rift won gives its encounter's XP and Seals to every Scribe in it that played
+  at least one turn of its own (one that started), standing or down, but not one that fled. Everyone
+  gets the whole reward, not a share. Each successful fix adds XP too. `rift_ended.reward` is this Scribe's, or `null`.
+- **Levels.** The level comes from the total XP (`progression.xp_to_level` in `GET /rules`, up to
+  `max_level`). The snapshot's Scribe carries `level`, `xp`, `xp_next` (absent at the maximum level),
+  `seals` and `faded_until`. A new level arrives as `level_up {entity, level, max_hp, max_ink}`; the
+  Scribe keeps its hp and Ink. `GET /characters` lists the `level` of each character.
+- **Attunement.** In a Rift of a lower level a Scribe fights at a lower, attuned level: its fighter in
+  the snapshot has `level` and `attuned: true`. Entering a Rift too far above the Scribe's level gets
+  `action.rejected.level_too_low`.
+- **Remaking.** `fix` on a fallen ally, up to `death.revive_window_turns` rounds after the one it
+  fell in, costs the action and the server's remake Ink (`ink_cost.revive` in its balance), shown
+  in that `fix` action's `cost.ink`, not in `GET /rules`: `revived {actor, target, hp}`, with
+  `death.revive_hp`. Later: `action.rejected.revive_too_late`; on a Scribe not down:
+  `action.rejected.not_down`. `available_actions` offers it while it is allowed.
+- **Fading.** A Scribe that fell and was not remade respawns fading for `death.faded_minutes`:
+  `faded {entity, until}`, with lowered attributes. It ends at that time or when it rests at an
+  Anchor: `fade_ended {entity}`.
+
 ## Versions
 
 Every message carries `api_v` (`MAJOR.MINOR`). While the major is 0, a different minor version is
-incompatible: a server on 0.8 answers `message.unsupported_version` to a client on 0.7, and the
+incompatible: a server on 0.9 answers `message.unsupported_version` to a client on 0.8, and the
 other way round.
 
 ## 6. Reconnect

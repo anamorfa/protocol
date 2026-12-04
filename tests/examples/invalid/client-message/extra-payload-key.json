@@ -1,2 +1,2 @@
-{ "api_v": "0.8", "type": "action", "request_id": "c-1",
+{ "api_v": "0.9", "type": "action", "request_id": "c-1",
   "payload": { "action": "end_turn", "actor_id": "scribe_7c9e66797425", "params": {}, "note": "hi" } }

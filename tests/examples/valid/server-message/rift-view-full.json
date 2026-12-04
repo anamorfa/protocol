@@ -1,5 +1,5 @@
 {
-  "api_v": "0.8",
+  "api_v": "0.9",
   "type": "rift_view",
   "payload": {
     "group": "group_first_steps",
@@ -34,7 +34,9 @@
               }
             }
           ],
-          "active_set": 0
+          "active_set": 0,
+          "level": 1,
+          "attuned": false
         }
       ]
     },

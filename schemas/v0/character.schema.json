@@ -4,11 +4,12 @@
   "title": "Character",
   "description": "One of the account's characters, as POST /characters answers it and GET /characters lists it.",
   "type": "object",
-  "required": ["id", "name", "map", "in_rift"],
+  "required": ["id", "name", "map", "in_rift", "level"],
   "properties": {
     "id": { "$ref": "common.schema.json#/$defs/uuid" },
     "name": { "$ref": "#/$defs/name" },
     "map": { "description": "The map the Scribe stands on.", "$ref": "common.schema.json#/$defs/id" },
+    "level": { "description": "Worked out from the character's XP.", "type": "integer", "minimum": 1 },
     "in_rift": { "description": "Whether it is in a fight; its sets cannot change until the fight ends.", "type": "boolean" }
   },
   "additionalProperties": false,

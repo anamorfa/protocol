@@ -5,7 +5,7 @@
   "description": "Body of GET /rules: what clients need to explain the game and build gear sets, never to decide a fight.",
   "type": "object",
   "required": ["wheel", "forms", "essences", "weakness_bonus_percent", "max_sets", "ink_cost", "ink_gain", "world",
-               "rift_max_scribes", "rift_max_spectators"],
+               "rift_max_scribes", "rift_max_spectators", "progression"],
   "properties": {
     "wheel": {
       "description": "Each form maps to the forms it is strong against.",
@@ -61,6 +61,23 @@
     },
     "rift_max_scribes": { "description": "Most Scribes in one Rift, the down ones included.", "type": "integer", "minimum": 1 },
     "rift_max_spectators": { "description": "Most players watching one Rift.", "type": "integer", "minimum": 0 },
+    "progression": {
+      "description": "What clients need to show levels and death: the XP curve and the numbers of remaking and fading.",
+      "type": "object", "additionalProperties": false, "required": ["max_level", "xp_to_level", "death"],
+      "properties": {
+        "max_level": { "type": "integer", "minimum": 1 },
+        "xp_to_level": { "description": "Total XP for each level: index 0 is level 1.", "type": "array", "minItems": 1,
+                         "items": { "type": "integer", "minimum": 0 } },
+        "death": {
+          "type": "object", "additionalProperties": false, "required": ["revive_window_turns", "revive_hp", "faded_minutes"],
+          "properties": {
+            "revive_window_turns": { "description": "Rounds after the one a Scribe fell in during which an ally can still remake it.", "type": "integer", "minimum": 1 },
+            "revive_hp": { "description": "Hp of a remade Scribe.", "type": "integer", "minimum": 1 },
+            "faded_minutes": { "description": "How long a Scribe fades after a fall nobody remade.", "type": "integer", "minimum": 1 }
+          }
+        }
+      }
+    },
     "world": {
       "description": "What clients need to draw the world: terrain, maps and the pace of a walk.",
       "type": "object", "additionalProperties": false,

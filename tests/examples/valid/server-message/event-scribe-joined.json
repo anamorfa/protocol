@@ -1,5 +1,5 @@
 {
-  "api_v": "0.8",
+  "api_v": "0.9",
   "type": "event",
   "seq": 22,
   "payload": {
@@ -33,7 +33,9 @@
               }
             }
           ],
-          "active_set": 0
+          "active_set": 0,
+          "level": 1,
+          "attuned": false
         }
       },
       {

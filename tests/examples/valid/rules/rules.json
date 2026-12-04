@@ -233,5 +233,20 @@
     }
   },
   "rift_max_scribes": 6,
-  "rift_max_spectators": 20
+  "rift_max_spectators": 20,
+  "progression": {
+    "max_level": 5,
+    "xp_to_level": [
+      0,
+      100,
+      300,
+      600,
+      1000
+    ],
+    "death": {
+      "revive_window_turns": 3,
+      "revive_hp": 5,
+      "faded_minutes": 10
+    }
+  }
 }
