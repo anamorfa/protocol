@@ -1,0 +1,3 @@
+{ "api_v": "0.11", "type": "event", "seq": 40, "payload": { "events": [
+  { "e": "item_used", "item": "tincture", "effect": { "heal_hp": 10, "restore_ink": 2 } } ],
+  "turn": { "actor": "scribe_7c9e66797425", "available_actions": [] } } }

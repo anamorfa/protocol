@@ -1,4 +1,4 @@
-{ "api_v": "0.10", "type": "event", "seq": 13,
+{ "api_v": "0.11", "type": "event", "seq": 13,
   "payload": { "events": [],
                "turn": { "actor": "scribe_7c9e66797425", "available_actions": [
                  { "action": "rest", "actor_id": "scribe_7c9e66797425", "params": {}, "open_params": ["x", "y"] } ] } } }

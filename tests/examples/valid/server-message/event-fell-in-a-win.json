@@ -1,14 +1,74 @@
-{ "api_v": "0.10", "type": "event", "seq": 31, "request_id": "c-20",
+{
+  "api_v": "0.11",
+  "type": "event",
+  "seq": 31,
+  "request_id": "c-20",
   "payload": {
     "events": [
-      { "e": "downed", "entity": "formless_wanderer_2" },
-      { "e": "combat_ended", "winner": "scribes" },
-      { "e": "rift_ended", "group": "group_first_steps", "outcome": "lost", "reward": { "xp": 10, "seals": 2 } },
-      { "e": "respawned", "entity": "scribe_7c9e66797425", "anchor": "anchor_clearing",
-        "map": { "id": "first_clearing", "name_key": "map.first_clearing.name",
-                 "region": { "id": "faded_reach", "name_key": "region.faded_reach.name" }, "width": 24, "height": 16 },
-        "at": [2, 2], "hp": 30, "ink": 6 },
-      { "e": "faded", "entity": "scribe_7c9e66797425", "until": "2026-12-04T10:10:00Z" } ],
-    "turn": { "actor": "scribe_7c9e66797425", "available_actions": [
-      { "action": "move_to", "actor_id": "scribe_7c9e66797425", "params": {}, "open_params": ["x", "y"] },
-      { "action": "rest", "actor_id": "scribe_7c9e66797425", "params": {} } ] } } }
+      {
+        "e": "downed",
+        "entity": "formless_wanderer_2"
+      },
+      {
+        "e": "combat_ended",
+        "winner": "scribes"
+      },
+      {
+        "e": "rift_ended",
+        "group": "group_first_steps",
+        "outcome": "lost",
+        "reward": {
+          "xp": 10,
+          "seals": 2,
+          "items": [],
+          "lost": []
+        }
+      },
+      {
+        "e": "respawned",
+        "entity": "scribe_7c9e66797425",
+        "anchor": "anchor_clearing",
+        "map": {
+          "id": "first_clearing",
+          "name_key": "map.first_clearing.name",
+          "region": {
+            "id": "faded_reach",
+            "name_key": "region.faded_reach.name"
+          },
+          "width": 24,
+          "height": 16
+        },
+        "at": [
+          2,
+          2
+        ],
+        "hp": 30,
+        "ink": 6
+      },
+      {
+        "e": "faded",
+        "entity": "scribe_7c9e66797425",
+        "until": "2026-12-04T10:10:00Z"
+      }
+    ],
+    "turn": {
+      "actor": "scribe_7c9e66797425",
+      "available_actions": [
+        {
+          "action": "move_to",
+          "actor_id": "scribe_7c9e66797425",
+          "params": {},
+          "open_params": [
+            "x",
+            "y"
+          ]
+        },
+        {
+          "action": "rest",
+          "actor_id": "scribe_7c9e66797425",
+          "params": {}
+        }
+      ]
+    }
+  }
+}

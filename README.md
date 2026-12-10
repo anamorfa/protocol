@@ -23,7 +23,10 @@ This repository holds the contract between the server and any client:
 
 ## Status
 
-Protocol 0.10 — Quests and dialogues: NPCs, conversations (`talk_to`, `choose`, `end_talk`), quests with
+Protocol 0.11 — Items and the economy: an inventory of stacks, consumables and materials (`GET /items`),
+merchants (`buy`, `sell`), direct trade between Scribes, a market used at Anchors (the unnumbered
+`market_view`) and fast travel (`travel_to`), with `inventory_changed` and the trade events, and items in
+the rewards of Rifts and quests. On top of 0.10, quests and dialogues: NPCs, conversations (`talk_to`, `choose`, `end_talk`), quests with
 steps, groups beaten once per Scribe, and gear sets that a character earns. On top of 0.9, progression and death: levels, XP and Seals (`level`, `xp`, `xp_next`, `seals` on the
 Scribe), attunement in fights, remaking a fallen ally with `fix`, fading, and the events `level_up`,
 `revived`, `faded` and `fade_ended`. On top of 0.8, Rifts with several Scribes: asking for help (`ask_help`, `cancel_help`, groups

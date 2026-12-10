@@ -1,0 +1,15 @@
+{
+  "api_v": "0.11",
+  "type": "event",
+  "seq": 43,
+  "payload": {
+    "events": [
+      { "e": "inventory_changed", "reason": "travelled", "slots": 15, "seals": 7, "stacks": [] },
+      { "e": "travelled", "anchor_id": "anchor_crypt",
+        "map": { "id": "whispering_crypt", "name_key": "map.whispering_crypt.name",
+                 "region": { "id": "faded_reach", "name_key": "region.faded_reach.name" }, "width": 20, "height": 14 },
+        "at": [3, 4], "seals": 7 }
+    ],
+    "turn": { "actor": "scribe_7c9e66797425", "available_actions": [] }
+  }
+}

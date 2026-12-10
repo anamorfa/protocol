@@ -1,0 +1,4 @@
+{ "api_v": "0.11", "type": "event", "seq": 40, "payload": { "events": [
+  { "e": "inventory_changed", "reason": "drop", "slots": 15, "seals": 0,
+    "stacks": [ { "stack_id": "stack_a1", "item": "tincture", "qty": 0 } ] } ],
+  "turn": { "actor": "scribe_7c9e66797425", "available_actions": [] } } }

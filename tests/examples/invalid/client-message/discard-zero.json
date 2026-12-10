@@ -1,0 +1,6 @@
+{
+  "api_v": "0.11",
+  "type": "action",
+  "request_id": "c-9",
+  "payload": { "action": "discard_item", "actor_id": "scribe_7c9e66797425", "params": { "stack_id": "stack_a1", "qty": 0 } }
+}

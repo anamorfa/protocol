@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://anamorfa.github.io/protocol/schemas/v0/items.schema.json",
+  "title": "Items",
+  "description": "Body of GET /items: the item catalog, as GET /rules is for the rules. Names come from the text catalog by name_key.",
+  "type": "object",
+  "required": ["items"],
+  "properties": {
+    "items": {
+      "type": "object",
+      "propertyNames": { "$ref": "common.schema.json#/$defs/id" },
+      "additionalProperties": {
+        "type": "object", "additionalProperties": false, "required": ["name_key", "kind", "tags", "stack_max"],
+        "properties": {
+          "name_key": { "$ref": "common.schema.json#/$defs/text_key" },
+          "kind": { "enum": ["consumable", "material"] },
+          "tags": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/id" }, "uniqueItems": true },
+          "stack_max": { "description": "Most units in one stack.", "type": "integer", "minimum": 1 },
+          "buy_price": { "description": "Seals a merchant asks for it; only for what a merchant sells.", "type": "integer", "minimum": 1 },
+          "sell_price": { "description": "Seals a merchant pays for it; only materials.", "type": "integer", "minimum": 1 },
+          "effect": { "description": "Only consumables: what using one does.", "$ref": "common.schema.json#/$defs/item_effect" },
+          "obsolete": { "const": true, "description": "Content no longer makes it: it stays in inventories that hold it." }
+        },
+        "allOf": [
+          { "if": { "properties": { "kind": { "const": "consumable" } }, "required": ["kind"] },
+            "then": { "required": ["effect"], "properties": { "effect": true, "sell_price": false } },
+            "else": { "properties": { "effect": false } } }
+        ]
+      }
+    }
+  },
+  "additionalProperties": false
+}

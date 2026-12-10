@@ -1,4 +1,4 @@
-{ "api_v": "0.10", "type": "event", "seq": 1,
+{ "api_v": "0.11", "type": "event", "seq": 1,
   "payload": {
     "events": [
       { "e": "initiative_rolled", "entity": "scribe_7c9e66797425", "d20": 12, "total": 14 },

@@ -1,0 +1,3 @@
+{ "api_v": "0.11", "type": "event", "seq": 41, "payload": { "events": [
+  { "e": "trade_updated", "mine": { "stacks": [], "seals": 0 }, "theirs": { "stacks": [], "seals": 0 } } ],
+  "turn": { "actor": "scribe_7c9e66797425", "available_actions": [] } } }

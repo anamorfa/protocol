@@ -1,0 +1,4 @@
+{ "api_v": "0.11", "type": "event", "seq": 44, "payload": { "events": [
+  { "e": "rift_ended", "group": "group_first_steps", "outcome": "won", "reward": { "xp": 20, "seals": 5 },
+    "respawn_at": "2026-11-28T15:05:00Z" } ],
+  "turn": { "actor": "scribe_7c9e66797425", "available_actions": [] } } }

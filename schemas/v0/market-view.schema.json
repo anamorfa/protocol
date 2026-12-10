@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://anamorfa.github.io/protocol/schemas/v0/market-view.schema.json",
+  "title": "Market view",
+  "description": "The answer to market_search: the listings on the market, cheapest first, and the Scribe's own listings with what it is owed. Sent only while the Scribe stands on an Anchor. Not part of the session's log.",
+  "type": "object",
+  "required": ["listings", "own"],
+  "properties": {
+    "listings": {
+      "description": "Active listings, cheapest price_each first; the Scribe's own are included, with mine true.",
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["listing_id", "item", "qty_left", "price_each", "mine"],
+        "properties": {
+          "listing_id": { "$ref": "common.schema.json#/$defs/id" }, "item": { "$ref": "common.schema.json#/$defs/id" },
+          "qty_left": { "type": "integer", "minimum": 1 }, "price_each": { "type": "integer", "minimum": 1 },
+          "mine": { "type": "boolean" }
+        }
+      }
+    },
+    "own": {
+      "description": "Every listing of this Scribe that still holds something to collect or still sells: owed_seals (after the fee) and, for sold_out, cancelled or expired listings, qty_left are collected with market_collect.",
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["listing_id", "item", "qty_left", "sold", "owed_seals", "state"],
+        "properties": {
+          "listing_id": { "$ref": "common.schema.json#/$defs/id" }, "item": { "$ref": "common.schema.json#/$defs/id" },
+          "qty_left": { "type": "integer", "minimum": 0 }, "sold": { "type": "integer", "minimum": 0 },
+          "owed_seals": { "type": "integer", "minimum": 0 },
+          "state": { "description": "active: on sale; sold_out, cancelled, expired: off the market, waiting for market_collect.", "enum": ["active", "sold_out", "cancelled", "expired"] }
+        }
+      }
+    }
+  },
+  "additionalProperties": false
+}

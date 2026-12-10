@@ -1,0 +1,1 @@
+{ "items": { "dried_ink": { "name_key": "item.dried_ink.name", "kind": "material", "tags": [], "stack_max": 20, "sell_price": 2, "effect": { "heal_hp": 1 } } } }

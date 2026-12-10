@@ -11,6 +11,7 @@
     { "$ref": "#/$defs/snapshot" },
     { "$ref": "#/$defs/presence" },
     { "$ref": "#/$defs/rift_view" },
+    { "$ref": "#/$defs/market_view" },
     { "$ref": "#/$defs/error" }
   ],
   "$defs": {
@@ -92,6 +93,17 @@
         "api_v": { "$ref": "#/$defs/api_v" },
         "type": { "const": "rift_view" },
         "payload": { "$ref": "rift-view.schema.json" }
+      },
+      "additionalProperties": false
+    },
+    "market_view": {
+      "description": "The market's listings and the Scribe's own, after a market action at an Anchor. No seq: it is not part of the session's log and is never replayed; ask again with market_search after reconnecting.",
+      "type": "object",
+      "required": ["api_v", "type", "payload"],
+      "properties": {
+        "api_v": { "$ref": "#/$defs/api_v" },
+        "type": { "const": "market_view" },
+        "payload": { "$ref": "market-view.schema.json" }
       },
       "additionalProperties": false
     },
