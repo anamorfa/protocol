@@ -309,7 +309,8 @@ someone inside asks for help.
 
 - **XP and Seals.** A Rift won gives its encounter's XP and Seals to every Scribe in it that played
   at least one turn of its own (one that started), standing or down, but not one that fled. Everyone
-  gets the whole reward, not a share. Each successful fix adds XP too. `rift_ended.reward` is this Scribe's, or `null`.
+  gets the whole reward, not a share. Each successful fix adds XP too. `rift_ended.reward` is this Scribe's, or `null`; a Scribe that
+  joined and whose turn never came gets `null` even with `won`.
 - **Levels.** The level comes from the total XP (`progression.xp_to_level` in `GET /rules`, up to
   `max_level`). The snapshot's Scribe carries `level`, `xp`, `xp_next` (absent at the maximum level),
   `seals` and `faded_until`. A new level arrives as `level_up {entity, level, max_hp, max_ink}`; the
