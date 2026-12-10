@@ -1,0 +1,9 @@
+{ "api_v": "0.10", "type": "event", "seq": 12,
+  "payload": {
+    "events": [
+      { "e": "downed", "entity": "formless_stray_1" },
+      { "e": "combat_ended", "winner": "scribes" },
+      { "e": "rift_ended", "group": "group_first_steps", "outcome": "won", "reward": null,
+        "respawn_at": "2026-12-10T10:55:11Z" } ],
+    "turn": { "actor": "scribe_7c9e66797425", "available_actions": [
+      { "action": "move_to", "actor_id": "scribe_7c9e66797425", "params": {}, "open_params": ["x", "y"] } ] } } }
