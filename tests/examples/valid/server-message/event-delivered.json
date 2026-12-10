@@ -1,0 +1,15 @@
+{
+  "api_v": "0.11",
+  "type": "event",
+  "seq": 41,
+  "payload": {
+    "events": [
+      { "e": "inventory_changed", "reason": "delivered", "slots": 15, "seals": 12,
+        "stacks": [ { "stack_id": "stack_a1", "item": "tincture", "qty": 2 } ] },
+      { "e": "quest_progress",
+        "quest": { "quest_id": "ink_for_the_trader", "name_key": "quest.ink_for_the_trader.name",
+                   "step": { "step_id": "bring_ink", "text_key": "quest.ink_for_the_trader.bring_ink", "count": 3, "of": 3 } } }
+    ],
+    "turn": { "actor": "scribe_7c9e66797425", "available_actions": [] }
+  }
+}

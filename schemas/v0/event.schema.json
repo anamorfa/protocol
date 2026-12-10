@@ -181,7 +181,7 @@
       "properties": { "e": { "const": "inventory_changed" },
                       "stacks": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/stack" } },
                       "slots": { "type": "integer", "minimum": 1 }, "seals": { "$ref": "#/$defs/count" },
-                      "reason": { "enum": ["drop", "quest", "bought", "sold", "used", "discarded", "traded", "listed", "market_bought", "collected", "travelled"] } } },
+                      "reason": { "enum": ["drop", "quest", "bought", "sold", "used", "discarded", "delivered", "traded", "listed", "market_bought", "collected", "travelled"] } } },
     { "type": "object", "required": ["e", "item", "effect"], "additionalProperties": false,
       "description": "A consumable was used: the item and what it did. inventory_changed follows, and so do the hp or Ink it changed.",
       "properties": { "e": { "const": "item_used" }, "item": { "$ref": "#/$defs/id" }, "effect": { "$ref": "common.schema.json#/$defs/item_effect" } } },

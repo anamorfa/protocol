@@ -355,8 +355,8 @@ Seals finally have uses: merchants, the market (fee) and fast travel.
   `slots` (how many stacks it may carry) and Seals. A stack holds one item, up to its `stack_max`, and
   takes one slot. Every stack has its own `stack_id`, made by the server and never held in two places.
   `inventory_changed {stacks, slots, seals, reason}` carries the **whole** inventory after any change;
-  `reason` is `drop`, `quest`, `bought`, `sold`, `used`, `discarded`, `traded`, `listed`,
-  `market_bought`, `collected` or `travelled`. What does not fit is lost: `rift_ended` and
+  `reason` is `drop`, `quest`, `bought`, `sold`, `used`, `discarded`, `delivered` (a quest step took
+  them), `traded`, `listed`, `market_bought`, `collected` or `travelled`. What does not fit is lost: `rift_ended` and
   `quest_completed` rewards say what came (`items`) and what was lost (`lost`), both `{item, qty}`.
 - **Using.** Outside Rifts, `use_item {stack_id}` spends one unit of a consumable: `item_used {item,
   effect}`, then the changes it made. With nothing to do (hp full, Ink full, slots at the maximum) it is
@@ -392,7 +392,7 @@ Seals finally have uses: merchants, the market (fee) and fast travel.
 - **Rejections** (`action.rejected.<key>`): `not_enough_items` (the stack or quantity is not there),
   `no_room` (it would not fit), `nothing_to_do` (using it would change nothing), `not_a_consumable`,
   `not_beside_merchant`, `not_sold_here` (the merchant does not sell it), `not_bought_here` (it does not
-  buy it), `not_enough_seals`, `not_on_anchor`, `anchor_not_seen`, `too_far` (for a trade),
+  buy it), `not_enough_seals`, `not_on_anchor`, `anchor_not_seen`, `unreachable` (no way leads to that Anchor's map), `too_far` (for a trade),
   `busy_trading` (you or the other are in a trade, or in a Rift), `no_trade` (no trade, or no request,
   to answer), `trade_changed` (the offer changed before this confirmation), `trade_limit` (too many
   trades this hour), `listing_limit` (too many listings), `no_such_listing`, `listing_gone` (sold out,
