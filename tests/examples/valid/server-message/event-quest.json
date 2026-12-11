@@ -1,5 +1,5 @@
 {
-  "api_v": "0.10",
+  "api_v": "0.11",
   "type": "event",
   "seq": 30,
   "payload": {
@@ -36,7 +36,9 @@
         "reward": {
           "xp": 60,
           "seals": 5,
-          "set": true
+          "set": true,
+          "items": [],
+          "lost": []
         }
       }
     ],

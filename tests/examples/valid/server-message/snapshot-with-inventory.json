@@ -1,0 +1,241 @@
+{
+  "api_v": "0.11",
+  "type": "snapshot",
+  "seq": 12,
+  "payload": {
+    "session_id": "s-0b44e1d9",
+    "character_id": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+    "mode": "world",
+    "rift": null,
+    "world": {
+      "map": {
+        "id": "first_clearing",
+        "name_key": "map.first_clearing.name",
+        "region": {
+          "id": "faded_reach",
+          "name_key": "region.faded_reach.name"
+        },
+        "width": 24,
+        "height": 16
+      },
+      "scribe": {
+        "id": "scribe_7c9e66797425",
+        "player_name": "Ronald",
+        "at": [
+          4,
+          3
+        ],
+        "facing": "se",
+        "hp": 20,
+        "max_hp": 20,
+        "ink": 6,
+        "max_ink": 6,
+        "attack_bonus": 4,
+        "defense": 13,
+        "sets": [
+          {
+            "main_hand": {
+              "essence": "cut",
+              "form": "short_blade",
+              "grip": "one_hand"
+            }
+          }
+        ],
+        "active_set": 0,
+        "level": 1,
+        "xp": 0,
+        "xp_next": 100,
+        "seals": 42,
+        "max_sets": 2,
+        "faded_until": null,
+        "inventory": [
+          {
+            "stack_id": "stack_a1",
+            "item": "tincture",
+            "qty": 2
+          },
+          {
+            "stack_id": "stack_b2",
+            "item": "dried_ink",
+            "qty": 7
+          }
+        ],
+        "slots": 15,
+        "anchors_seen": [
+          {
+            "anchor_id": "anchor_clearing",
+            "map": "first_clearing",
+            "at": [
+              2,
+              2
+            ]
+          },
+          {
+            "anchor_id": "anchor_crypt",
+            "map": "whispering_crypt",
+            "at": [
+              3,
+              4
+            ]
+          }
+        ],
+        "trade": {
+          "with": "scribe_0b44e1d9a2f3",
+          "mine": {
+            "stacks": [
+              {
+                "stack_id": "stack_a1",
+                "item": "tincture",
+                "qty": 1
+              }
+            ],
+            "seals": 0
+          },
+          "theirs": {
+            "stacks": [],
+            "seals": 25
+          },
+          "confirmed": {
+            "mine": false,
+            "theirs": true
+          },
+          "revision": 3
+        }
+      },
+      "bound_anchor": "anchor_clearing",
+      "tiles": [
+        [
+          3,
+          2,
+          "ground"
+        ],
+        [
+          4,
+          2,
+          "ground"
+        ],
+        [
+          5,
+          2,
+          "ground"
+        ],
+        [
+          5,
+          3,
+          "water"
+        ],
+        [
+          4,
+          4,
+          "ground"
+        ]
+      ],
+      "entities": [
+        {
+          "id": "anchor_clearing",
+          "kind": "anchor",
+          "at": [
+            2,
+            2
+          ]
+        },
+        {
+          "id": "group_first_steps",
+          "kind": "group",
+          "at": [
+            8,
+            6
+          ],
+          "status": "present",
+          "encounter": {
+            "id": "rift_first_steps",
+            "name_key": "encounter.rift_first_steps.name",
+            "level": 1
+          },
+          "tags": [
+            "formless",
+            "hostile"
+          ]
+        },
+        {
+          "id": "ink_trader",
+          "kind": "npc",
+          "at": [
+            3,
+            3
+          ],
+          "name_key": "npc.ink_trader.name",
+          "tags": [
+            "merchant"
+          ],
+          "merchant": {
+            "sells": [
+              "tincture",
+              "ink_vial",
+              "satchel"
+            ],
+            "buys_materials": true
+          }
+        }
+      ],
+      "path": [
+        [
+          5,
+          4
+        ],
+        [
+          6,
+          5
+        ]
+      ],
+      "quests": [],
+      "others": []
+    },
+    "turn": {
+      "actor": "scribe_7c9e66797425",
+      "available_actions": [
+        {
+          "action": "move_to",
+          "actor_id": "scribe_7c9e66797425",
+          "params": {},
+          "open_params": [
+            "x",
+            "y"
+          ]
+        },
+        {
+          "action": "stop",
+          "actor_id": "scribe_7c9e66797425",
+          "params": {}
+        },
+        {
+          "action": "talk_to",
+          "actor_id": "scribe_7c9e66797425",
+          "params": {
+            "npc_id": "ink_trader"
+          }
+        },
+        {
+          "action": "use_item",
+          "actor_id": "scribe_7c9e66797425",
+          "params": {
+            "stack_id": "stack_a1"
+          }
+        },
+        {
+          "action": "discard_item",
+          "actor_id": "scribe_7c9e66797425",
+          "params": {
+            "stack_id": "stack_a1",
+            "qty": 1
+          }
+        },
+        {
+          "action": "trade_cancel",
+          "actor_id": "scribe_7c9e66797425",
+          "params": {}
+        }
+      ]
+    }
+  }
+}

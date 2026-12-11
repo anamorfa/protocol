@@ -92,6 +92,52 @@
                                   "count": { "type": "integer", "minimum": 0 }, "of": { "type": "integer", "minimum": 1 } } }
       }
     },
+    "stack": {
+      "description": "A stack in an inventory: one item, up to its stack_max, taking one slot. stack_id is made by the server and is unique; it is never held in two places.",
+      "type": "object", "additionalProperties": false, "required": ["stack_id", "item", "qty"],
+      "properties": { "stack_id": { "$ref": "#/$defs/id" }, "item": { "$ref": "#/$defs/id" }, "qty": { "type": "integer", "minimum": 1 } }
+    },
+    "stack_part": {
+      "description": "Some of a stack, as offered in a trade.",
+      "type": "object", "additionalProperties": false, "required": ["stack_id", "qty"],
+      "properties": { "stack_id": { "$ref": "#/$defs/id" }, "qty": { "type": "integer", "minimum": 1 } }
+    },
+    "offered_stack": {
+      "description": "Some of a stack, as the other side hears it: item says what is offered, since stack ids belong to the offering Scribe's inventory.",
+      "type": "object", "additionalProperties": false, "required": ["stack_id", "item", "qty"],
+      "properties": { "stack_id": { "$ref": "#/$defs/id" }, "item": { "$ref": "#/$defs/id" }, "qty": { "type": "integer", "minimum": 1 } }
+    },
+    "offer": {
+      "description": "One side's whole offer in a trade: parts of its stacks, each naming its item, and Seals.",
+      "type": "object", "additionalProperties": false, "required": ["stacks", "seals"],
+      "properties": { "stacks": { "type": "array", "items": { "$ref": "#/$defs/offered_stack" } },
+                      "seals": { "type": "integer", "minimum": 0 } }
+    },
+    "trade": {
+      "description": "A trade in progress: mine and theirs are the two offers; confirmed says who confirmed the offers as they are now; revision names the offers as they are now (trade_confirm sends it back).",
+      "type": "object", "additionalProperties": false, "required": ["with", "mine", "theirs", "confirmed", "revision"],
+      "properties": {
+        "with": { "$ref": "#/$defs/scribe_id" }, "mine": { "$ref": "#/$defs/offer" }, "theirs": { "$ref": "#/$defs/offer" },
+        "revision": { "$ref": "#/$defs/trade_revision" },
+        "confirmed": { "type": "object", "additionalProperties": false, "required": ["mine", "theirs"],
+                       "properties": { "mine": { "type": "boolean" }, "theirs": { "type": "boolean" } } }
+      }
+    },
+    "trade_revision": {
+      "description": "Names the offers of a trade as they are now: 0 when the trade opens, raised by the server at every change of either offer. trade_confirm must send back the current one.",
+      "type": "integer", "minimum": 0
+    },
+    "item_qty": {
+      "description": "A quantity of an item that has no stack yet: a drop or a reward.",
+      "type": "object", "additionalProperties": false, "required": ["item", "qty"],
+      "properties": { "item": { "$ref": "#/$defs/id" }, "qty": { "type": "integer", "minimum": 1 } }
+    },
+    "item_effect": {
+      "description": "What a consumable does when used, as in content: exactly one of heal_hp, restore_ink or add_slots.",
+      "type": "object", "additionalProperties": false, "minProperties": 1, "maxProperties": 1,
+      "properties": { "heal_hp": { "type": "integer", "minimum": 1 }, "restore_ink": { "type": "integer", "minimum": 1 },
+                      "add_slots": { "type": "integer", "minimum": 1 } }
+    },
     "world_entity": {
       "description": "An Anchor, a passage to another map, an NPC or an enemy group the Scribe sees.",
       "oneOf": [
@@ -105,7 +151,11 @@
           "description": "Someone to talk to, standing next to them.",
           "properties": { "id": { "$ref": "#/$defs/id" }, "kind": { "const": "npc" }, "at": { "$ref": "#/$defs/tile" },
                           "name_key": { "$ref": "#/$defs/text_key" },
-                          "tags": { "type": "array", "items": { "$ref": "#/$defs/id" }, "uniqueItems": true } } },
+                          "tags": { "type": "array", "items": { "$ref": "#/$defs/id" }, "uniqueItems": true },
+                          "merchant": { "description": "Only on a merchant: the items it sells (prices in GET /items) and whether it buys materials.",
+                                        "type": "object", "additionalProperties": false, "required": ["sells", "buys_materials"],
+                                        "properties": { "sells": { "type": "array", "items": { "$ref": "#/$defs/id" }, "uniqueItems": true },
+                                                        "buys_materials": { "type": "boolean" } } } } },
         { "type": "object", "additionalProperties": false, "required": ["id", "kind", "at", "status", "encounter", "tags"],
           "description": "slots comes with asking_help, and only then.",
           "if": { "properties": { "status": { "const": "asking_help" } }, "required": ["status"] },

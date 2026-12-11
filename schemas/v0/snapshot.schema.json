@@ -58,7 +58,7 @@
       "description": "The Scribe on the map.",
       "type": "object",
       "required": ["id", "player_name", "at", "facing", "hp", "max_hp", "ink", "max_ink", "attack_bonus", "defense",
-                   "sets", "active_set", "level", "xp", "seals", "max_sets", "faded_until"],
+                   "sets", "active_set", "level", "xp", "seals", "max_sets", "faded_until", "inventory", "slots", "anchors_seen", "trade"],
       "properties": {
         "id": { "$ref": "common.schema.json#/$defs/scribe_id" },
         "player_name": { "type": "string", "minLength": 1 },
@@ -67,6 +67,14 @@
         "xp_next": { "description": "Total XP of the next level; absent at the maximum level.", "type": "integer", "minimum": 1 },
         "seals": { "type": "integer", "minimum": 0 },
         "max_sets": { "description": "How many gear sets this character may prepare.", "type": "integer", "minimum": 1 },
+        "inventory": { "description": "The stacks the Scribe carries.", "type": "array", "items": { "$ref": "common.schema.json#/$defs/stack" } },
+        "slots": { "description": "How many stacks it may carry (starting slots plus satchels, up to the maximum in content).", "type": "integer", "minimum": 1 },
+        "anchors_seen": { "description": "The Anchors it may travel to (travel_to).", "type": "array", "items": {
+          "type": "object", "additionalProperties": false, "required": ["anchor_id", "map", "at"],
+          "properties": { "anchor_id": { "$ref": "common.schema.json#/$defs/id" }, "map": { "$ref": "common.schema.json#/$defs/id" },
+                          "at": { "$ref": "common.schema.json#/$defs/tile" } } } },
+        "trade": { "description": "The trade in progress; null when there is none.",
+                   "oneOf": [{ "$ref": "common.schema.json#/$defs/trade" }, { "type": "null" }] },
         "faded_until": { "description": "While fading (after a fall nobody remade): when it ends, or sooner if the Scribe rests at an Anchor. null when not fading.",
                          "oneOf": [{ "type": "string", "format": "date-time" }, { "type": "null" }] },
         "at": { "$ref": "common.schema.json#/$defs/tile" },

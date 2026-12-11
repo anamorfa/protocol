@@ -1,0 +1,15 @@
+{
+  "api_v": "0.11",
+  "type": "event",
+  "seq": 44,
+  "payload": {
+    "events": [
+      { "e": "rift_ended", "group": "group_first_steps", "outcome": "won",
+        "reward": { "xp": 20, "seals": 5, "items": [ { "item": "dried_ink", "qty": 2 } ], "lost": [ { "item": "tincture", "qty": 1 } ] },
+        "respawn_at": "2026-11-28T15:05:00Z" },
+      { "e": "quest_completed", "quest_id": "ink_for_the_trader",
+        "reward": { "xp": 30, "seals": 5, "set": false, "items": [ { "item": "tincture", "qty": 1 } ], "lost": [] } }
+    ],
+    "turn": { "actor": "scribe_7c9e66797425", "available_actions": [] }
+  }
+}

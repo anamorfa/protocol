@@ -1,0 +1,6 @@
+{
+  "api_v": "0.11",
+  "type": "action",
+  "request_id": "c-9",
+  "payload": { "action": "buy", "actor_id": "scribe_7c9e66797425", "params": { "npc_id": "ink_trader", "qty": 1 } }
+}

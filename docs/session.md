@@ -165,7 +165,7 @@ Every message is in the envelope (`envelope`, `client-message`, `server-message`
 The connection stays alive only while the player's access does. Before the access token expires,
 refresh it and send the new one:
 
-    { "api_v": "0.10", "type": "reauth", "payload": { "access_token": "<new token>" } }
+    { "api_v": "0.11", "type": "reauth", "payload": { "access_token": "<new token>" } }
 
 There is no reply when it is accepted. The token must belong to the same player and client and carry
 `play`. If it does not, or if the access expires first (for example because the player revoked the
@@ -250,7 +250,7 @@ vision radius, with line of sight. Scribes never block each other: several may s
 - Changes come in `presence` messages, at most one per tick:
 
   ```json
-  { "api_v": "0.10", "type": "presence", "payload": {
+  { "api_v": "0.11", "type": "presence", "payload": {
       "seen":  [ { "entity": "scribe_0b44e1d9a2f3", "name": "Ilúria", "at": [12, 7], "facing": "s",
                    "main_hand": { "essence": "cut", "form": "polearm" }, "off_hand": null } ],
       "moved": [ { "entity": "scribe_51aa09c2bb10", "at": [13, 7], "facing": "e" } ],
@@ -294,7 +294,7 @@ someone inside asks for help.
   own numbered `watch_started`, then the fight comes in unnumbered `rift_view` messages:
 
   ```json
-  { "api_v": "0.10", "type": "rift_view", "payload": { "group": "group_first_steps", "kind": "full",
+  { "api_v": "0.11", "type": "rift_view", "payload": { "group": "group_first_steps", "kind": "full",
       "rift": { "...": "as in the snapshot" }, "turn": { "actor": "scribe_7c9e66797425" } } }
   ```
 
@@ -345,10 +345,69 @@ someone inside asks for help.
   `enter_rift {group_id, help: true}`, which joins it.
 - **Rejections:** `action.rejected.not_beside_npc`, `not_talking`, `no_such_option`, `no_help_asked`.
 
+## Items and the economy
+
+Items are content (`GET /items`, names by `name_key` in the text catalog). A consumable has one
+`effect`: `heal_hp`, `restore_ink` or `add_slots`; a material does nothing yet but sells and trades.
+Seals finally have uses: merchants, the market (fee) and fast travel.
+
+- **Inventory.** The Scribe in the snapshot has `inventory` (a list of stacks `{stack_id, item, qty}`),
+  `slots` (how many stacks it may carry) and Seals. A stack holds one item, up to its `stack_max`, and
+  takes one slot. Every stack has its own `stack_id`, made by the server and never held in two places.
+  `inventory_changed {stacks, slots, seals, reason}` carries the **whole** inventory after any change;
+  `reason` is `drop`, `quest`, `bought`, `sold`, `used`, `discarded`, `delivered` (a quest step took
+  them), `traded`, `listed`, `market_bought`, `collected` or `travelled`. What does not fit is lost: `rift_ended` and
+  `quest_completed` rewards say what came (`items`) and what was lost (`lost`), both `{item, qty}`.
+- **Using.** Outside Rifts, `use_item {stack_id}` spends one unit of a consumable: `item_used {item,
+  effect}`, then the changes it made. With nothing to do (hp full, Ink full, slots at the maximum) it is
+  refused and nothing is spent. `discard_item {stack_id, qty}` destroys units.
+- **The merchant.** An NPC with `merchant` in `world.entities` (`sells`, `buys_materials`): beside it,
+  `buy {npc_id, item, qty}` and `sell {npc_id, stack_id, qty}`, at the prices of `GET /items`
+  (`buy_price` to buy, `sell_price` to sell a material). A merchant never runs out.
+- **Direct trade.** Same map, within `trade.max_distance` tiles, outside Rifts. `trade_request
+  {scribe_id}` makes the other side hear `trade_requested {from}`; it answers `trade_accept` or
+  `trade_decline`, and both hear `trade_opened {with}` or `trade_cancelled`. Each side sets its **whole**
+  offer with `trade_offer {stacks: [{stack_id, qty}], seals}`; both then hear `trade_updated {mine,
+  theirs, confirmed, revision}` (from their own point of view; each offered stack is `{stack_id, item, qty}`, so
+  the other side sees which item is offered), and any new offer clears both confirmations.
+  The `revision` is 0 when the trade opens and the server raises it at every change of either offer.
+  `trade_confirm {revision}` confirms the offers of that revision, the last one the client heard: if
+  an offer changed meanwhile, the confirmation is refused with `trade_changed` and nothing changes, so
+  a confirmation in flight never confirms an offer its sender has not seen.
+  When both have sent `trade_confirm`, the server checks both inventories as they are then and applies
+  the trade to both Scribes in one write: `trade_done {with}` and `inventory_changed` (`traded`). It
+  ends without change with `trade_cancelled {reason}`: `cancelled`, `declined`, `too_far`, `in_rift`,
+  `left` or `failed` (the final check did not pass). Offering a stack does not lock it. A Scribe is in
+  one trade at a time; the snapshot's `trade` (null or `{with, mine, theirs, confirmed, revision}`) restores it.
+- **The market**, only standing on an Anchor. `market_list {stack_id, qty, price_each}` moves the items
+  from the inventory to a listing. `market_search {item?}` answers with an unnumbered `market_view
+  {listings, own}` (as `rift_view`, never replayed): `listings` cheapest first with `mine`, and `own`
+  with each of the Scribe's listings, what is `sold`, the Seals `owed_seals` (after the fee) and its
+  `state` (`active`, `sold_out`, `cancelled`, `expired`). `market_buy {listing_id, qty}` pays `qty x
+  price_each` and gives the items; any quantity up to what is left. `market_cancel {listing_id}` takes a
+  listing off. `market_collect` gives the seller the owed Seals and the items of cancelled or expired
+  listings (`inventory_changed`, `collected`); it is the one way, whether the seller was online at the
+  sale or not. The fee is a share of each sale (`market.fee_percent`), destroyed.
+- **Fast travel.** `travel_to {anchor_id}`, standing on an Anchor, to any Anchor in the Scribe's
+  `anchors_seen` (`{anchor_id, map, at}`). It costs Seals by the distance (`travel.base_seals` plus
+  `travel.seals_per_map` for each passage on the way). `travelled {anchor_id, map, at, seals}` follows,
+  then `inventory_changed` (`travelled`). Not in a Rift, not in a trade.
+- **Available actions.** `available_actions` offers the economy actions that apply now, as it does for
+  the others.
+- **Rejections** (`action.rejected.<key>`): `not_enough_items` (the stack or quantity is not there),
+  `no_room` (it would not fit), `nothing_to_do` (using it would change nothing), `not_a_consumable`,
+  `not_beside_merchant`, `not_sold_here` (the merchant does not sell it), `not_bought_here` (it does not
+  buy it), `not_enough_seals`, `not_on_anchor`, `anchor_not_seen`, `unreachable` (no way leads to that Anchor's map), `too_far` (for a trade),
+  `busy_trading` (you or the other are in a trade, or in a Rift), `no_trade` (no trade, or no request,
+  to answer), `trade_changed` (the `revision` of a `trade_confirm` is not the current one: an offer changed after the
+  revision it names), `trade_limit` (too many
+  trades this hour), `listing_limit` (too many listings), `no_such_listing`, `listing_gone` (sold out,
+  cancelled or expired meanwhile).
+
 ## Versions
 
 Every message carries `api_v` (`MAJOR.MINOR`). While the major is 0, a different minor version is
-incompatible: a server on 0.10 answers `message.unsupported_version` to a client on 0.9, and the
+incompatible: a server on 0.11 answers `message.unsupported_version` to a client on 0.10, and the
 other way round.
 
 ## 6. Reconnect

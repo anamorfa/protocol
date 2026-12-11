@@ -1,0 +1,16 @@
+{
+  "api_v": "0.11",
+  "type": "event",
+  "seq": 40,
+  "payload": {
+    "events": [
+      { "e": "inventory_changed", "reason": "drop", "slots": 15, "seals": 12,
+        "stacks": [ { "stack_id": "stack_a1", "item": "tincture", "qty": 2 }, { "stack_id": "stack_b2", "item": "dried_ink", "qty": 7 } ] },
+      { "e": "item_used", "item": "tincture", "effect": { "heal_hp": 10 } },
+      { "e": "item_used", "item": "satchel", "effect": { "add_slots": 5 } },
+      { "e": "inventory_changed", "reason": "used", "slots": 20, "seals": 12,
+        "stacks": [ { "stack_id": "stack_b2", "item": "dried_ink", "qty": 7 } ] }
+    ],
+    "turn": { "actor": "scribe_7c9e66797425", "available_actions": [] }
+  }
+}

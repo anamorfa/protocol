@@ -1,5 +1,5 @@
 {
-  "api_v": "0.10",
+  "api_v": "0.11",
   "type": "snapshot",
   "seq": 12,
   "payload": {
@@ -47,7 +47,11 @@
         "xp_next": 100,
         "seals": 0,
         "max_sets": 2,
-        "faded_until": null
+        "faded_until": null,
+        "inventory": [],
+        "slots": 15,
+        "anchors_seen": [],
+        "trade": null
       },
       "bound_anchor": "anchor_clearing",
       "tiles": [

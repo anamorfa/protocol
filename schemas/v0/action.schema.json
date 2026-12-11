@@ -12,7 +12,10 @@
       "required": ["action", "actor_id", "params"],
       "properties": {
         "action": { "enum": ["attack", "reshape", "fix", "move", "end_turn", "leave_rift", "move_to", "stop", "rest", "enter_rift",
-                              "ask_help", "cancel_help", "watch_rift", "stop_watching", "talk_to", "choose", "end_talk"] },
+                              "ask_help", "cancel_help", "watch_rift", "stop_watching", "talk_to", "choose", "end_talk",
+                              "use_item", "discard_item", "buy", "sell", "travel_to", "trade_request", "trade_accept", "trade_decline",
+                              "trade_offer", "trade_confirm", "trade_cancel", "market_list", "market_search", "market_buy",
+                              "market_cancel", "market_collect"] },
         "actor_id": { "$ref": "common.schema.json#/$defs/id" },
         "params": { "type": "object" }
       },
@@ -33,8 +36,89 @@
         { "type": "object", "properties": { "action": { "const": "stop_watching" }, "params": { "$ref": "#/$defs/no_params" } } },
         { "type": "object", "properties": { "action": { "const": "talk_to" }, "params": { "$ref": "#/$defs/talk_to_params" } } },
         { "type": "object", "properties": { "action": { "const": "choose" }, "params": { "$ref": "#/$defs/choose_params" } } },
-        { "type": "object", "properties": { "action": { "const": "end_talk" }, "params": { "$ref": "#/$defs/no_params" } } }
+        { "type": "object", "properties": { "action": { "const": "end_talk" }, "params": { "$ref": "#/$defs/no_params" } } },
+        { "type": "object", "properties": { "action": { "const": "use_item" }, "params": { "$ref": "#/$defs/use_item_params" } } },
+        { "type": "object", "properties": { "action": { "const": "discard_item" }, "params": { "$ref": "#/$defs/discard_item_params" } } },
+        { "type": "object", "properties": { "action": { "const": "buy" }, "params": { "$ref": "#/$defs/buy_params" } } },
+        { "type": "object", "properties": { "action": { "const": "sell" }, "params": { "$ref": "#/$defs/sell_params" } } },
+        { "type": "object", "properties": { "action": { "const": "travel_to" }, "params": { "$ref": "#/$defs/travel_to_params" } } },
+        { "type": "object", "properties": { "action": { "const": "trade_request" }, "params": { "$ref": "#/$defs/trade_request_params" } } },
+        { "type": "object", "properties": { "action": { "const": "trade_accept" }, "params": { "$ref": "#/$defs/no_params" } } },
+        { "type": "object", "properties": { "action": { "const": "trade_decline" }, "params": { "$ref": "#/$defs/no_params" } } },
+        { "type": "object", "properties": { "action": { "const": "trade_offer" }, "params": { "$ref": "#/$defs/trade_offer_params" } } },
+        { "type": "object", "properties": { "action": { "const": "trade_confirm" }, "params": { "$ref": "#/$defs/trade_confirm_params" } } },
+        { "type": "object", "properties": { "action": { "const": "trade_cancel" }, "params": { "$ref": "#/$defs/no_params" } } },
+        { "type": "object", "properties": { "action": { "const": "market_list" }, "params": { "$ref": "#/$defs/market_list_params" } } },
+        { "type": "object", "properties": { "action": { "const": "market_search" }, "params": { "$ref": "#/$defs/market_search_params" } } },
+        { "type": "object", "properties": { "action": { "const": "market_buy" }, "params": { "$ref": "#/$defs/market_buy_params" } } },
+        { "type": "object", "properties": { "action": { "const": "market_cancel" }, "params": { "$ref": "#/$defs/market_cancel_params" } } },
+        { "type": "object", "properties": { "action": { "const": "market_collect" }, "params": { "$ref": "#/$defs/no_params" } } }
       ]
+    },
+    "use_item_params": {
+      "description": "Use one unit of a consumable stack, outside Rifts.",
+      "type": "object", "required": ["stack_id"],
+      "properties": { "stack_id": { "$ref": "common.schema.json#/$defs/id" } }, "additionalProperties": false
+    },
+    "discard_item_params": {
+      "description": "Destroy qty units of a stack.",
+      "type": "object", "required": ["stack_id", "qty"],
+      "properties": { "stack_id": { "$ref": "common.schema.json#/$defs/id" }, "qty": { "type": "integer", "minimum": 1 } }, "additionalProperties": false
+    },
+    "buy_params": {
+      "description": "Buy qty of an item from the merchant beside the Scribe, at its buy_price.",
+      "type": "object", "required": ["npc_id", "item", "qty"],
+      "properties": { "npc_id": { "$ref": "common.schema.json#/$defs/id" }, "item": { "$ref": "common.schema.json#/$defs/id" }, "qty": { "type": "integer", "minimum": 1 } },
+      "additionalProperties": false
+    },
+    "sell_params": {
+      "description": "Sell qty units of a material stack to the merchant beside the Scribe, at its sell_price.",
+      "type": "object", "required": ["npc_id", "stack_id", "qty"],
+      "properties": { "npc_id": { "$ref": "common.schema.json#/$defs/id" }, "stack_id": { "$ref": "common.schema.json#/$defs/id" }, "qty": { "type": "integer", "minimum": 1 } },
+      "additionalProperties": false
+    },
+    "travel_to_params": {
+      "description": "From an Anchor, travel to an Anchor the Scribe has seen (anchors_seen), for Seals.",
+      "type": "object", "required": ["anchor_id"],
+      "properties": { "anchor_id": { "$ref": "common.schema.json#/$defs/id" } }, "additionalProperties": false
+    },
+    "trade_request_params": {
+      "description": "Ask a Scribe on the same map, near enough, to trade.",
+      "type": "object", "required": ["scribe_id"],
+      "properties": { "scribe_id": { "$ref": "common.schema.json#/$defs/scribe_id" } }, "additionalProperties": false
+    },
+    "trade_confirm_params": {
+      "description": "Confirm the offers as they were at this revision (the revision of the last trade_updated or of the snapshot's trade). If the offers changed since, it is refused with trade_changed.",
+      "type": "object", "required": ["revision"],
+      "properties": { "revision": { "type": "integer", "minimum": 0 } }, "additionalProperties": false
+    },
+    "trade_offer_params": {
+      "description": "Set this side's whole offer; it replaces the last one and clears both confirmations.",
+      "type": "object", "required": ["stacks", "seals"],
+      "properties": { "stacks": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/stack_part" } },
+                      "seals": { "type": "integer", "minimum": 0 } },
+      "additionalProperties": false
+    },
+    "market_list_params": {
+      "description": "At an Anchor, list qty units of a stack at a fixed price each, in Seals.",
+      "type": "object", "required": ["stack_id", "qty", "price_each"],
+      "properties": { "stack_id": { "$ref": "common.schema.json#/$defs/id" }, "qty": { "type": "integer", "minimum": 1 }, "price_each": { "type": "integer", "minimum": 1 } },
+      "additionalProperties": false
+    },
+    "market_search_params": {
+      "description": "At an Anchor, ask for the listings, cheapest first, of one item or of all; the answer is a market_view.",
+      "type": "object",
+      "properties": { "item": { "$ref": "common.schema.json#/$defs/id" } }, "additionalProperties": false
+    },
+    "market_buy_params": {
+      "description": "At an Anchor, buy qty units of a listing at its price each.",
+      "type": "object", "required": ["listing_id", "qty"],
+      "properties": { "listing_id": { "$ref": "common.schema.json#/$defs/id" }, "qty": { "type": "integer", "minimum": 1 } }, "additionalProperties": false
+    },
+    "market_cancel_params": {
+      "description": "At an Anchor, take one of the Scribe's own listings off the market.",
+      "type": "object", "required": ["listing_id"],
+      "properties": { "listing_id": { "$ref": "common.schema.json#/$defs/id" } }, "additionalProperties": false
     },
     "attack_params": {
       "type": "object",

@@ -1,5 +1,5 @@
 {
-  "api_v": "0.10",
+  "api_v": "0.11",
   "type": "snapshot",
   "seq": 12,
   "payload": {
@@ -45,7 +45,12 @@
         "xp": 140,
         "xp_next": 300,
         "seals": 12,
-        "max_sets": 2, "faded_until": null
+        "max_sets": 2,
+        "faded_until": null,
+        "inventory": [],
+        "slots": 15,
+        "anchors_seen": [],
+        "trade": null
       },
       "bound_anchor": "anchor_clearing",
       "tiles": [
@@ -113,7 +118,8 @@
           5
         ]
       ],
-      "quests": [], "others": []
+      "quests": [],
+      "others": []
     },
     "turn": {
       "actor": "scribe_7c9e66797425",

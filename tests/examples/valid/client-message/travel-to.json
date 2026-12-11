@@ -1,0 +1,6 @@
+{
+  "api_v": "0.11",
+  "type": "action",
+  "request_id": "c-9",
+  "payload": { "action": "travel_to", "actor_id": "scribe_7c9e66797425", "params": { "anchor_id": "anchor_crypt" } }
+}

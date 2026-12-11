@@ -1,0 +1,10 @@
+{
+  "items": {
+    "tincture":     { "name_key": "item.tincture.name", "kind": "consumable", "tags": ["potion"], "stack_max": 10, "buy_price": 8, "effect": { "heal_hp": 10 } },
+    "ink_vial":     { "name_key": "item.ink_vial.name", "kind": "consumable", "tags": ["potion"], "stack_max": 10, "buy_price": 6, "effect": { "restore_ink": 3 } },
+    "satchel":      { "name_key": "item.satchel.name", "kind": "consumable", "tags": [], "stack_max": 1, "buy_price": 50, "effect": { "add_slots": 5 } },
+    "dried_ink":    { "name_key": "item.dried_ink.name", "kind": "material", "tags": ["ink"], "stack_max": 20, "sell_price": 2 },
+    "form_shard":   { "name_key": "item.form_shard.name", "kind": "material", "tags": ["shard"], "stack_max": 20, "sell_price": 5 },
+    "trapped_echo": { "name_key": "item.trapped_echo.name", "kind": "material", "tags": ["echo"], "stack_max": 5, "sell_price": 12 }
+  }
+}

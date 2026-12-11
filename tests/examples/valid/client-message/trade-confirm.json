@@ -1,0 +1,6 @@
+{
+  "api_v": "0.11",
+  "type": "action",
+  "request_id": "c-9",
+  "payload": { "action": "trade_confirm", "actor_id": "scribe_7c9e66797425", "params": { "revision": 3 } }
+}

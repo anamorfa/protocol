@@ -1,4 +1,4 @@
-{ "api_v": "0.10", "type": "event", "seq": 9, "request_id": "c-8",
+{ "api_v": "0.11", "type": "event", "seq": 9, "request_id": "c-8",
   "payload": {
     "events": [
       { "e": "moved", "entity": "scribe_7c9e66797425", "from": "front", "to": "middle" },

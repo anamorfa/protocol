@@ -1,0 +1,15 @@
+{
+  "api_v": "0.11",
+  "type": "market_view",
+  "payload": {
+    "listings": [
+      { "listing_id": "listing_77", "item": "dried_ink", "qty_left": 5, "price_each": 3, "mine": false },
+      { "listing_id": "listing_91", "item": "dried_ink", "qty_left": 2, "price_each": 4, "mine": true }
+    ],
+    "own": [
+      { "listing_id": "listing_91", "item": "dried_ink", "qty_left": 2, "sold": 3, "owed_seals": 11, "state": "active" },
+      { "listing_id": "listing_60", "item": "form_shard", "qty_left": 0, "sold": 1, "owed_seals": 9, "state": "sold_out" },
+      { "listing_id": "listing_58", "item": "trapped_echo", "qty_left": 1, "sold": 0, "owed_seals": 0, "state": "expired" }
+    ]
+  }
+}

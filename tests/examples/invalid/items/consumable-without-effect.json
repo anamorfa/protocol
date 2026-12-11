@@ -1,0 +1,1 @@
+{ "items": { "tincture": { "name_key": "item.tincture.name", "kind": "consumable", "tags": [], "stack_max": 10, "buy_price": 8 } } }
