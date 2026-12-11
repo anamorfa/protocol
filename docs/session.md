@@ -368,7 +368,8 @@ Seals finally have uses: merchants, the market (fee) and fast travel.
   {scribe_id}` makes the other side hear `trade_requested {from}`; it answers `trade_accept` or
   `trade_decline`, and both hear `trade_opened {with}` or `trade_cancelled`. Each side sets its **whole**
   offer with `trade_offer {stacks: [{stack_id, qty}], seals}`; both then hear `trade_updated {mine,
-  theirs, confirmed}` (from their own point of view), and any new offer clears both confirmations.
+  theirs, confirmed}` (from their own point of view; each offered stack is `{stack_id, item, qty}`, so
+  the other side sees which item is offered), and any new offer clears both confirmations.
   When both have sent `trade_confirm`, the server checks both inventories as they are then and applies
   the trade to both Scribes in one write: `trade_done {with}` and `inventory_changed` (`traded`). It
   ends without change with `trade_cancelled {reason}`: `cancelled`, `declined`, `too_far`, `in_rift`,

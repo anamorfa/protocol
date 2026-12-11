@@ -7,7 +7,7 @@
       { "e": "trade_requested", "from": "scribe_0b44e1d9a2f3" },
       { "e": "trade_opened", "with": "scribe_0b44e1d9a2f3" },
       { "e": "trade_updated",
-        "mine": { "stacks": [ { "stack_id": "stack_a1", "qty": 1 } ], "seals": 0 },
+        "mine": { "stacks": [ { "stack_id": "stack_a1", "item": "tincture", "qty": 1 } ], "seals": 0 },
         "theirs": { "stacks": [], "seals": 25 },
         "confirmed": { "mine": false, "theirs": true } },
       { "e": "trade_done", "with": "scribe_0b44e1d9a2f3" },

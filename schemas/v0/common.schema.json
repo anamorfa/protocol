@@ -102,10 +102,15 @@
       "type": "object", "additionalProperties": false, "required": ["stack_id", "qty"],
       "properties": { "stack_id": { "$ref": "#/$defs/id" }, "qty": { "type": "integer", "minimum": 1 } }
     },
+    "offered_stack": {
+      "description": "Some of a stack, as the other side hears it: item says what is offered, since stack ids belong to the offering Scribe's inventory.",
+      "type": "object", "additionalProperties": false, "required": ["stack_id", "item", "qty"],
+      "properties": { "stack_id": { "$ref": "#/$defs/id" }, "item": { "$ref": "#/$defs/id" }, "qty": { "type": "integer", "minimum": 1 } }
+    },
     "offer": {
-      "description": "One side's whole offer in a trade: parts of its stacks and Seals.",
+      "description": "One side's whole offer in a trade: parts of its stacks, each naming its item, and Seals.",
       "type": "object", "additionalProperties": false, "required": ["stacks", "seals"],
-      "properties": { "stacks": { "type": "array", "items": { "$ref": "#/$defs/stack_part" } },
+      "properties": { "stacks": { "type": "array", "items": { "$ref": "#/$defs/offered_stack" } },
                       "seals": { "type": "integer", "minimum": 0 } }
     },
     "trade": {

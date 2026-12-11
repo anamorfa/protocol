@@ -85,6 +85,7 @@
             "stacks": [
               {
                 "stack_id": "stack_a1",
+                "item": "tincture",
                 "qty": 1
               }
             ],
