@@ -114,13 +114,18 @@
                       "seals": { "type": "integer", "minimum": 0 } }
     },
     "trade": {
-      "description": "A trade in progress: mine and theirs are the two offers; confirmed says who confirmed the offers as they are now.",
-      "type": "object", "additionalProperties": false, "required": ["with", "mine", "theirs", "confirmed"],
+      "description": "A trade in progress: mine and theirs are the two offers; confirmed says who confirmed the offers as they are now; revision names the offers as they are now (trade_confirm sends it back).",
+      "type": "object", "additionalProperties": false, "required": ["with", "mine", "theirs", "confirmed", "revision"],
       "properties": {
         "with": { "$ref": "#/$defs/scribe_id" }, "mine": { "$ref": "#/$defs/offer" }, "theirs": { "$ref": "#/$defs/offer" },
+        "revision": { "$ref": "#/$defs/trade_revision" },
         "confirmed": { "type": "object", "additionalProperties": false, "required": ["mine", "theirs"],
                        "properties": { "mine": { "type": "boolean" }, "theirs": { "type": "boolean" } } }
       }
+    },
+    "trade_revision": {
+      "description": "Names the offers of a trade as they are now: 0 when the trade opens, raised by the server at every change of either offer. trade_confirm must send back the current one.",
+      "type": "integer", "minimum": 0
     },
     "item_qty": {
       "description": "A quantity of an item that has no stack yet: a drop or a reward.",

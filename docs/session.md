@@ -368,13 +368,17 @@ Seals finally have uses: merchants, the market (fee) and fast travel.
   {scribe_id}` makes the other side hear `trade_requested {from}`; it answers `trade_accept` or
   `trade_decline`, and both hear `trade_opened {with}` or `trade_cancelled`. Each side sets its **whole**
   offer with `trade_offer {stacks: [{stack_id, qty}], seals}`; both then hear `trade_updated {mine,
-  theirs, confirmed}` (from their own point of view; each offered stack is `{stack_id, item, qty}`, so
+  theirs, confirmed, revision}` (from their own point of view; each offered stack is `{stack_id, item, qty}`, so
   the other side sees which item is offered), and any new offer clears both confirmations.
+  The `revision` is 0 when the trade opens and the server raises it at every change of either offer.
+  `trade_confirm {revision}` confirms the offers of that revision, the last one the client heard: if
+  an offer changed meanwhile, the confirmation is refused with `trade_changed` and nothing changes, so
+  a confirmation in flight never confirms an offer its sender has not seen.
   When both have sent `trade_confirm`, the server checks both inventories as they are then and applies
   the trade to both Scribes in one write: `trade_done {with}` and `inventory_changed` (`traded`). It
   ends without change with `trade_cancelled {reason}`: `cancelled`, `declined`, `too_far`, `in_rift`,
   `left` or `failed` (the final check did not pass). Offering a stack does not lock it. A Scribe is in
-  one trade at a time; the snapshot's `trade` (null or `{with, mine, theirs, confirmed}`) restores it.
+  one trade at a time; the snapshot's `trade` (null or `{with, mine, theirs, confirmed, revision}`) restores it.
 - **The market**, only standing on an Anchor. `market_list {stack_id, qty, price_each}` moves the items
   from the inventory to a listing. `market_search {item?}` answers with an unnumbered `market_view
   {listings, own}` (as `rift_view`, never replayed): `listings` cheapest first with `mine`, and `own`
@@ -395,7 +399,8 @@ Seals finally have uses: merchants, the market (fee) and fast travel.
   `not_beside_merchant`, `not_sold_here` (the merchant does not sell it), `not_bought_here` (it does not
   buy it), `not_enough_seals`, `not_on_anchor`, `anchor_not_seen`, `unreachable` (no way leads to that Anchor's map), `too_far` (for a trade),
   `busy_trading` (you or the other are in a trade, or in a Rift), `no_trade` (no trade, or no request,
-  to answer), `trade_changed` (the offer changed before this confirmation), `trade_limit` (too many
+  to answer), `trade_changed` (the `revision` of a `trade_confirm` is not the current one: an offer changed after the
+  revision it names), `trade_limit` (too many
   trades this hour), `listing_limit` (too many listings), `no_such_listing`, `listing_gone` (sold out,
   cancelled or expired meanwhile).
 

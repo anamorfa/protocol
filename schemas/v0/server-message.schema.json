@@ -97,7 +97,7 @@
       "additionalProperties": false
     },
     "market_view": {
-      "description": "The market's listings and the Scribe's own, after a market action at an Anchor. No seq: it is not part of the session's log and is never replayed; ask again with market_search after reconnecting.",
+      "description": "The market's listings and the Scribe's own: the answer to market_search, at an Anchor. No seq: it is not part of the session's log and is never replayed; ask again with market_search after reconnecting.",
       "type": "object",
       "required": ["api_v", "type", "payload"],
       "properties": {

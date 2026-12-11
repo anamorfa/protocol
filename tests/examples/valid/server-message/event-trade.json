@@ -9,7 +9,8 @@
       { "e": "trade_updated",
         "mine": { "stacks": [ { "stack_id": "stack_a1", "item": "tincture", "qty": 1 } ], "seals": 0 },
         "theirs": { "stacks": [], "seals": 25 },
-        "confirmed": { "mine": false, "theirs": true } },
+        "confirmed": { "mine": false, "theirs": true },
+        "revision": 3 },
       { "e": "trade_done", "with": "scribe_0b44e1d9a2f3" },
       { "e": "inventory_changed", "reason": "traded", "slots": 15, "seals": 37, "stacks": [] }
     ],

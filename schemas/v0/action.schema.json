@@ -46,7 +46,7 @@
         { "type": "object", "properties": { "action": { "const": "trade_accept" }, "params": { "$ref": "#/$defs/no_params" } } },
         { "type": "object", "properties": { "action": { "const": "trade_decline" }, "params": { "$ref": "#/$defs/no_params" } } },
         { "type": "object", "properties": { "action": { "const": "trade_offer" }, "params": { "$ref": "#/$defs/trade_offer_params" } } },
-        { "type": "object", "properties": { "action": { "const": "trade_confirm" }, "params": { "$ref": "#/$defs/no_params" } } },
+        { "type": "object", "properties": { "action": { "const": "trade_confirm" }, "params": { "$ref": "#/$defs/trade_confirm_params" } } },
         { "type": "object", "properties": { "action": { "const": "trade_cancel" }, "params": { "$ref": "#/$defs/no_params" } } },
         { "type": "object", "properties": { "action": { "const": "market_list" }, "params": { "$ref": "#/$defs/market_list_params" } } },
         { "type": "object", "properties": { "action": { "const": "market_search" }, "params": { "$ref": "#/$defs/market_search_params" } } },
@@ -86,6 +86,11 @@
       "description": "Ask a Scribe on the same map, near enough, to trade.",
       "type": "object", "required": ["scribe_id"],
       "properties": { "scribe_id": { "$ref": "common.schema.json#/$defs/scribe_id" } }, "additionalProperties": false
+    },
+    "trade_confirm_params": {
+      "description": "Confirm the offers as they were at this revision (the revision of the last trade_updated or of the snapshot's trade). If the offers changed since, it is refused with trade_changed.",
+      "type": "object", "required": ["revision"],
+      "properties": { "revision": { "type": "integer", "minimum": 0 } }, "additionalProperties": false
     },
     "trade_offer_params": {
       "description": "Set this side's whole offer; it replaces the last one and clears both confirmations.",

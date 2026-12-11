@@ -97,7 +97,8 @@
           "confirmed": {
             "mine": false,
             "theirs": true
-          }
+          },
+          "revision": 3
         }
       },
       "bound_anchor": "anchor_clearing",
