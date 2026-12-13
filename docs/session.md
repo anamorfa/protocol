@@ -372,7 +372,7 @@ Seals finally have uses: merchants, the market (fee) and fast travel.
   `quest_completed` rewards say what came (`items`) and what was lost (`lost`), both `{item, qty}`.
 - **Using.** Outside Rifts, `use_item {stack_id}` spends one unit of a consumable: `item_used {item,
   effect}`, then the changes it made. With nothing to do (hp full, Ink full, slots at the maximum) it is
-  refused and nothing is spent. `discard_item {stack_id, qty}` destroys units.
+  refused and nothing is spent. `discard_item {stack_id, qty}` destroys units; a weapon cannot be discarded (`not_discardable`).
 - **The merchant.** An NPC with `merchant` in `world.entities` (`sells`, `buys_materials`): beside it,
   `buy {npc_id, item, qty}` and `sell {npc_id, stack_id, qty}`, at the prices of `GET /items`
   (`buy_price` to buy, `sell_price` to sell a material or a weapon). A merchant never runs out.
@@ -470,7 +470,8 @@ by their own numbers.
   (inscribing with every slot taken), `option_capped` (the weapon holds the most copies of that option),
   `not_enough_items` (stones, seals, mends or echo are missing), `not_enough_seals`, `wrong_tier` (the
   stones are of another tier than the weapon's), `not_visible` (`item_history` of an item the Scribe may not
-  see), `in_set` (the weapon is in a set) and `not_a_weapon` (the stack holds no weapon).
+  see), `in_set` (the weapon is in a set), `not_a_weapon` (the stack holds no weapon) and `not_discardable`
+  (`discard_item` on a weapon: a weapon leaves the game only when sold to a merchant).
 
 ## Versions
 
