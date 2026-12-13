@@ -1,0 +1,72 @@
+{
+  "api_v": "0.12",
+  "type": "event",
+  "seq": 55,
+  "payload": {
+    "events": [
+      {
+        "e": "sets_changed",
+        "entity": "scribe_7c9e66797425",
+        "sets": [
+          {
+            "main_hand": {
+              "weapon": {
+                "stack_id": "stack_w3",
+                "item": "edge_pole",
+                "qty": 1,
+                "weapon": {
+                  "reinforce": 4,
+                  "broken": false,
+                  "slots": 1,
+                  "options": [
+                    "learning"
+                  ],
+                  "fail_points": 0,
+                  "next_reinforce": {
+                    "up": 900,
+                    "stay": 100,
+                    "down1": 0,
+                    "down2": 0,
+                    "break": 0
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "active_set": 0
+      },
+      {
+        "e": "inventory_changed",
+        "reason": "equipped",
+        "slots": 15,
+        "seals": 42,
+        "stacks": [
+          {
+            "stack_id": "stack_w2",
+            "item": "edge_blade",
+            "qty": 1,
+            "weapon": {
+              "reinforce": 0,
+              "broken": false,
+              "slots": 0,
+              "options": [],
+              "fail_points": 0,
+              "next_reinforce": {
+                "up": 900,
+                "stay": 100,
+                "down1": 0,
+                "down2": 0,
+                "break": 0
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "turn": {
+      "actor": "scribe_7c9e66797425",
+      "available_actions": []
+    }
+  }
+}

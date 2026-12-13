@@ -38,7 +38,7 @@ from the account. Refusals:
 ## 1. Characters
 
 ```
-POST /characters      { "name": "Ronald", "sets": [ … ], "map": "first_clearing" }   (characters.manage)
+POST /characters      { "name": "Ronald", "map": "first_clearing" }   (characters.manage)
 → 201                 { "id": "7c9e…", "name": "Ronald", "map": "first_clearing", "in_rift": false }
 
 GET /characters       (profile.read)
@@ -51,11 +51,16 @@ PUT /characters/{id}/sets   { "sets": [ … ] }                                 
 Schemas: `character-request`, `character`, `character-list`, `sets-request`.
 
 - A new Scribe starts on the start Anchor of `map` (`first_clearing`, the default, or
-  `still_crypt`), with `sets` or the starting loadout.
+  `still_crypt`) with the starting loadout, which the server decides: its weapons are made for the
+  character (+0, no slots), each with a `granted_start` entry in its history. `POST /characters`
+  takes no `sets`: arrange them afterwards with `PUT …/sets`.
 - A name is trimmed, then must be 3 to 20 characters of letters, digits, spaces, `-` and `_`, and
   unique in the account, ignoring case. An account has up to 5 characters.
-- Sets change freely outside Rifts. If the character's session is open, its client gets a
-  `sets_changed` event with the new sets.
+- Sets change freely outside Rifts. A main hand is `{weapon: stack_id}`, naming a weapon the
+  Scribe owns, in its inventory or in one of its sets (see "Weapons"). The weapons named leave the
+  inventory and the ones that leave the sets go back to it, in one write. If the character's session
+  is open, its client gets a `sets_changed` event with the new sets (each main hand is
+  `{weapon: <the weapon stack>}`) and an `inventory_changed` with reason `equipped`.
 - A character of another account answers as if it did not exist (`404`).
 - Creating a character and changing sets share one limit per player: past it, `429` with
   `rate.limited` and `Retry-After`, as for sessions.
@@ -68,6 +73,10 @@ Refusals, besides the sign-in ones of section 0 and the set keys of section 2:
 | 409 | `character.name_taken` | the account already has a character with that name |
 | 409 | `character.too_many` | the account has as many characters as it may |
 | 409 | `character.in_rift` | `PUT …/sets` while the character fights |
+| 409 | `set.weapon_twice` | `PUT …/sets` names one weapon twice |
+| 409 | `set.weapon_broken` | `PUT …/sets` names a broken weapon |
+| 409 | `set.not_your_weapon` | `PUT …/sets` names a stack that is not a weapon the character owns |
+| 409 | `set.inventory_full` | the weapons coming out of the sets would not fit in the inventory |
 | 404 | `character.not_found` | no such character in this account |
 
 ## 2. Create a session
@@ -89,9 +98,11 @@ POST /sessions        { "encounter": "rift_trial", "seed": 42 }
   the new session takes everything over, a fight in progress included, on the same turn.
 
 A training `sets` holds 1 to `max_sets` gear sets (`GET /rules` gives `max_sets`); the
-first one starts active, and without `sets` the Scribe gets the starting loadout. The same rules
-check a character's sets. A set is a
-`main_hand` (`essence`, `form`, `grip`) and an optional `off_hand` (`essence`, `form`).
+first one starts active, and without `sets` the Scribe gets the starting loadout. A training Scribe
+has no inventory, so its `main_hand` still names `essence`, `form` and `grip`, and the server makes a
+basic weapon of it (+0, no slots); the snapshot then shows it as a weapon stack. A character's sets
+name weapons instead (`PUT …/sets`). The same rules check both. A set is a
+`main_hand` and an optional `off_hand` (`essence`, `form`).
 An off hand must pair with the main hand: `GET /rules` lists, for each off-hand form, the main-hand
 forms it goes with (`pairs_with`). Its attack and damage bonuses add to the main hand's strikes.
 `active_set` is always below the number of sets.
@@ -165,7 +176,7 @@ Every message is in the envelope (`envelope`, `client-message`, `server-message`
 The connection stays alive only while the player's access does. Before the access token expires,
 refresh it and send the new one:
 
-    { "api_v": "0.11", "type": "reauth", "payload": { "access_token": "<new token>" } }
+    { "api_v": "0.12", "type": "reauth", "payload": { "access_token": "<new token>" } }
 
 There is no reply when it is accepted. The token must belong to the same player and client and carry
 `play`. If it does not, or if the access expires first (for example because the player revoked the
@@ -250,7 +261,7 @@ vision radius, with line of sight. Scribes never block each other: several may s
 - Changes come in `presence` messages, at most one per tick:
 
   ```json
-  { "api_v": "0.11", "type": "presence", "payload": {
+  { "api_v": "0.12", "type": "presence", "payload": {
       "seen":  [ { "entity": "scribe_0b44e1d9a2f3", "name": "Ilúria", "at": [12, 7], "facing": "s",
                    "main_hand": { "essence": "cut", "form": "polearm" }, "off_hand": null } ],
       "moved": [ { "entity": "scribe_51aa09c2bb10", "at": [13, 7], "facing": "e" } ],
@@ -294,7 +305,7 @@ someone inside asks for help.
   own numbered `watch_started`, then the fight comes in unnumbered `rift_view` messages:
 
   ```json
-  { "api_v": "0.11", "type": "rift_view", "payload": { "group": "group_first_steps", "kind": "full",
+  { "api_v": "0.12", "type": "rift_view", "payload": { "group": "group_first_steps", "kind": "full",
       "rift": { "...": "as in the snapshot" }, "turn": { "actor": "scribe_7c9e66797425" } } }
   ```
 
@@ -356,20 +367,21 @@ Seals finally have uses: merchants, the market (fee) and fast travel.
   takes one slot. Every stack has its own `stack_id`, made by the server and never held in two places.
   `inventory_changed {stacks, slots, seals, reason}` carries the **whole** inventory after any change;
   `reason` is `drop`, `quest`, `bought`, `sold`, `used`, `discarded`, `delivered` (a quest step took
-  them), `traded`, `listed`, `market_bought`, `collected` or `travelled`. What does not fit is lost: `rift_ended` and
+  them), `traded`, `listed`, `market_bought`, `collected`, `travelled`, `reinforced`, `repaired`,
+  `inscribed` or `equipped` (the last four are the weapon services and changing sets, see "Weapons"). What does not fit is lost: `rift_ended` and
   `quest_completed` rewards say what came (`items`) and what was lost (`lost`), both `{item, qty}`.
 - **Using.** Outside Rifts, `use_item {stack_id}` spends one unit of a consumable: `item_used {item,
   effect}`, then the changes it made. With nothing to do (hp full, Ink full, slots at the maximum) it is
   refused and nothing is spent. `discard_item {stack_id, qty}` destroys units.
 - **The merchant.** An NPC with `merchant` in `world.entities` (`sells`, `buys_materials`): beside it,
   `buy {npc_id, item, qty}` and `sell {npc_id, stack_id, qty}`, at the prices of `GET /items`
-  (`buy_price` to buy, `sell_price` to sell a material). A merchant never runs out.
+  (`buy_price` to buy, `sell_price` to sell a material or a weapon). A merchant never runs out.
 - **Direct trade.** Same map, within `trade.max_distance` tiles, outside Rifts. `trade_request
   {scribe_id}` makes the other side hear `trade_requested {from}`; it answers `trade_accept` or
   `trade_decline`, and both hear `trade_opened {with}` or `trade_cancelled`. Each side sets its **whole**
   offer with `trade_offer {stacks: [{stack_id, qty}], seals}`; both then hear `trade_updated {mine,
   theirs, confirmed, revision}` (from their own point of view; each offered stack is `{stack_id, item, qty}`, so
-  the other side sees which item is offered), and any new offer clears both confirmations.
+  the other side sees which item is offered, and a weapon comes with its `weapon` state), and any new offer clears both confirmations.
   The `revision` is 0 when the trade opens and the server raises it at every change of either offer.
   `trade_confirm {revision}` confirms the offers of that revision, the last one the client heard: if
   an offer changed meanwhile, the confirmation is refused with `trade_changed` and nothing changes, so
@@ -381,7 +393,8 @@ Seals finally have uses: merchants, the market (fee) and fast travel.
   one trade at a time; the snapshot's `trade` (null or `{with, mine, theirs, confirmed, revision}`) restores it.
 - **The market**, only standing on an Anchor. `market_list {stack_id, qty, price_each}` moves the items
   from the inventory to a listing. `market_search {item?}` answers with an unnumbered `market_view
-  {listings, own}` (as `rift_view`, never replayed): `listings` cheapest first with `mine`, and `own`
+  {listings, own}` (as `rift_view`, never replayed): `listings` cheapest first with `mine` (a weapon listing
+  carries its `weapon` state), and `own`
   with each of the Scribe's listings, what is `sold`, the Seals `owed_seals` (after the fee) and its
   `state` (`active`, `sold_out`, `cancelled`, `expired`). `market_buy {listing_id, qty}` pays `qty x
   price_each` and gives the items; any quantity up to what is left. `market_cancel {listing_id}` takes a
@@ -404,10 +417,65 @@ Seals finally have uses: merchants, the market (fee) and fast travel.
   trades this hour), `listing_limit` (too many listings), `no_such_listing`, `listing_gone` (sold out,
   cancelled or expired meanwhile).
 
+## Weapons
+
+Main-hand weapons are items (`kind: weapon` in `GET /items`, with `weapon: {form, essence, grip, tier}`)
+that improve. There is no form wheel: no weapon beats another by its form, and `GET /rules` has no
+`wheel`, `damaged` has no `weakness` and an attack in `available_actions` has no `wheel`. Weapons differ
+by their own numbers.
+
+- **A weapon is a stack of one unit** that carries `weapon`:
+  `{reinforce, broken, slots, options, fail_points, next_reinforce?}`.
+  - `reinforce` is 0 to 15; `slots` is 0, 1 or 2 and never changes; `options` holds the option in each
+    occupied slot (`accuracy`, `damage`, `keen`, `brutal`, `steady`, `learning`); `fail_points` is a counter
+    that raises the chance of going up.
+  - `next_reinforce {up, stay, down1, down2, break}` is the real chance in permille (they sum to 1000) of
+    each outcome of the next reinforcement, fail points counted. It is absent at +15 and while the weapon
+    is broken. Show it as it is; the server works it out. The bonuses of each level and option are in
+    `GET /rules` (`gear`) and are never stored in the stack.
+  - A weapon is in exactly one place: the inventory (then it takes a slot), one of the sets, or a listing.
+- **Sets.** A set shown by the server is `{main_hand: {weapon: <weapon stack>}, off_hand?}` and a set in a
+  `PUT …/sets` is `{main_hand: {weapon: <stack_id>}, off_hand?}`. A weapon in a set is not in the
+  inventory and cannot be traded, listed, sold or reinforced (`in_set`); a broken weapon cannot be put in one.
+- **Services, standing on an Anchor** (`not_on_anchor` elsewhere), on a weapon in the inventory:
+  - `reinforce {stack_id, binding?, ward?}` tries one level up. The stones are always spent
+    (`not_enough_items` when they are missing). `binding: true` also spends `binding_seal`s, which turn a
+    drop of one or two levels into a stay; `ward: true` spends a `ward_seal` (from +10), which turns a
+    break into a stay. They are spent only when they act. Answered with `weapon_reinforced {stack_id,
+    roll, outcome, before, after, spent: [{item, qty}], seals_spent}` where `outcome` is `up`, `stay`,
+    `down1`, `down2` or `break`, then `inventory_changed` (`reinforced`). A break leaves the weapon
+    `broken`, with its level and options. At +10 and above a weapon never falls below +10.
+  - `repair {stack_id, mend}` on a broken weapon with `fine_mend` (it may fail) or `true_mend` (it never
+    fails). The mend is always spent; neither destroys the weapon. `weapon_repaired {stack_id, roll,
+    success, mend}`, then `inventory_changed` (`repaired`).
+  - `inscribe {stack_id, option?}` puts an option in a free slot of a weapon that is not broken, with
+    one `trapped_echo`. With `option` it costs Seals (doubling for each occupied slot) and succeeds at the
+    chance of `gear.inscribe`; without it the server draws an option, for no Seals, at
+    `random_permille`. `option_inscribed {stack_id, roll, success, option?, chosen, seals_spent}`
+    (`option` only on success), then `inventory_changed` (`inscribed`). On failure the echo is lost and
+    the slot stays free. Options are permanent.
+- **History.** Every change to a weapon is kept in a hash-chained history, written in the same write as
+  the change. `item_history {item_id}` answers with an unnumbered `item_history_view {item_id, intact,
+  entries}` (as `market_view`: not part of the session's log and never replayed). Each entry is `{seq, at,
+  kind, character_id, character_name, client_id, details, prev_hash, hash}`; `kind` is `dropped`,
+  `bought_merchant`, `granted_quest`, `granted_start`, `migrated`, `traded`, `listed`, `delisted`,
+  `sold_market`, `equipped`, `unequipped`, `reinforced`, `inscribed`, `repaired` or `sold_merchant`.
+  `intact` is the server's check that the chain recomputes. It is allowed for the owner, for the other
+  side of an open trade that offers the weapon, and for anyone while the weapon is in an open listing;
+  otherwise it is refused with `not_visible`. Entries name the character and the client, never the account.
+- **Available actions.** `available_actions` offers `reinforce`, `repair` and `inscribe` for the weapons that
+  allow them, standing on an Anchor.
+- **Rejections** (`action.rejected.<key>`): `not_on_anchor`, `weapon_broken` (reinforcing or inscribing a
+  broken weapon), `not_broken` (repairing a sound one), `max_reinforce` (already +15), `no_free_slot`
+  (inscribing with every slot taken), `option_capped` (the weapon holds the most copies of that option),
+  `not_enough_items` (stones, seals, mends or echo are missing), `not_enough_seals`, `wrong_tier` (the
+  stones are of another tier than the weapon's), `not_visible` (`item_history` of an item the Scribe may not
+  see), `in_set` (the weapon is in a set) and `not_a_weapon` (the stack holds no weapon).
+
 ## Versions
 
 Every message carries `api_v` (`MAJOR.MINOR`). While the major is 0, a different minor version is
-incompatible: a server on 0.11 answers `message.unsupported_version` to a client on 0.10, and the
+incompatible: a server on 0.12 answers `message.unsupported_version` to a client on 0.11, and the
 other way round.
 
 ## 6. Reconnect
@@ -425,7 +493,7 @@ the reserve stays as it was; a walk goes on at the next tick.
 
 ## Other endpoints
 
-- `GET /rules` (`rules`): the form wheel, the forms and essences (slots, grips, reach), the numbers clients may show,
+- `GET /rules` (`rules`): the forms and essences (slots, grips, reach), the `gear` tables of weapons (reinforcement chances, fail points, repair, slots, inscribing, options), the numbers clients may show,
   and the world: terrain, maps, the tick and the vision radius. Forms, essences and maps the content
   no longer uses carry `obsolete: true`; leave them out when building sets.
 - `GET /me` (`me`, Bearer with scope `profile.read`): the account's `sub` and `name`.

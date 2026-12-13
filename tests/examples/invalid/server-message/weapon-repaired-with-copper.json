@@ -1,0 +1,20 @@
+{
+  "api_v": "0.12",
+  "type": "event",
+  "seq": 62,
+  "payload": {
+    "events": [
+      {
+        "e": "weapon_repaired",
+        "stack_id": "stack_w4",
+        "roll": 1,
+        "success": true,
+        "mend": "copper"
+      }
+    ],
+    "turn": {
+      "actor": "scribe_7c9e66797425",
+      "available_actions": []
+    }
+  }
+}

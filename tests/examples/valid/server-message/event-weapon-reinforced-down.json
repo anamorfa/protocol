@@ -1,0 +1,70 @@
+{
+  "api_v": "0.12",
+  "type": "event",
+  "seq": 52,
+  "payload": {
+    "events": [
+      {
+        "e": "weapon_reinforced",
+        "stack_id": "stack_w6",
+        "roll": 30,
+        "outcome": "down2",
+        "before": 9,
+        "after": 7,
+        "spent": [
+          {
+            "item": "form_shard",
+            "qty": 4
+          }
+        ],
+        "seals_spent": 0
+      },
+      {
+        "e": "weapon_reinforced",
+        "stack_id": "stack_w6",
+        "roll": 530,
+        "outcome": "stay",
+        "before": 10,
+        "after": 10,
+        "spent": [
+          {
+            "item": "form_shard",
+            "qty": 5
+          },
+          {
+            "item": "true_shard",
+            "qty": 1
+          },
+          {
+            "item": "ward_seal",
+            "qty": 1
+          }
+        ],
+        "seals_spent": 0
+      },
+      {
+        "e": "weapon_reinforced",
+        "stack_id": "stack_w6",
+        "roll": 700,
+        "outcome": "down1",
+        "before": 8,
+        "after": 7,
+        "spent": [
+          {
+            "item": "form_shard",
+            "qty": 3
+          },
+          {
+            "item": "binding_seal",
+            "qty": 1
+          }
+        ],
+        "seals_spent": 0
+      }
+    ],
+    "turn": {
+      "actor": "scribe_7c9e66797425",
+      "available_actions": []
+    }
+  }
+}

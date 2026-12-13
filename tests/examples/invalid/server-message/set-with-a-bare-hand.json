@@ -1,0 +1,27 @@
+{
+  "api_v": "0.12",
+  "type": "event",
+  "seq": 64,
+  "payload": {
+    "events": [
+      {
+        "e": "sets_changed",
+        "entity": "scribe_7c9e66797425",
+        "sets": [
+          {
+            "main_hand": {
+              "essence": "cut",
+              "form": "short_blade",
+              "grip": "one_hand"
+            }
+          }
+        ],
+        "active_set": 0
+      }
+    ],
+    "turn": {
+      "actor": "scribe_7c9e66797425",
+      "available_actions": []
+    }
+  }
+}

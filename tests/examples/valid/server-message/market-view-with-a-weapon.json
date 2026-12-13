@@ -1,0 +1,93 @@
+{
+  "api_v": "0.12",
+  "type": "market_view",
+  "payload": {
+    "listings": [
+      {
+        "listing_id": "listing_77",
+        "item": "dried_ink",
+        "qty_left": 5,
+        "price_each": 3,
+        "mine": false
+      },
+      {
+        "listing_id": "listing_91",
+        "item": "dried_ink",
+        "qty_left": 2,
+        "price_each": 4,
+        "mine": true
+      },
+      {
+        "listing_id": "listing_95",
+        "item": "edge_blade",
+        "qty_left": 1,
+        "price_each": 400,
+        "mine": false,
+        "weapon": {
+          "reinforce": 9,
+          "broken": false,
+          "slots": 1,
+          "options": [
+            "accuracy"
+          ],
+          "fail_points": 0,
+          "next_reinforce": {
+            "up": 360,
+            "stay": 0,
+            "down1": 190,
+            "down2": 450,
+            "break": 0
+          }
+        }
+      }
+    ],
+    "own": [
+      {
+        "listing_id": "listing_91",
+        "item": "dried_ink",
+        "qty_left": 2,
+        "sold": 3,
+        "owed_seals": 11,
+        "state": "active"
+      },
+      {
+        "listing_id": "listing_60",
+        "item": "form_shard",
+        "qty_left": 0,
+        "sold": 1,
+        "owed_seals": 9,
+        "state": "sold_out"
+      },
+      {
+        "listing_id": "listing_58",
+        "item": "trapped_echo",
+        "qty_left": 1,
+        "sold": 0,
+        "owed_seals": 0,
+        "state": "expired"
+      },
+      {
+        "listing_id": "listing_96",
+        "item": "point_bow",
+        "qty_left": 1,
+        "sold": 0,
+        "owed_seals": 0,
+        "state": "active",
+        "weapon": {
+          "reinforce": 3,
+          "broken": false,
+          "slots": 0,
+          "options": [],
+          "fail_points": 0,
+          "next_reinforce": {
+            "up": 900,
+            "stay": 100,
+            "down1": 0,
+            "down2": 0,
+            "break": 0
+          }
+        }
+      }
+    ]
+  }
+}

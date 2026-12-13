@@ -1,26 +1,4 @@
 {
-  "wheel": {
-    "short_blade": [
-      "projectile",
-      "conduit"
-    ],
-    "polearm": [
-      "short_blade",
-      "conduit"
-    ],
-    "projectile": [
-      "polearm",
-      "resonator"
-    ],
-    "conduit": [
-      "projectile",
-      "resonator"
-    ],
-    "resonator": [
-      "short_blade",
-      "polearm"
-    ]
-  },
   "forms": {
     "short_blade": {
       "name_key": "form.short_blade.name",
@@ -174,7 +152,6 @@
       ]
     }
   },
-  "weakness_bonus_percent": 50,
   "max_sets": 2,
   "ink_cost": {
     "reshape": 1,
@@ -250,6 +227,251 @@
       "revive_window_turns": 3,
       "revive_hp": 5,
       "faded_minutes": 10
+    }
+  },
+  "gear": {
+    "max_reinforce": 15,
+    "outcomes": [
+      {
+        "up": 1000,
+        "stay": 0,
+        "down1": 0,
+        "down2": 0,
+        "break": 0
+      },
+      {
+        "up": 1000,
+        "stay": 0,
+        "down1": 0,
+        "down2": 0,
+        "break": 0
+      },
+      {
+        "up": 900,
+        "stay": 100,
+        "down1": 0,
+        "down2": 0,
+        "break": 0
+      },
+      {
+        "up": 900,
+        "stay": 100,
+        "down1": 0,
+        "down2": 0,
+        "break": 0
+      },
+      {
+        "up": 900,
+        "stay": 100,
+        "down1": 0,
+        "down2": 0,
+        "break": 0
+      },
+      {
+        "up": 900,
+        "stay": 100,
+        "down1": 0,
+        "down2": 0,
+        "break": 0
+      },
+      {
+        "up": 900,
+        "stay": 100,
+        "down1": 0,
+        "down2": 0,
+        "break": 0
+      },
+      {
+        "up": 900,
+        "stay": 100,
+        "down1": 0,
+        "down2": 0,
+        "break": 0
+      },
+      {
+        "up": 360,
+        "stay": 0,
+        "down1": 190,
+        "down2": 450,
+        "break": 0
+      },
+      {
+        "up": 360,
+        "stay": 0,
+        "down1": 160,
+        "down2": 480,
+        "break": 0
+      },
+      {
+        "up": 350,
+        "stay": 550,
+        "down1": 0,
+        "down2": 0,
+        "break": 100
+      },
+      {
+        "up": 300,
+        "stay": 250,
+        "down1": 350,
+        "down2": 0,
+        "break": 100
+      },
+      {
+        "up": 200,
+        "stay": 200,
+        "down1": 200,
+        "down2": 250,
+        "break": 150
+      },
+      {
+        "up": 100,
+        "stay": 50,
+        "down1": 100,
+        "down2": 250,
+        "break": 500
+      },
+      {
+        "up": 50,
+        "stay": 0,
+        "down1": 50,
+        "down2": 300,
+        "break": 600
+      }
+    ],
+    "fail_points": [
+      100,
+      100,
+      100,
+      200,
+      200,
+      300,
+      400,
+      500,
+      600,
+      700,
+      800,
+      900,
+      1000,
+      1200,
+      1400
+    ],
+    "repair": {
+      "fine_mend": 500,
+      "true_mend": 1000
+    },
+    "slot_tables": {
+      "common": [
+        750,
+        240,
+        10
+      ],
+      "elite": [
+        350,
+        450,
+        200
+      ]
+    },
+    "inscribe": {
+      "base_seals": 50,
+      "random_permille": 200,
+      "chance": [
+        [
+          350,
+          200
+        ],
+        [
+          350,
+          210
+        ],
+        [
+          350,
+          220
+        ],
+        [
+          360,
+          230
+        ],
+        [
+          360,
+          240
+        ],
+        [
+          370,
+          250
+        ],
+        [
+          370,
+          260
+        ],
+        [
+          380,
+          280
+        ],
+        [
+          390,
+          290
+        ],
+        [
+          400,
+          310
+        ],
+        [
+          410,
+          340
+        ],
+        [
+          420,
+          370
+        ],
+        [
+          440,
+          400
+        ],
+        [
+          450,
+          430
+        ],
+        [
+          470,
+          460
+        ],
+        [
+          500,
+          500
+        ]
+      ]
+    },
+    "options": {
+      "accuracy": {
+        "name_key": "option.accuracy.name",
+        "cap": 2,
+        "weight": 50
+      },
+      "damage": {
+        "name_key": "option.damage.name",
+        "cap": 3,
+        "weight": 50
+      },
+      "keen": {
+        "name_key": "option.keen.name",
+        "cap": 2,
+        "weight": 100
+      },
+      "brutal": {
+        "name_key": "option.brutal.name",
+        "cap": 1,
+        "weight": 100
+      },
+      "steady": {
+        "name_key": "option.steady.name",
+        "cap": 1,
+        "weight": 350
+      },
+      "learning": {
+        "name_key": "option.learning.name",
+        "cap": 3,
+        "weight": 350
+      }
     }
   }
 }

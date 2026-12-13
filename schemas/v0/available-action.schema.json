@@ -16,7 +16,6 @@
       },
       "additionalProperties": false
     },
-    "wheel": { "$ref": "common.schema.json#/$defs/wheel_matchup" },
     "cost": {
       "type": "object",
       "required": ["uses"],
@@ -33,13 +32,11 @@
       "then": { "required": ["action", "actor_id", "params", "open_params"],
                 "properties": { "action": true, "actor_id": { "$ref": "common.schema.json#/$defs/id" },
                                 "params": { "type": "object", "maxProperties": 0 }, "open_params": true,
-                                "odds": false, "wheel": false, "cost": false } },
+                                "odds": false, "cost": false } },
       "else": { "allOf": [{ "$ref": "action.schema.json#/$defs/fields" }],
                 "not": { "required": ["open_params"], "properties": { "open_params": true } } } },
     { "if": { "properties": { "action": { "const": "leave_rift" } }, "required": ["action"] },
       "then": { "required": ["cost"], "properties": { "cost": { "type": "object", "properties": { "uses": { "const": "action" } } } } } },
-    { "if": { "properties": { "action": { "const": "attack" } }, "required": ["action"] },
-      "then": { "required": ["wheel"], "properties": { "wheel": true } } },
     { "if": { "properties": { "action": { "enum": ["fix", "reshape"] } }, "required": ["action"] },
       "then": { "required": ["cost"],
                 "properties": { "cost": { "type": "object", "required": ["ink", "uses"], "properties": { "ink": true, "uses": { "const": "action" } } } } } }
