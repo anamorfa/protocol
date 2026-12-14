@@ -162,6 +162,8 @@ Every message is in the envelope (`envelope`, `client-message`, `server-message`
 - The server answers `action_accepted` and then one `event` message, or `action_rejected` with a
   `reason_key`. Both come once the result is stored. When the server cannot store it, the action
   is rejected with `server.storage_unavailable` and nothing happened: try again shortly.
+  One action is an exception: `item_history` is a read-only query. It is answered only with an
+  unnumbered `item_history_view` (or `action_rejected`), with no `action_accepted`.
 - `reshape {set}` switches the active gear set to the set at that index and costs the action
   (and Ink, see `GET /rules`). `fix {target_id}` takes only a target: it stabilizes the target
   and costs the action and Ink; on a fallen ally it remakes it (see Progression). `GET /rules`
