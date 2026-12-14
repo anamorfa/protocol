@@ -1,0 +1,52 @@
+{
+  "api_v": "0.12",
+  "type": "event",
+  "seq": 51,
+  "payload": {
+    "events": [
+      {
+        "e": "weapon_reinforced",
+        "stack_id": "stack_w6",
+        "roll": 987,
+        "outcome": "break",
+        "before": 13,
+        "after": 13,
+        "spent": [
+          {
+            "item": "form_shard",
+            "qty": 4
+          },
+          {
+            "item": "true_shard",
+            "qty": 1
+          }
+        ],
+        "seals_spent": 0
+      },
+      {
+        "e": "inventory_changed",
+        "reason": "reinforced",
+        "slots": 15,
+        "seals": 42,
+        "stacks": [
+          {
+            "stack_id": "stack_w6",
+            "item": "edge_blade",
+            "qty": 1,
+            "weapon": {
+              "reinforce": 13,
+              "broken": true,
+              "slots": 0,
+              "options": [],
+              "fail_points": 1200
+            }
+          }
+        ]
+      }
+    ],
+    "turn": {
+      "actor": "scribe_7c9e66797425",
+      "available_actions": []
+    }
+  }
+}

@@ -21,7 +21,7 @@
       "properties": {
         "encounter": { "enum": ["rift_trial", "rift_first_steps", "rift_echoes"] },
         "sets": {
-          "description": "Optional. The gear sets the Scribe prepares; the first one is active. Defaults to the starting loadout.",
+          "description": "Optional. The gear sets the Scribe prepares; the first one is active. Defaults to the starting loadout. A training Scribe has no inventory: each main hand names its essence, form and grip, and the server makes a basic weapon of it.",
           "$ref": "#/$defs/sets"
         },
         "seed": {
@@ -37,7 +37,7 @@
   "$defs": {
     "sets": {
       "type": "array",
-      "items": { "$ref": "common.schema.json#/$defs/gear_set" },
+      "items": { "$ref": "common.schema.json#/$defs/training_set" },
       "minItems": 1,
       "maxItems": 2
     }

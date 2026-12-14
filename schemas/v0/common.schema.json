@@ -49,11 +49,73 @@
       "properties": { "essence": { "$ref": "#/$defs/essence" }, "form": { "$ref": "#/$defs/form" } }
     },
     "gear_set": {
+      "description": "A prepared set as the server tells it: the main hand is a weapon stack (the weapon leaves the inventory while it is in a set), the off hand is a hand of form and essence.",
+      "type": "object", "additionalProperties": false,
+      "required": ["main_hand"],
+      "properties": {
+        "main_hand": { "type": "object", "additionalProperties": false, "required": ["weapon"],
+                       "properties": { "weapon": { "$ref": "#/$defs/weapon_stack" } } },
+        "off_hand": { "$ref": "#/$defs/off_hand" }
+      }
+    },
+    "set_request": {
+      "description": "A set as a client asks for it (PUT /characters/{id}/sets): the main hand names a weapon stack the Scribe owns, in its inventory or in one of its sets.",
+      "type": "object", "additionalProperties": false,
+      "required": ["main_hand"],
+      "properties": {
+        "main_hand": { "type": "object", "additionalProperties": false, "required": ["weapon"],
+                       "properties": { "weapon": { "$ref": "#/$defs/id" } } },
+        "off_hand": { "$ref": "#/$defs/off_hand" }
+      }
+    },
+    "training_set": {
+      "description": "A set of a training session, which has no character and no inventory: the main hand is described by its essence, form and grip, and the server makes a basic weapon of it (+0, no slots).",
       "type": "object", "additionalProperties": false,
       "required": ["main_hand"],
       "properties": { "main_hand": { "$ref": "#/$defs/hand" }, "off_hand": { "$ref": "#/$defs/off_hand" } }
     },
-    "wheel_matchup": { "enum": ["advantage", "neutral", "disadvantage"] },
+    "weapon_option": {
+      "description": "An option a weapon may carry in a slot.",
+      "enum": ["accuracy", "damage", "keen", "brutal", "steady", "learning"]
+    },
+    "permille": { "description": "Parts in a thousand.", "type": "integer", "minimum": 0, "maximum": 1000 },
+    "reinforce_outcome": { "enum": ["up", "stay", "down1", "down2", "break"] },
+    "reinforce_chances": {
+      "description": "The outcomes of a reinforcement attempt in permille; they sum to 1000.",
+      "type": "object", "additionalProperties": false, "required": ["up", "stay", "down1", "down2", "break"],
+      "properties": { "up": { "$ref": "#/$defs/permille" }, "stay": { "$ref": "#/$defs/permille" },
+                      "down1": { "$ref": "#/$defs/permille" }, "down2": { "$ref": "#/$defs/permille" },
+                      "break": { "$ref": "#/$defs/permille" } }
+    },
+    "weapon_state": {
+      "description": "What makes a weapon stack more than an item: its level (+0 to +15), whether it is broken, its slots and the options in them, and its fail points. next_reinforce is what the next reinforce would roll, after fail points, as the server works it out: show it as the chance; it is absent at +15 and while the weapon is broken. Bonuses are never sent: they come from GET /rules.",
+      "type": "object", "additionalProperties": false,
+      "required": ["reinforce", "broken", "slots", "options", "fail_points"],
+      "properties": {
+        "reinforce": { "type": "integer", "minimum": 0, "maximum": 15 },
+        "broken": { "type": "boolean" },
+        "slots": { "description": "How many options it can hold, fixed when the weapon is made.", "type": "integer", "minimum": 0, "maximum": 2 },
+        "options": { "description": "The option in each occupied slot, in order.", "type": "array", "maxItems": 2,
+                     "items": { "$ref": "#/$defs/weapon_option" } },
+        "fail_points": { "type": "integer", "minimum": 0 },
+        "next_reinforce": { "$ref": "#/$defs/reinforce_chances" }
+      },
+      "allOf": [
+        { "description": "A weapon cannot hold more options than it has slots.",
+          "if": { "properties": { "slots": { "const": 0 } }, "required": ["slots"] },
+          "then": { "properties": { "options": { "type": "array", "maxItems": 0 } } } },
+        { "if": { "properties": { "slots": { "const": 1 } }, "required": ["slots"] },
+          "then": { "properties": { "options": { "type": "array", "maxItems": 1 } } } },
+        { "if": { "anyOf": [{ "properties": { "reinforce": { "const": 15 } }, "required": ["reinforce"] },
+                            { "properties": { "broken": { "const": true } }, "required": ["broken"] }] },
+          "then": { "properties": { "next_reinforce": false } },
+          "else": { "required": ["next_reinforce"] } }
+      ]
+    },
+    "weapon_stack": {
+      "description": "A stack that holds a weapon: always one unit, with its state.",
+      "allOf": [{ "$ref": "#/$defs/stack" }, { "type": "object", "properties": { "weapon": true }, "required": ["weapon"] }]
+    },
     "line": { "enum": ["front", "middle", "rear"] },
     "side": { "enum": ["scribes", "enemies"] },
     "tile": {
@@ -93,9 +155,11 @@
       }
     },
     "stack": {
-      "description": "A stack in an inventory: one item, up to its stack_max, taking one slot. stack_id is made by the server and is unique; it is never held in two places.",
+      "description": "A stack in an inventory: one item, up to its stack_max, taking one slot. stack_id is made by the server and is unique; it is never held in two places. A weapon is a stack of one unit that carries weapon.",
       "type": "object", "additionalProperties": false, "required": ["stack_id", "item", "qty"],
-      "properties": { "stack_id": { "$ref": "#/$defs/id" }, "item": { "$ref": "#/$defs/id" }, "qty": { "type": "integer", "minimum": 1 } }
+      "properties": { "stack_id": { "$ref": "#/$defs/id" }, "item": { "$ref": "#/$defs/id" }, "qty": { "type": "integer", "minimum": 1 },
+                      "weapon": { "$ref": "#/$defs/weapon_state" } },
+      "if": { "properties": { "weapon": true }, "required": ["weapon"] }, "then": { "properties": { "qty": { "const": 1 } } }
     },
     "stack_part": {
       "description": "Some of a stack, as offered in a trade.",
@@ -103,9 +167,11 @@
       "properties": { "stack_id": { "$ref": "#/$defs/id" }, "qty": { "type": "integer", "minimum": 1 } }
     },
     "offered_stack": {
-      "description": "Some of a stack, as the other side hears it: item says what is offered, since stack ids belong to the offering Scribe's inventory.",
+      "description": "Some of a stack, as the other side hears it: item says what is offered, since stack ids belong to the offering Scribe's inventory. A weapon comes with its state, for both sides to see (its history can be read with item_history).",
       "type": "object", "additionalProperties": false, "required": ["stack_id", "item", "qty"],
-      "properties": { "stack_id": { "$ref": "#/$defs/id" }, "item": { "$ref": "#/$defs/id" }, "qty": { "type": "integer", "minimum": 1 } }
+      "properties": { "stack_id": { "$ref": "#/$defs/id" }, "item": { "$ref": "#/$defs/id" }, "qty": { "type": "integer", "minimum": 1 },
+                      "weapon": { "$ref": "#/$defs/weapon_state" } },
+      "if": { "properties": { "weapon": true }, "required": ["weapon"] }, "then": { "properties": { "qty": { "const": 1 } } }
     },
     "offer": {
       "description": "One side's whole offer in a trade: parts of its stacks, each naming its item, and Seals.",

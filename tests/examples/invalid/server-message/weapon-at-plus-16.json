@@ -1,0 +1,40 @@
+{
+  "api_v": "0.12",
+  "type": "event",
+  "seq": 60,
+  "payload": {
+    "events": [
+      {
+        "e": "inventory_changed",
+        "reason": "drop",
+        "slots": 15,
+        "seals": 0,
+        "stacks": [
+          {
+            "stack_id": "stack_w3",
+            "item": "edge_blade",
+            "qty": 1,
+            "weapon": {
+              "reinforce": 16,
+              "broken": false,
+              "slots": 0,
+              "options": [],
+              "fail_points": 0,
+              "next_reinforce": {
+                "up": 900,
+                "stay": 100,
+                "down1": 0,
+                "down2": 0,
+                "break": 0
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "turn": {
+      "actor": "scribe_7c9e66797425",
+      "available_actions": []
+    }
+  }
+}

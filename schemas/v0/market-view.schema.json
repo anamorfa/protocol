@@ -14,7 +14,8 @@
         "properties": {
           "listing_id": { "$ref": "common.schema.json#/$defs/id" }, "item": { "$ref": "common.schema.json#/$defs/id" },
           "qty_left": { "type": "integer", "minimum": 1 }, "price_each": { "type": "integer", "minimum": 1 },
-          "mine": { "type": "boolean" }
+          "mine": { "type": "boolean" },
+          "weapon": { "description": "Only for a weapon: its state, as the buyer sees it before buying (its history can be read with item_history).", "$ref": "common.schema.json#/$defs/weapon_state" }
         }
       }
     },
@@ -27,7 +28,8 @@
           "listing_id": { "$ref": "common.schema.json#/$defs/id" }, "item": { "$ref": "common.schema.json#/$defs/id" },
           "qty_left": { "type": "integer", "minimum": 0 }, "sold": { "type": "integer", "minimum": 0 },
           "owed_seals": { "type": "integer", "minimum": 0 },
-          "state": { "description": "active: on sale; sold_out, cancelled, expired: off the market, waiting for market_collect.", "enum": ["active", "sold_out", "cancelled", "expired"] }
+          "state": { "description": "active: on sale; sold_out, cancelled, expired: off the market, waiting for market_collect.", "enum": ["active", "sold_out", "cancelled", "expired"] },
+          "weapon": { "description": "Only for a weapon: its state.", "$ref": "common.schema.json#/$defs/weapon_state" }
         }
       }
     }

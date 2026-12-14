@@ -1,0 +1,9 @@
+{
+  "api_v": "0.12",
+  "type": "item_history_view",
+  "payload": {
+    "item_id": "stack_w3",
+    "intact": true,
+    "entries": []
+  }
+}

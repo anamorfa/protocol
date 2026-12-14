@@ -1,0 +1,80 @@
+{
+  "api_v": "0.12",
+  "type": "event",
+  "seq": 53,
+  "payload": {
+    "events": [
+      {
+        "e": "weapon_repaired",
+        "stack_id": "stack_w4",
+        "roll": 731,
+        "success": false,
+        "mend": "fine_mend"
+      },
+      {
+        "e": "inventory_changed",
+        "reason": "repaired",
+        "slots": 15,
+        "seals": 42,
+        "stacks": [
+          {
+            "stack_id": "stack_w4",
+            "item": "echo_conduit",
+            "qty": 1,
+            "weapon": {
+              "reinforce": 10,
+              "broken": true,
+              "slots": 2,
+              "options": [
+                "damage",
+                "brutal"
+              ],
+              "fail_points": 0
+            }
+          }
+        ]
+      },
+      {
+        "e": "weapon_repaired",
+        "stack_id": "stack_w4",
+        "roll": 0,
+        "success": true,
+        "mend": "true_mend"
+      },
+      {
+        "e": "inventory_changed",
+        "reason": "repaired",
+        "slots": 15,
+        "seals": 42,
+        "stacks": [
+          {
+            "stack_id": "stack_w4",
+            "item": "echo_conduit",
+            "qty": 1,
+            "weapon": {
+              "reinforce": 10,
+              "broken": false,
+              "slots": 2,
+              "options": [
+                "damage",
+                "brutal"
+              ],
+              "fail_points": 0,
+              "next_reinforce": {
+                "up": 350,
+                "stay": 550,
+                "down1": 0,
+                "down2": 0,
+                "break": 100
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "turn": {
+      "actor": "scribe_7c9e66797425",
+      "available_actions": []
+    }
+  }
+}

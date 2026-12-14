@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://anamorfa.github.io/protocol/schemas/v0/item-history-view.schema.json",
+  "title": "Item history view",
+  "description": "The answer to item_history: every change to a unique item (a weapon), oldest first, each entry chained to the one before by its hash. intact is the server's own check: it recomputed the chain and every hash matched. Not part of the session's log. Names the character and the client, never the account.",
+  "type": "object",
+  "required": ["item_id", "intact", "entries"],
+  "properties": {
+    "item_id": { "$ref": "common.schema.json#/$defs/id" },
+    "intact": { "type": "boolean" },
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["seq", "at", "kind", "character_id", "character_name", "client_id", "details", "prev_hash", "hash"],
+        "properties": {
+          "seq": { "description": "1, 2, ... with no gaps.", "type": "integer", "minimum": 1 },
+          "at": { "type": "string", "format": "date-time" },
+          "kind": {
+            "description": "How it arrived: dropped, bought_merchant, granted_quest, granted_start, migrated. Hands: traded, listed, delisted, sold_market. Equipping: equipped, unequipped. Improving: reinforced (a break is a reinforced entry whose outcome is break), inscribed, repaired. Leaving the game: sold_merchant.",
+            "enum": ["dropped", "bought_merchant", "granted_quest", "granted_start", "migrated",
+                     "traded", "listed", "delisted", "sold_market", "equipped", "unequipped",
+                     "reinforced", "inscribed", "repaired", "sold_merchant"]
+          },
+          "character_id": { "$ref": "common.schema.json#/$defs/uuid" },
+          "character_name": { "type": "string", "minLength": 1 },
+          "client_id": { "description": "The client the change came from (the OIDC client), as the server knows it.", "type": "string", "minLength": 1 },
+          "details": { "description": "What the entry holds, by kind: the roll, the outcome, the levels before and after and what was spent for improving; the other side and the price for a change of hands. Free-form JSON.", "type": "object" },
+          "prev_hash": { "description": "The hash of the entry before; 64 zeros for the first.", "$ref": "#/$defs/hash" },
+          "hash": { "description": "SHA-256 of prev_hash followed by the canonical JSON of the entry without its hash, in hex.", "$ref": "#/$defs/hash" }
+        }
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "hash": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+  }
+}

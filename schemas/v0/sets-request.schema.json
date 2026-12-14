@@ -2,11 +2,15 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://anamorfa.github.io/protocol/schemas/v0/sets-request.schema.json",
   "title": "Change sets request",
-  "description": "Body of PUT /characters/{id}/sets (scope characters.manage). Free outside Rifts; refused with character.in_rift during a fight. If the character's session is open, its client gets a sets_changed event.",
+  "description": "Body of PUT /characters/{id}/sets (scope characters.manage). Free outside Rifts; refused with character.in_rift during a fight. Refused with set.weapon_broken, set.weapon_twice, set.not_your_weapon or set.inventory_full; with character.outdated when no session plays it and its stored state predates the content (open a session once first). If the character's session is open, its client gets a sets_changed event and an inventory_changed with reason equipped.",
   "type": "object",
   "required": ["sets"],
   "properties": {
-    "sets": { "$ref": "session-request.schema.json#/$defs/sets" }
+    "sets": {
+      "description": "The character's sets, in order, 1 to its max_sets. Each main hand names a weapon stack the Scribe owns, in its inventory or in one of its sets. The weapons named leave the inventory and the ones that leave the sets go back to it, in one write.",
+      "type": "array", "minItems": 1, "maxItems": 2,
+      "items": { "$ref": "common.schema.json#/$defs/set_request" }
+    }
   },
   "additionalProperties": false
 }

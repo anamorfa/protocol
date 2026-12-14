@@ -23,7 +23,12 @@ This repository holds the contract between the server and any client:
 
 ## Status
 
-Protocol 0.11 — Items and the economy: an inventory of stacks, consumables and materials (`GET /items`),
+Protocol 0.12 — Weapons that improve: main-hand weapons are items (stacks with a `weapon` state: level
++0 to +15, slots, options, fail points and the real `next_reinforce` chances), placed in sets by stack id
+(`PUT /characters/{id}/sets`; `POST /characters` takes no sets), improved at an Anchor with `reinforce`,
+`repair` and `inscribe` (events `weapon_reinforced`, `weapon_repaired`, `option_inscribed`), and followed by
+a hash-chained history read with `item_history` (the unnumbered `item_history_view`). `GET /rules` carries
+the `gear` tables. The form wheel is gone: no `wheel`, no `weakness`. On top of 0.11, items and the economy: an inventory of stacks, consumables and materials (`GET /items`),
 merchants (`buy`, `sell`), direct trade between Scribes, a market used at Anchors (the unnumbered
 `market_view`) and fast travel (`travel_to`), with `inventory_changed` and the trade events, and items in
 the rewards of Rifts and quests. On top of 0.10, quests and dialogues: NPCs, conversations (`talk_to`, `choose`, `end_talk`), quests with

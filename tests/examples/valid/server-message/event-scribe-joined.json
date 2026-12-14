@@ -1,5 +1,5 @@
 {
-  "api_v": "0.11",
+  "api_v": "0.12",
   "type": "event",
   "seq": 22,
   "payload": {
@@ -27,9 +27,25 @@
           "sets": [
             {
               "main_hand": {
-                "essence": "cut",
-                "form": "polearm",
-                "grip": "two_hands"
+                "weapon": {
+                  "stack_id": "stack_w18",
+                  "item": "edge_pole",
+                  "qty": 1,
+                  "weapon": {
+                    "reinforce": 0,
+                    "broken": false,
+                    "slots": 0,
+                    "options": [],
+                    "fail_points": 0,
+                    "next_reinforce": {
+                      "up": 1000,
+                      "stay": 0,
+                      "down1": 0,
+                      "down2": 0,
+                      "break": 0
+                    }
+                  }
+                }
               }
             }
           ],

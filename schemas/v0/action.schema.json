@@ -15,7 +15,7 @@
                               "ask_help", "cancel_help", "watch_rift", "stop_watching", "talk_to", "choose", "end_talk",
                               "use_item", "discard_item", "buy", "sell", "travel_to", "trade_request", "trade_accept", "trade_decline",
                               "trade_offer", "trade_confirm", "trade_cancel", "market_list", "market_search", "market_buy",
-                              "market_cancel", "market_collect"] },
+                              "market_cancel", "market_collect", "reinforce", "repair", "inscribe", "item_history"] },
         "actor_id": { "$ref": "common.schema.json#/$defs/id" },
         "params": { "type": "object" }
       },
@@ -52,7 +52,11 @@
         { "type": "object", "properties": { "action": { "const": "market_search" }, "params": { "$ref": "#/$defs/market_search_params" } } },
         { "type": "object", "properties": { "action": { "const": "market_buy" }, "params": { "$ref": "#/$defs/market_buy_params" } } },
         { "type": "object", "properties": { "action": { "const": "market_cancel" }, "params": { "$ref": "#/$defs/market_cancel_params" } } },
-        { "type": "object", "properties": { "action": { "const": "market_collect" }, "params": { "$ref": "#/$defs/no_params" } } }
+        { "type": "object", "properties": { "action": { "const": "market_collect" }, "params": { "$ref": "#/$defs/no_params" } } },
+        { "type": "object", "properties": { "action": { "const": "reinforce" }, "params": { "$ref": "#/$defs/reinforce_params" } } },
+        { "type": "object", "properties": { "action": { "const": "repair" }, "params": { "$ref": "#/$defs/repair_params" } } },
+        { "type": "object", "properties": { "action": { "const": "inscribe" }, "params": { "$ref": "#/$defs/inscribe_params" } } },
+        { "type": "object", "properties": { "action": { "const": "item_history" }, "params": { "$ref": "#/$defs/item_history_params" } } }
       ]
     },
     "use_item_params": {
@@ -119,6 +123,30 @@
       "description": "At an Anchor, take one of the Scribe's own listings off the market.",
       "type": "object", "required": ["listing_id"],
       "properties": { "listing_id": { "$ref": "common.schema.json#/$defs/id" } }, "additionalProperties": false
+    },
+    "reinforce_params": {
+      "description": "At an Anchor, try to raise a weapon in the inventory by one level: the stones are always spent. binding true also spends binding_seals, which turn a drop of one or two levels into a stay; ward true spends a ward_seal (from +10), which turns a break into a stay. They are spent only when they act.",
+      "type": "object", "required": ["stack_id"],
+      "properties": { "stack_id": { "$ref": "common.schema.json#/$defs/id" }, "binding": { "type": "boolean" }, "ward": { "type": "boolean" } },
+      "additionalProperties": false
+    },
+    "repair_params": {
+      "description": "At an Anchor, mend a broken weapon in the inventory with one fine_mend (it may fail) or one true_mend (it always works). The mend is always spent.",
+      "type": "object", "required": ["stack_id", "mend"],
+      "properties": { "stack_id": { "$ref": "common.schema.json#/$defs/id" }, "mend": { "enum": ["fine_mend", "true_mend"] } },
+      "additionalProperties": false
+    },
+    "inscribe_params": {
+      "description": "At an Anchor, try to put an option in a free slot of a weapon in the inventory, with one trapped_echo. With option the choice is yours and costs Seals; without it the server draws the option and nothing else is spent.",
+      "type": "object", "required": ["stack_id"],
+      "properties": { "stack_id": { "$ref": "common.schema.json#/$defs/id" }, "option": { "$ref": "common.schema.json#/$defs/weapon_option" } },
+      "additionalProperties": false
+    },
+    "item_history_params": {
+      "description": "Ask for the history of a unique item (a weapon): the answer is an item_history_view. Allowed for its owner, for the other side of an open trade that offers it, and for anyone while it is in an open listing.",
+      "type": "object", "required": ["item_id"],
+      "properties": { "item_id": { "$ref": "common.schema.json#/$defs/id" } },
+      "additionalProperties": false
     },
     "attack_params": {
       "type": "object",

@@ -1,0 +1,21 @@
+{
+  "api_v": "0.12",
+  "type": "event",
+  "seq": 63,
+  "payload": {
+    "events": [
+      {
+        "e": "option_inscribed",
+        "stack_id": "stack_w3",
+        "roll": 1,
+        "success": true,
+        "chosen": true,
+        "seals_spent": 50
+      }
+    ],
+    "turn": {
+      "actor": "scribe_7c9e66797425",
+      "available_actions": []
+    }
+  }
+}

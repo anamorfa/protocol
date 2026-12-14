@@ -1,0 +1,23 @@
+{
+  "api_v": "0.12",
+  "type": "event",
+  "seq": 61,
+  "payload": {
+    "events": [
+      {
+        "e": "weapon_reinforced",
+        "stack_id": "stack_w3",
+        "roll": 1,
+        "outcome": "explode",
+        "before": 4,
+        "after": 5,
+        "spent": [],
+        "seals_spent": 0
+      }
+    ],
+    "turn": {
+      "actor": "scribe_7c9e66797425",
+      "available_actions": []
+    }
+  }
+}

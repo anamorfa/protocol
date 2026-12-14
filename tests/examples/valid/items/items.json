@@ -1,10 +1,141 @@
 {
   "items": {
-    "tincture":     { "name_key": "item.tincture.name", "kind": "consumable", "tags": ["potion"], "stack_max": 10, "buy_price": 8, "effect": { "heal_hp": 10 } },
-    "ink_vial":     { "name_key": "item.ink_vial.name", "kind": "consumable", "tags": ["potion"], "stack_max": 10, "buy_price": 6, "effect": { "restore_ink": 3 } },
-    "satchel":      { "name_key": "item.satchel.name", "kind": "consumable", "tags": [], "stack_max": 1, "buy_price": 50, "effect": { "add_slots": 5 } },
-    "dried_ink":    { "name_key": "item.dried_ink.name", "kind": "material", "tags": ["ink"], "stack_max": 20, "sell_price": 2 },
-    "form_shard":   { "name_key": "item.form_shard.name", "kind": "material", "tags": ["shard"], "stack_max": 20, "sell_price": 5 },
-    "trapped_echo": { "name_key": "item.trapped_echo.name", "kind": "material", "tags": ["echo"], "stack_max": 5, "sell_price": 12 }
+    "tincture": {
+      "name_key": "item.tincture.name",
+      "kind": "consumable",
+      "tags": [
+        "potion"
+      ],
+      "stack_max": 10,
+      "buy_price": 8,
+      "effect": {
+        "heal_hp": 10
+      }
+    },
+    "ink_vial": {
+      "name_key": "item.ink_vial.name",
+      "kind": "consumable",
+      "tags": [
+        "potion"
+      ],
+      "stack_max": 10,
+      "buy_price": 6,
+      "effect": {
+        "restore_ink": 3
+      }
+    },
+    "satchel": {
+      "name_key": "item.satchel.name",
+      "kind": "consumable",
+      "tags": [],
+      "stack_max": 1,
+      "buy_price": 50,
+      "effect": {
+        "add_slots": 5
+      }
+    },
+    "dried_ink": {
+      "name_key": "item.dried_ink.name",
+      "kind": "material",
+      "tags": [
+        "ink"
+      ],
+      "stack_max": 20,
+      "sell_price": 2
+    },
+    "form_shard": {
+      "name_key": "item.form_shard.name",
+      "kind": "material",
+      "tags": [
+        "shard"
+      ],
+      "stack_max": 20,
+      "sell_price": 5,
+      "tier": 1
+    },
+    "trapped_echo": {
+      "name_key": "item.trapped_echo.name",
+      "kind": "material",
+      "tags": [
+        "echo"
+      ],
+      "stack_max": 5,
+      "sell_price": 12
+    },
+    "true_shard": {
+      "name_key": "item.true_shard.name",
+      "kind": "material",
+      "tags": [
+        "shard"
+      ],
+      "stack_max": 20,
+      "tier": 1
+    },
+    "binding_seal": {
+      "name_key": "item.binding_seal.name",
+      "kind": "material",
+      "tags": [
+        "seal"
+      ],
+      "stack_max": 20,
+      "buy_price": 30
+    },
+    "ward_seal": {
+      "name_key": "item.ward_seal.name",
+      "kind": "material",
+      "tags": [
+        "seal"
+      ],
+      "stack_max": 20
+    },
+    "fine_mend": {
+      "name_key": "item.fine_mend.name",
+      "kind": "material",
+      "tags": [
+        "mend"
+      ],
+      "stack_max": 20,
+      "buy_price": 40
+    },
+    "true_mend": {
+      "name_key": "item.true_mend.name",
+      "kind": "material",
+      "tags": [
+        "mend"
+      ],
+      "stack_max": 20
+    },
+    "edge_blade": {
+      "name_key": "item.edge_blade.name",
+      "kind": "weapon",
+      "tags": [
+        "weapon"
+      ],
+      "stack_max": 1,
+      "buy_price": 60,
+      "sell_price": 10,
+      "weapon": {
+        "form": "short_blade",
+        "essence": "cut",
+        "grip": "one_hand",
+        "tier": 1
+      }
+    },
+    "point_bow": {
+      "name_key": "item.point_bow.name",
+      "kind": "weapon",
+      "tags": [
+        "weapon"
+      ],
+      "stack_max": 1,
+      "buy_price": 70,
+      "sell_price": 12,
+      "weapon": {
+        "form": "projectile",
+        "essence": "pierce",
+        "grip": "two_hands",
+        "tier": 1
+      }
+    }
   }
 }

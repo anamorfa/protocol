@@ -1,0 +1,16 @@
+{
+  "items": {
+    "edge_blade": {
+      "name_key": "item.edge_blade.name",
+      "tags": [],
+      "kind": "weapon",
+      "stack_max": 5,
+      "weapon": {
+        "form": "short_blade",
+        "essence": "cut",
+        "grip": "one_hand",
+        "tier": 1
+      }
+    }
+  }
+}

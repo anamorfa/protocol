@@ -4,15 +4,9 @@
   "title": "Rules",
   "description": "Body of GET /rules: what clients need to explain the game and build gear sets, never to decide a fight.",
   "type": "object",
-  "required": ["wheel", "forms", "essences", "weakness_bonus_percent", "max_sets", "ink_cost", "ink_gain", "world",
+  "required": ["forms", "essences", "gear", "max_sets", "ink_cost", "ink_gain", "world",
                "rift_max_scribes", "rift_max_spectators", "progression"],
   "properties": {
-    "wheel": {
-      "description": "Each form maps to the forms it is strong against.",
-      "type": "object",
-      "propertyNames": { "$ref": "common.schema.json#/$defs/form" },
-      "additionalProperties": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/form" } }
-    },
     "forms": {
       "type": "object",
       "propertyNames": { "$ref": "common.schema.json#/$defs/form" },
@@ -46,7 +40,49 @@
         }
       }
     },
-    "weakness_bonus_percent": { "type": "integer", "minimum": 0 },
+    "gear": {
+      "description": "The tables of weapons that improve, for clients to explain and preview them (the server still works every roll out). Levels are indexes: row 0 is +0. The chances actually in force for one weapon are its next_reinforce.",
+      "type": "object",
+      "required": ["max_reinforce", "outcomes", "fail_points", "repair", "slot_tables", "inscribe", "options"],
+      "properties": {
+        "max_reinforce": { "type": "integer", "minimum": 1 },
+        "outcomes": { "description": "The chances of each reinforcement attempt before fail points, one row per level from +0 up to the level below max_reinforce.",
+                      "type": "array", "minItems": 1, "items": { "$ref": "common.schema.json#/$defs/reinforce_chances" } },
+        "fail_points": { "description": "What a failed attempt adds to the weapon's fail_points, per level from +0.",
+                         "type": "array", "minItems": 1, "items": { "type": "integer", "minimum": 0 } },
+        "repair": { "description": "The chance of each mend, in permille.",
+                    "type": "object", "required": ["fine_mend", "true_mend"],
+                    "properties": { "fine_mend": { "$ref": "common.schema.json#/$defs/permille" }, "true_mend": { "$ref": "common.schema.json#/$defs/permille" } },
+                    "additionalProperties": { "$ref": "common.schema.json#/$defs/permille" } },
+        "slot_tables": { "description": "What a source of weapons rolls its slots from: by table name, the weights in permille of 0, 1 and 2 slots; each sums to 1000.",
+                         "type": "object", "propertyNames": { "$ref": "common.schema.json#/$defs/id" },
+                         "additionalProperties": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "$ref": "common.schema.json#/$defs/permille" } } },
+        "inscribe": {
+          "type": "object", "required": ["base_seals", "random_permille", "chance"],
+          "properties": {
+            "base_seals": { "description": "Seals a chosen option costs with no slot occupied; it doubles for each occupied slot.", "type": "integer", "minimum": 0 },
+            "random_permille": { "description": "The chance of a random option.", "$ref": "common.schema.json#/$defs/permille" },
+            "chance": { "description": "The chance of a chosen option in permille, one row per level from +0: [with no slot occupied, with one].",
+                        "type": "array", "minItems": 1,
+                        "items": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "$ref": "common.schema.json#/$defs/permille" } } }
+          },
+          "additionalProperties": true
+        },
+        "options": {
+          "type": "object", "propertyNames": { "$ref": "common.schema.json#/$defs/weapon_option" },
+          "additionalProperties": {
+            "type": "object", "required": ["name_key", "cap", "weight"],
+            "properties": {
+              "name_key": { "$ref": "common.schema.json#/$defs/text_key" },
+              "cap": { "description": "Most copies one weapon may hold.", "type": "integer", "minimum": 1 },
+              "weight": { "description": "How often a random inscription draws it.", "type": "integer", "minimum": 0 }
+            },
+            "additionalProperties": true
+          }
+        }
+      },
+      "additionalProperties": true
+    },
     "max_sets": { "type": "integer", "minimum": 1 },
     "ink_cost": {
       "type": "object", "additionalProperties": false, "required": ["reshape", "fix"],
