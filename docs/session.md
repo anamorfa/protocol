@@ -73,6 +73,7 @@ Refusals, besides the sign-in ones of section 0 and the set keys of section 2:
 | 409 | `character.name_taken` | the account already has a character with that name |
 | 409 | `character.too_many` | the account has as many characters as it may |
 | 409 | `character.in_rift` | `PUT …/sets` while the character fights |
+| 409 | `character.outdated` | `PUT …/sets` while no session plays the character and its stored state predates the content (old forms, sets without weapons): open a session once, which converts it and tells `content_converted`, then arrange |
 | 409 | `set.weapon_twice` | `PUT …/sets` names one weapon twice |
 | 409 | `set.weapon_broken` | `PUT …/sets` names a broken weapon |
 | 409 | `set.not_your_weapon` | `PUT …/sets` names a stack that is not a weapon the character owns |
