@@ -179,7 +179,7 @@ Every message is in the envelope (`envelope`, `client-message`, `server-message`
 The connection stays alive only while the player's access does. Before the access token expires,
 refresh it and send the new one:
 
-    { "api_v": "0.13", "type": "reauth", "payload": { "access_token": "<new token>" } }
+    { "api_v": "0.14", "type": "reauth", "payload": { "access_token": "<new token>" } }
 
 There is no reply when it is accepted. The token must belong to the same player and client and carry
 `play`. If it does not, or if the access expires first (for example because the player revoked the
@@ -264,7 +264,7 @@ vision radius, with line of sight. Scribes never block each other: several may s
 - Changes come in `presence` messages, at most one per tick:
 
   ```json
-  { "api_v": "0.13", "type": "presence", "payload": {
+  { "api_v": "0.14", "type": "presence", "payload": {
       "seen":  [ { "entity": "scribe_0b44e1d9a2f3", "name": "Ilúria", "at": [12, 7], "facing": "s",
                    "main_hand": { "essence": "cut", "form": "polearm" }, "off_hand": null } ],
       "moved": [ { "entity": "scribe_51aa09c2bb10", "at": [13, 7], "facing": "e" } ],
@@ -294,6 +294,11 @@ someone inside asks for help.
   place in the order by it, stand in the `rear` line, and play from the next round
   (`scribe_joined {entity, name, d20, total, line, plays_from_round, participant}`, which everyone
   in the Rift gets; `participant` is the Scribe as the snapshot draws one). Your snapshot and messages carry the whole fight, every Scribe in it.
+- **Drawn Formless.** Each Scribe after the first draws one more Formless into the Rift. Right after its
+  `scribe_joined` comes `enemy_joined {entity, d20, total, line, plays_from_round, participant}`: the enemy
+  rolled initiative, stands in the `rear` line and plays from the same round as the Scribe who drew it. Its id is
+  the creature's, `_d` and a number (`formless_hollow_d1`). It stays when that Scribe leaves. A Rift opened by
+  several Scribes at once starts with its drawn enemies, in the first snapshot.
 - **Turns.** `turn.actor` is whoever plays now. `available_actions` holds your actions only on your
   own turn (and `ask_help`/`cancel_help` at any time). Each Scribe has its own turn clock and reserve.
 - **Falling.** A Scribe at 0 hp is `down`: it stays in its line, watching, until the fight ends, and
@@ -308,7 +313,7 @@ someone inside asks for help.
   own numbered `watch_started`, then the fight comes in unnumbered `rift_view` messages:
 
   ```json
-  { "api_v": "0.13", "type": "rift_view", "payload": { "group": "group_first_steps", "kind": "full",
+  { "api_v": "0.14", "type": "rift_view", "payload": { "group": "group_first_steps", "kind": "full",
       "rift": { "...": "as in the snapshot" }, "turn": { "actor": "scribe_7c9e66797425" } } }
   ```
 
@@ -513,7 +518,7 @@ Items of `kind: talisman` add small passives while worn (`talisman.effects` in `
 ## Versions
 
 Every message carries `api_v` (`MAJOR.MINOR`). While the major is 0, a different minor version is
-incompatible: a server on 0.13 answers `message.unsupported_version` to a client on 0.12, and the
+incompatible: a server on 0.14 answers `message.unsupported_version` to a client on 0.13, and the
 other way round.
 
 ## 6. Reconnect
