@@ -1,0 +1,32 @@
+{
+  "api_v": "0.13",
+  "type": "event",
+  "seq": 61,
+  "payload": {
+    "events": [
+      {
+        "e": "essence_raised",
+        "essence": "cut",
+        "grade": 2,
+        "spent": [
+          {
+            "item": "cut_fragment",
+            "qty": 5
+          }
+        ],
+        "seals_spent": 50
+      },
+      {
+        "e": "inventory_changed",
+        "reason": "raised",
+        "slots": 15,
+        "seals": 12,
+        "stacks": []
+      }
+    ],
+    "turn": {
+      "actor": "scribe_7c9e66797425",
+      "available_actions": []
+    }
+  }
+}

@@ -74,6 +74,20 @@
       "required": ["main_hand"],
       "properties": { "main_hand": { "$ref": "#/$defs/hand" }, "off_hand": { "$ref": "#/$defs/off_hand" } }
     },
+    "grade": { "description": "The grade of an essence, 1 to 5: show it as I to V.", "type": "integer", "minimum": 1, "maximum": 5 },
+    "essence_grades": {
+      "description": "The grade of each essence that has grades.",
+      "type": "object", "propertyNames": { "$ref": "#/$defs/essence" }, "additionalProperties": { "$ref": "#/$defs/grade" }
+    },
+    "bleeding": {
+      "description": "Hp lost at the start of each of its turns, and how many turns are left. Absent when not bleeding.",
+      "type": "object", "additionalProperties": false, "required": ["damage", "turns"],
+      "properties": { "damage": { "type": "integer", "minimum": 1 }, "turns": { "type": "integer", "minimum": 1 } }
+    },
+    "talisman_effect": {
+      "description": "What a talisman adds: max_hp, max_ink, initiative, defense, xp_percent (XP of a Rift), seals_per_rift, walk_percent (walking speed) or vision (steps).",
+      "enum": ["max_hp", "max_ink", "initiative", "defense", "xp_percent", "seals_per_rift", "walk_percent", "vision"]
+    },
     "weapon_option": {
       "description": "An option a weapon may carry in a slot.",
       "enum": ["accuracy", "damage", "keen", "brutal", "steady", "learning"]

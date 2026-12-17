@@ -1,0 +1,43 @@
+{
+  "api_v": "0.13",
+  "type": "event",
+  "seq": 61,
+  "payload": {
+    "events": [
+      {
+        "e": "bleeding",
+        "target": "enemy_1",
+        "damage": 1,
+        "turns": 2
+      },
+      {
+        "e": "resonated",
+        "actor": "scribe_7c9e66797425",
+        "target": "enemy_2"
+      },
+      {
+        "e": "damaged",
+        "target": "enemy_2",
+        "rolled": 2,
+        "resisted": 1,
+        "absorbed": 0,
+        "dealt": 1,
+        "hp": 6
+      },
+      {
+        "e": "bled",
+        "entity": "enemy_1",
+        "damage": 1,
+        "hp": 0
+      },
+      {
+        "e": "downed",
+        "entity": "enemy_1"
+      }
+    ],
+    "turn": {
+      "actor": "scribe_7c9e66797425",
+      "available_actions": []
+    }
+  }
+}

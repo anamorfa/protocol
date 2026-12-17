@@ -1,5 +1,5 @@
 {
-  "api_v": "0.12",
+  "api_v": "0.13",
   "type": "event",
   "seq": 19,
   "request_id": "c-9",
@@ -52,7 +52,13 @@
             ],
             "active_set": 0,
             "level": 1,
-            "attuned": false
+            "attuned": false,
+            "essence_grades": {
+              "barrier": 1,
+              "cut": 1,
+              "echo": 1,
+              "pierce": 1
+            }
           },
           {
             "id": "formless_reacher_1",

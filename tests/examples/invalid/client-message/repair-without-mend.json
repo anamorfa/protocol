@@ -1,5 +1,12 @@
 {
-  "api_v": "0.12", "type": "action",
+  "api_v": "0.13",
+  "type": "action",
   "request_id": "c-1",
-  "payload": { "action": "repair", "actor_id": "scribe_7c9e66797425", "params": { "stack_id": "stack_w1" } }
+  "payload": {
+    "action": "repair",
+    "actor_id": "scribe_7c9e66797425",
+    "params": {
+      "stack_id": "stack_w1"
+    }
+  }
 }

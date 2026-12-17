@@ -1,5 +1,5 @@
 {
-  "api_v": "0.12",
+  "api_v": "0.13",
   "type": "snapshot",
   "seq": 12,
   "payload": {
@@ -116,7 +116,15 @@
             "theirs": true
           },
           "revision": 3
-        }
+        },
+        "essence_grades": {
+          "barrier": 1,
+          "cut": 1,
+          "echo": 1,
+          "pierce": 1
+        },
+        "talismans": [],
+        "talisman_slots": 1
       },
       "bound_anchor": "anchor_clearing",
       "tiles": [

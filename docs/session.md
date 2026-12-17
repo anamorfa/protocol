@@ -179,7 +179,7 @@ Every message is in the envelope (`envelope`, `client-message`, `server-message`
 The connection stays alive only while the player's access does. Before the access token expires,
 refresh it and send the new one:
 
-    { "api_v": "0.12", "type": "reauth", "payload": { "access_token": "<new token>" } }
+    { "api_v": "0.13", "type": "reauth", "payload": { "access_token": "<new token>" } }
 
 There is no reply when it is accepted. The token must belong to the same player and client and carry
 `play`. If it does not, or if the access expires first (for example because the player revoked the
@@ -264,7 +264,7 @@ vision radius, with line of sight. Scribes never block each other: several may s
 - Changes come in `presence` messages, at most one per tick:
 
   ```json
-  { "api_v": "0.12", "type": "presence", "payload": {
+  { "api_v": "0.13", "type": "presence", "payload": {
       "seen":  [ { "entity": "scribe_0b44e1d9a2f3", "name": "Ilúria", "at": [12, 7], "facing": "s",
                    "main_hand": { "essence": "cut", "form": "polearm" }, "off_hand": null } ],
       "moved": [ { "entity": "scribe_51aa09c2bb10", "at": [13, 7], "facing": "e" } ],
@@ -308,7 +308,7 @@ someone inside asks for help.
   own numbered `watch_started`, then the fight comes in unnumbered `rift_view` messages:
 
   ```json
-  { "api_v": "0.12", "type": "rift_view", "payload": { "group": "group_first_steps", "kind": "full",
+  { "api_v": "0.13", "type": "rift_view", "payload": { "group": "group_first_steps", "kind": "full",
       "rift": { "...": "as in the snapshot" }, "turn": { "actor": "scribe_7c9e66797425" } } }
   ```
 
@@ -371,7 +371,8 @@ Seals finally have uses: merchants, the market (fee) and fast travel.
   `inventory_changed {stacks, slots, seals, reason}` carries the **whole** inventory after any change;
   `reason` is `drop`, `quest`, `bought`, `sold`, `used`, `discarded`, `delivered` (a quest step took
   them), `traded`, `listed`, `market_bought`, `collected`, `travelled`, `reinforced`, `repaired`,
-  `inscribed` or `equipped` (the last four are the weapon services and changing sets, see "Weapons"). What does not fit is lost: `rift_ended` and
+  `inscribed`, `equipped` (these four are the weapon services and changing sets, see "Weapons"), `raised` or `worn`
+  (see "Essence grades" and "Talismans"). What does not fit is lost: `rift_ended` and
   `quest_completed` rewards say what came (`items`) and what was lost (`lost`), both `{item, qty}`.
 - **Using.** Outside Rifts, `use_item {stack_id}` spends one unit of a consumable: `item_used {item,
   effect}`, then the changes it made. With nothing to do (hp full, Ink full, slots at the maximum) it is
@@ -476,10 +477,43 @@ by their own numbers.
   see), `in_set` (the weapon is in a set), `not_a_weapon` (the stack holds no weapon) and `not_discardable`
   (`discard_item` on a weapon: a weapon leaves the game only when sold to a merchant).
 
+## Essence grades
+
+Each essence in `GET /rules` with a `grade_effect` has five grades, I to V (`grade`, 1 to 5). Grade I adds nothing.
+The grade belongs to the Scribe, not to a weapon: the Scribe on the map has `essence_grades {essence: grade}`.
+
+- **Raising.** `raise_essence {essence}`, standing on an Anchor, spends that essence's `fragment` items and Seals
+  (`essence_grades` in `GET /rules`: the level, fragments and Seals of each grade) and never fails:
+  `essence_raised {essence, grade, spent, seals_spent}`, then `inventory_changed` (`raised`).
+- **In a fight** the effect is that of the essence in the active set, at the grades the snapshot's Rift Scribe shows:
+  an attuned Scribe fights at most at the grade its attuned level allows. Creatures have no grades.
+  - `bleed` (`cut`): `bleeding {target, damage, turns}`. As each of its turns comes, before `turn_started`, the target
+    loses that hp: `bled {entity, damage, hp}`. One that falls to it gets `downed` and no `turn_started`. A
+    participant that bleeds has `bleeding {damage, turns}` in the snapshot.
+  - `pierce` (`pierce`): less is `resisted` and `absorbed` in `damaged`.
+  - `resonate` (`echo`): `resonated {actor, target}`, then the `damaged` of that other enemy.
+  - `parry` (`barrier`): more is `absorbed` in the first `damaged` its holder takes each round.
+- **Rejections:** `not_on_anchor`, `no_such_essence` (unknown, or with no grades), `max_grade`,
+  `grade_level_too_low`, `not_enough_items` (fragments) and `not_enough_seals`.
+
+## Talismans
+
+Items of `kind: talisman` add small passives while worn (`talisman.effects` in `GET /items`). The Scribe on the map has
+`talismans` (the stacks worn) and `talisman_slots`; `GET /rules` has `talismans {slots_at_level, caps}`.
+
+- **Wearing.** `arrange_talismans {stacks}`, outside Rifts, names every talisman to wear, worn already or in the
+  inventory. The others go back to the inventory: `talismans_changed {entity, talismans, hp, max_hp, ink, max_ink,
+  defense}`, then `inventory_changed` (`worn`). Wearing raises maximums but heals nothing.
+- A worn talisman is in no inventory, so it cannot be traded, listed, sold or discarded.
+- `walk_percent` makes the Scribe take two steps in some ticks: two `stepped` in one message.
+- **Available actions** offer `arrange_talismans` for each talisman that could be put on or taken off now.
+- **Rejections:** `too_many_talismans`, `not_a_talisman`, `talisman_twice` (the same stack or the same item),
+  `not_enough_items` (not the Scribe's) and `no_room` (what is taken off does not fit).
+
 ## Versions
 
 Every message carries `api_v` (`MAJOR.MINOR`). While the major is 0, a different minor version is
-incompatible: a server on 0.12 answers `message.unsupported_version` to a client on 0.11, and the
+incompatible: a server on 0.13 answers `message.unsupported_version` to a client on 0.12, and the
 other way round.
 
 ## 6. Reconnect

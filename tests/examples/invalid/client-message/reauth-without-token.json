@@ -1,1 +1,5 @@
-{ "api_v": "0.12", "type": "reauth", "payload": {} }
+{
+  "api_v": "0.13",
+  "type": "reauth",
+  "payload": {}
+}

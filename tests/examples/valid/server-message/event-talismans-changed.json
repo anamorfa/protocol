@@ -1,0 +1,36 @@
+{
+  "api_v": "0.13",
+  "type": "event",
+  "seq": 61,
+  "payload": {
+    "events": [
+      {
+        "e": "talismans_changed",
+        "entity": "scribe_7c9e66797425",
+        "talismans": [
+          {
+            "stack_id": "stack_t1",
+            "item": "vigor_charm",
+            "qty": 1
+          }
+        ],
+        "hp": 30,
+        "max_hp": 34,
+        "ink": 6,
+        "max_ink": 6,
+        "defense": 13
+      },
+      {
+        "e": "inventory_changed",
+        "reason": "worn",
+        "slots": 15,
+        "seals": 12,
+        "stacks": []
+      }
+    ],
+    "turn": {
+      "actor": "scribe_7c9e66797425",
+      "available_actions": []
+    }
+  }
+}

@@ -58,7 +58,8 @@
       "description": "The Scribe on the map.",
       "type": "object",
       "required": ["id", "player_name", "at", "facing", "hp", "max_hp", "ink", "max_ink", "attack_bonus", "defense",
-                   "sets", "active_set", "level", "xp", "seals", "max_sets", "faded_until", "inventory", "slots", "anchors_seen", "trade"],
+                   "sets", "active_set", "level", "xp", "seals", "max_sets", "faded_until", "inventory", "slots", "anchors_seen", "trade",
+                   "essence_grades", "talismans", "talisman_slots"],
       "properties": {
         "id": { "$ref": "common.schema.json#/$defs/scribe_id" },
         "player_name": { "type": "string", "minLength": 1 },
@@ -75,6 +76,9 @@
                           "at": { "$ref": "common.schema.json#/$defs/tile" } } } },
         "trade": { "description": "The trade in progress; null when there is none.",
                    "oneOf": [{ "$ref": "common.schema.json#/$defs/trade" }, { "type": "null" }] },
+        "essence_grades": { "$ref": "common.schema.json#/$defs/essence_grades" },
+        "talismans": { "description": "The talismans worn: they are not in the inventory.", "type": "array", "items": { "$ref": "common.schema.json#/$defs/stack" } },
+        "talisman_slots": { "description": "How many it may wear at its level.", "type": "integer", "minimum": 0 },
         "faded_until": { "description": "While fading (after a fall nobody remade): when it ends, or sooner if the Scribe rests at an Anchor. null when not fading.",
                          "oneOf": [{ "type": "string", "format": "date-time" }, { "type": "null" }] },
         "at": { "$ref": "common.schema.json#/$defs/tile" },
@@ -110,11 +114,13 @@
     "scribe": {
       "type": "object",
       "required": ["id", "kind", "player_name", "side", "line", "hp", "max_hp", "ink", "max_ink",
-                   "attack_bonus", "defense", "sets", "active_set", "level", "attuned"],
+                   "attack_bonus", "defense", "sets", "active_set", "level", "attuned", "essence_grades"],
       "properties": {
         "id": { "$ref": "common.schema.json#/$defs/scribe_id" },
         "kind": { "const": "scribe" },
         "level": { "description": "The level the Scribe fights at (its attuned level).", "type": "integer", "minimum": 1 },
+        "essence_grades": { "description": "The grades it fights with: attunement may lower them.", "$ref": "common.schema.json#/$defs/essence_grades" },
+        "bleeding": { "$ref": "common.schema.json#/$defs/bleeding" },
         "attuned": { "description": "Whether that level is lower than its own, because the Rift is of a lower level.", "type": "boolean" },
         "player_name": { "type": "string", "minLength": 1 },
         "side": { "$ref": "common.schema.json#/$defs/side" },
@@ -151,7 +157,8 @@
         "grip": { "$ref": "common.schema.json#/$defs/grip" },
         "off_hand": { "oneOf": [{ "$ref": "common.schema.json#/$defs/off_hand" }, { "type": "null" }] },
         "fixed": { "type": "boolean" },
-        "stable": { "type": "boolean" }
+        "stable": { "type": "boolean" },
+        "bleeding": { "$ref": "common.schema.json#/$defs/bleeding" }
       },
       "additionalProperties": false
     }

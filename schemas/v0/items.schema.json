@@ -13,17 +13,23 @@
         "type": "object", "additionalProperties": false, "required": ["name_key", "kind", "tags", "stack_max"],
         "properties": {
           "name_key": { "$ref": "common.schema.json#/$defs/text_key" },
-          "kind": { "enum": ["consumable", "material", "weapon"] },
+          "kind": { "enum": ["consumable", "material", "weapon", "talisman"] },
           "tags": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/id" }, "uniqueItems": true },
           "stack_max": { "description": "Most units in one stack.", "type": "integer", "minimum": 1 },
           "buy_price": { "description": "Seals a merchant asks for it; only for what a merchant sells.", "type": "integer", "minimum": 1 },
-          "sell_price": { "description": "Seals a merchant pays for it; only materials and weapons.", "type": "integer", "minimum": 1 },
+          "sell_price": { "description": "Seals a merchant pays for it; only materials, weapons and talismans.", "type": "integer", "minimum": 1 },
           "effect": { "description": "Only consumables: what using one does.", "$ref": "common.schema.json#/$defs/item_effect" },
           "tier": { "description": "Only the stones that reinforce: the tier of weapon they serve.", "type": "integer", "minimum": 1 },
           "weapon": { "description": "Only weapons: what a stack of it holds in hand. A weapon stack is always one unit (stack_max 1).",
                       "type": "object", "additionalProperties": false, "required": ["form", "essence", "grip", "tier"],
                       "properties": { "form": { "$ref": "common.schema.json#/$defs/form" }, "essence": { "$ref": "common.schema.json#/$defs/essence" },
                                       "grip": { "$ref": "common.schema.json#/$defs/grip" }, "tier": { "type": "integer", "minimum": 1 } } },
+          "talisman": { "description": "Only talismans: what wearing it adds. A talisman stack is always one unit.",
+                        "type": "object", "additionalProperties": false, "required": ["effects"],
+                        "properties": { "effects": { "type": "array", "minItems": 1, "items": {
+                          "type": "object", "additionalProperties": false, "required": ["effect", "value"],
+                          "properties": { "effect": { "$ref": "common.schema.json#/$defs/talisman_effect" },
+                                          "value": { "type": "integer", "minimum": 1 } } } } } },
           "obsolete": { "const": true, "description": "Content no longer makes it: it stays in inventories that hold it." }
         },
         "allOf": [
@@ -32,7 +38,10 @@
             "else": { "properties": { "effect": false } } },
           { "if": { "properties": { "kind": { "const": "weapon" } }, "required": ["kind"] },
             "then": { "required": ["weapon"], "properties": { "weapon": true, "stack_max": { "const": 1 } } },
-            "else": { "properties": { "weapon": false } } }
+            "else": { "properties": { "weapon": false } } },
+          { "if": { "properties": { "kind": { "const": "talisman" } }, "required": ["kind"] },
+            "then": { "required": ["talisman"], "properties": { "talisman": true, "stack_max": { "const": 1 } } },
+            "else": { "properties": { "talisman": false } } }
         ]
       }
     }

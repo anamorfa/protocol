@@ -1,2 +1,10 @@
-{ "api_v": "0.12", "type": "action", "request_id": "c-7",
-  "payload": { "action": "rest", "actor_id": "scribe_7c9e66797425", "params": {} } }
+{
+  "api_v": "0.13",
+  "type": "action",
+  "request_id": "c-7",
+  "payload": {
+    "action": "rest",
+    "actor_id": "scribe_7c9e66797425",
+    "params": {}
+  }
+}

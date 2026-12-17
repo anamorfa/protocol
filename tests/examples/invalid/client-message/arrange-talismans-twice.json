@@ -1,0 +1,15 @@
+{
+  "api_v": "0.13",
+  "type": "action",
+  "request_id": "c-31",
+  "payload": {
+    "action": "arrange_talismans",
+    "actor_id": "scribe_7c9e66797425",
+    "params": {
+      "stacks": [
+        "stack_t1",
+        "stack_t1"
+      ]
+    }
+  }
+}

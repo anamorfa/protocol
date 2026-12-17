@@ -1,1 +1,10 @@
-{ "api_v": "0.12", "type": "presence", "seq": 15, "payload": { "seen": [], "moved": [], "lost": [] } }
+{
+  "api_v": "0.13",
+  "type": "presence",
+  "seq": 15,
+  "payload": {
+    "seen": [],
+    "moved": [],
+    "lost": []
+  }
+}

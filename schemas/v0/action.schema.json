@@ -15,7 +15,8 @@
                               "ask_help", "cancel_help", "watch_rift", "stop_watching", "talk_to", "choose", "end_talk",
                               "use_item", "discard_item", "buy", "sell", "travel_to", "trade_request", "trade_accept", "trade_decline",
                               "trade_offer", "trade_confirm", "trade_cancel", "market_list", "market_search", "market_buy",
-                              "market_cancel", "market_collect", "reinforce", "repair", "inscribe", "item_history"] },
+                              "market_cancel", "market_collect", "reinforce", "repair", "inscribe", "item_history",
+                              "raise_essence", "arrange_talismans"] },
         "actor_id": { "$ref": "common.schema.json#/$defs/id" },
         "params": { "type": "object" }
       },
@@ -56,7 +57,9 @@
         { "type": "object", "properties": { "action": { "const": "reinforce" }, "params": { "$ref": "#/$defs/reinforce_params" } } },
         { "type": "object", "properties": { "action": { "const": "repair" }, "params": { "$ref": "#/$defs/repair_params" } } },
         { "type": "object", "properties": { "action": { "const": "inscribe" }, "params": { "$ref": "#/$defs/inscribe_params" } } },
-        { "type": "object", "properties": { "action": { "const": "item_history" }, "params": { "$ref": "#/$defs/item_history_params" } } }
+        { "type": "object", "properties": { "action": { "const": "item_history" }, "params": { "$ref": "#/$defs/item_history_params" } } },
+        { "type": "object", "properties": { "action": { "const": "raise_essence" }, "params": { "$ref": "#/$defs/raise_essence_params" } } },
+        { "type": "object", "properties": { "action": { "const": "arrange_talismans" }, "params": { "$ref": "#/$defs/arrange_talismans_params" } } }
       ]
     },
     "use_item_params": {
@@ -146,6 +149,18 @@
       "description": "Ask for the history of a unique item (a weapon): the answer is an item_history_view. Allowed for its owner, for the other side of an open trade that offers it, and for anyone while it is in an open listing.",
       "type": "object", "required": ["item_id"],
       "properties": { "item_id": { "$ref": "common.schema.json#/$defs/id" } },
+      "additionalProperties": false
+    },
+    "raise_essence_params": {
+      "description": "At an Anchor, raise an essence by one grade, for its fragments and Seals (essence_grades in GET /rules). It never fails.",
+      "type": "object", "required": ["essence"],
+      "properties": { "essence": { "$ref": "common.schema.json#/$defs/essence" } },
+      "additionalProperties": false
+    },
+    "arrange_talismans_params": {
+      "description": "Outside Rifts, the talismans to wear: the whole list, by stack id, in the inventory or worn already. Those left out go back to the inventory; an empty list takes all off.",
+      "type": "object", "required": ["stacks"],
+      "properties": { "stacks": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/id" }, "uniqueItems": true } },
       "additionalProperties": false
     },
     "attack_params": {
