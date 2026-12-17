@@ -121,8 +121,8 @@
         "tier": 1
       }
     },
-    "point_bow": {
-      "name_key": "item.point_bow.name",
+    "point_long_caster": {
+      "name_key": "item.point_long_caster.name",
       "kind": "weapon",
       "tags": [
         "weapon"

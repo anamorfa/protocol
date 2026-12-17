@@ -39,7 +39,7 @@
             "main_hand": {
               "weapon": {
                 "stack_id": "stack_w20",
-                "item": "point_bow",
+                "item": "point_long_caster",
                 "qty": 1,
                 "weapon": {
                   "reinforce": 0,
