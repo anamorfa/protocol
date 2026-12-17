@@ -1,5 +1,5 @@
 {
-  "api_v": "0.12",
+  "api_v": "0.13",
   "type": "snapshot",
   "seq": 1,
   "payload": {
@@ -107,7 +107,13 @@
           ],
           "active_set": 0,
           "level": 1,
-          "attuned": false
+          "attuned": false,
+          "essence_grades": {
+            "barrier": 1,
+            "cut": 1,
+            "echo": 1,
+            "pierce": 1
+          }
         }
       ]
     },

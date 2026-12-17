@@ -126,7 +126,23 @@
       "forms": [
         "short_blade",
         "polearm"
-      ]
+      ],
+      "fragment": "cut_fragment",
+      "grade_effect": {
+        "kind": "bleed",
+        "values": [
+          1,
+          1,
+          2,
+          2
+        ],
+        "turns": [
+          1,
+          2,
+          2,
+          3
+        ]
+      }
     },
     "pierce": {
       "name_key": "essence.pierce.name",
@@ -469,6 +485,24 @@
         "cap": 3,
         "weight": 350
       }
+    }
+  },
+  "essence_grades": [
+    {
+      "grade": 2,
+      "level": 3,
+      "fragments": 5,
+      "seals": 50
+    }
+  ],
+  "talismans": {
+    "slots_at_level": [
+      1,
+      10,
+      20
+    ],
+    "caps": {
+      "max_hp": 12
     }
   }
 }

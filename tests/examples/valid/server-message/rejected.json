@@ -1,2 +1,8 @@
-{ "api_v": "0.12", "type": "action_rejected", "request_id": "c-1",
-  "payload": { "reason_key": "action.rejected.out_of_reach" } }
+{
+  "api_v": "0.13",
+  "type": "action_rejected",
+  "request_id": "c-1",
+  "payload": {
+    "reason_key": "action.rejected.out_of_reach"
+  }
+}

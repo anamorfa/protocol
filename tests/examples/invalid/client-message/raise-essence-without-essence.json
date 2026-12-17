@@ -1,0 +1,10 @@
+{
+  "api_v": "0.13",
+  "type": "action",
+  "request_id": "c-30",
+  "payload": {
+    "action": "raise_essence",
+    "actor_id": "scribe_7c9e66797425",
+    "params": {}
+  }
+}

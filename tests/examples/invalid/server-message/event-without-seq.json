@@ -1,2 +1,11 @@
-{ "api_v": "0.12", "type": "event",
-  "payload": { "events": [], "turn": { "actor": null, "available_actions": [] } } }
+{
+  "api_v": "0.13",
+  "type": "event",
+  "payload": {
+    "events": [],
+    "turn": {
+      "actor": null,
+      "available_actions": []
+    }
+  }
+}

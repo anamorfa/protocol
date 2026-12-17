@@ -1,10 +1,12 @@
 {
-  "api_v": "0.12",
+  "api_v": "0.13",
   "type": "action",
   "request_id": "c-0042",
   "payload": {
     "action": "attack",
     "actor_id": "ent_pc_01",
-    "params": { "target_id": "ent_formless_07" }
+    "params": {
+      "target_id": "ent_formless_07"
+    }
   }
 }

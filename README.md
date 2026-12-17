@@ -23,7 +23,9 @@ This repository holds the contract between the server and any client:
 
 ## Status
 
-Protocol 0.12 — Weapons that improve: main-hand weapons are items (stacks with a `weapon` state: level
+Protocol 0.13 — Essence grades and talismans: `raise_essence` spends fragments and Seals to give an essence an
+effect of its own (`bleeding`, `bled`, `resonated`), and `arrange_talismans` wears items with small passives. On top of
+0.12, weapons that improve: main-hand weapons are items (stacks with a `weapon` state: level
 +0 to +15, slots, options, fail points and the real `next_reinforce` chances), placed in sets by stack id
 (`PUT /characters/{id}/sets`; `POST /characters` takes no sets), improved at an Anchor with `reinforce`,
 `repair` and `inscribe` (events `weapon_reinforced`, `weapon_repaired`, `option_inscribed`), and followed by

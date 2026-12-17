@@ -1,6 +1,13 @@
 {
-  "api_v": "0.12",
+  "api_v": "0.13",
   "type": "action",
   "request_id": "c-9",
-  "payload": { "action": "trade_offer", "actor_id": "scribe_7c9e66797425", "params": { "stacks": [], "seals": -1 } }
+  "payload": {
+    "action": "trade_offer",
+    "actor_id": "scribe_7c9e66797425",
+    "params": {
+      "stacks": [],
+      "seals": -1
+    }
+  }
 }

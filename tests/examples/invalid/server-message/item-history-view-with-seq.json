@@ -1,5 +1,5 @@
 {
-  "api_v": "0.12",
+  "api_v": "0.13",
   "type": "item_history_view",
   "payload": {
     "item_id": "stack_w3",

@@ -1,1 +1,4 @@
-{ "api_v": "0.12", "type": "action_accepted" }
+{
+  "api_v": "0.13",
+  "type": "action_accepted"
+}

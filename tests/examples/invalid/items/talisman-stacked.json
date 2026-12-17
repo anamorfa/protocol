@@ -1,0 +1,21 @@
+{
+  "items": {
+    "vigor_charm": {
+      "name_key": "item.vigor_charm.name",
+      "kind": "talisman",
+      "tags": [
+        "talisman"
+      ],
+      "stack_max": 5,
+      "sell_price": 15,
+      "talisman": {
+        "effects": [
+          {
+            "effect": "max_hp",
+            "value": 4
+          }
+        ]
+      }
+    }
+  }
+}

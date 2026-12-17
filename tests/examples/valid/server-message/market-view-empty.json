@@ -1,1 +1,8 @@
-{ "api_v": "0.12", "type": "market_view", "payload": { "listings": [], "own": [] } }
+{
+  "api_v": "0.13",
+  "type": "market_view",
+  "payload": {
+    "listings": [],
+    "own": []
+  }
+}

@@ -473,5 +473,23 @@
         "weight": 350
       }
     }
+  },
+  "essence_grades": [
+    {
+      "grade": 2,
+      "level": 3,
+      "fragments": 5,
+      "seals": 50
+    }
+  ],
+  "talismans": {
+    "slots_at_level": [
+      1,
+      10,
+      20
+    ],
+    "caps": {
+      "max_hp": 12
+    }
   }
 }

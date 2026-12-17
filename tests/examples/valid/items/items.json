@@ -136,6 +136,23 @@
         "grip": "two_hands",
         "tier": 1
       }
+    },
+    "vigor_charm": {
+      "name_key": "item.vigor_charm.name",
+      "kind": "talisman",
+      "tags": [
+        "talisman"
+      ],
+      "stack_max": 1,
+      "sell_price": 15,
+      "talisman": {
+        "effects": [
+          {
+            "effect": "max_hp",
+            "value": 4
+          }
+        ]
+      }
     }
   }
 }

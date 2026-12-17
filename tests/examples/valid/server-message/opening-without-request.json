@@ -1,8 +1,33 @@
-{ "api_v": "0.12", "type": "event", "seq": 1,
+{
+  "api_v": "0.13",
+  "type": "event",
+  "seq": 1,
   "payload": {
     "events": [
-      { "e": "initiative_rolled", "entity": "scribe_7c9e66797425", "d20": 12, "total": 14 },
-      { "e": "round_started", "round": 1 },
-      { "e": "turn_started", "entity": "scribe_7c9e66797425" } ],
-    "turn": { "actor": "scribe_7c9e66797425", "available_actions": [
-      { "action": "end_turn", "actor_id": "scribe_7c9e66797425", "params": {} } ] } } }
+      {
+        "e": "initiative_rolled",
+        "entity": "scribe_7c9e66797425",
+        "d20": 12,
+        "total": 14
+      },
+      {
+        "e": "round_started",
+        "round": 1
+      },
+      {
+        "e": "turn_started",
+        "entity": "scribe_7c9e66797425"
+      }
+    ],
+    "turn": {
+      "actor": "scribe_7c9e66797425",
+      "available_actions": [
+        {
+          "action": "end_turn",
+          "actor_id": "scribe_7c9e66797425",
+          "params": {}
+        }
+      ]
+    }
+  }
+}

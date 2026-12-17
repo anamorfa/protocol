@@ -5,7 +5,7 @@
   "description": "Body of GET /rules: what clients need to explain the game and build gear sets, never to decide a fight.",
   "type": "object",
   "required": ["forms", "essences", "gear", "max_sets", "ink_cost", "ink_gain", "world",
-               "rift_max_scribes", "rift_max_spectators", "progression"],
+               "rift_max_scribes", "rift_max_spectators", "progression", "essence_grades", "talismans"],
   "properties": {
     "forms": {
       "type": "object",
@@ -36,6 +36,16 @@
         "properties": {
           "name_key": { "$ref": "common.schema.json#/$defs/text_key" },
           "forms": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/form" } },
+          "fragment": { "description": "The item that raises its grade; absent when the essence has no grades.", "$ref": "common.schema.json#/$defs/id" },
+          "grade_effect": {
+            "description": "What its grade adds in a fight. values holds one number per grade, from II. bleed: a hit makes the target lose that much hp at the start of its turns, for as many turns as turns says. pierce: that much of what the target would resist or absorb goes through. resonate: a hit also strikes another enemy in reach for that much. parry: the first hit its holder takes each round is absorbed that much more.",
+            "type": "object", "additionalProperties": false, "required": ["kind", "values"],
+            "properties": {
+              "kind": { "enum": ["bleed", "pierce", "resonate", "parry"] },
+              "values": { "type": "array", "minItems": 1, "items": { "type": "integer", "minimum": 1 } },
+              "turns": { "description": "Only for bleed: the turns at each grade, from II.", "type": "array", "minItems": 1, "items": { "type": "integer", "minimum": 1 } }
+            }
+          },
           "obsolete": { "const": true, "description": "Present only when content no longer makes it: hide it when building sets; characters holding it are moved to its replacement when they load." }
         }
       }
@@ -82,6 +92,25 @@
         }
       },
       "additionalProperties": true
+    },
+    "essence_grades": {
+      "description": "What raising an essence asks, one row per grade from II.",
+      "type": "array", "items": {
+        "type": "object", "additionalProperties": false, "required": ["grade", "level", "fragments", "seals"],
+        "properties": {
+          "grade": { "$ref": "common.schema.json#/$defs/grade" },
+          "level": { "description": "The Scribe's level needed to raise to it, and to fight with it when attuned.", "type": "integer", "minimum": 1 },
+          "fragments": { "type": "integer", "minimum": 1 }, "seals": { "type": "integer", "minimum": 0 }
+        }
+      }
+    },
+    "talismans": {
+      "type": "object", "additionalProperties": false, "required": ["slots_at_level", "caps"],
+      "properties": {
+        "slots_at_level": { "description": "The level that opens each talisman slot, in order.", "type": "array", "minItems": 1, "items": { "type": "integer", "minimum": 1 } },
+        "caps": { "description": "The most each effect adds, however many talismans are worn.", "type": "object",
+                  "propertyNames": { "$ref": "common.schema.json#/$defs/talisman_effect" }, "additionalProperties": { "type": "integer", "minimum": 1 } }
+      }
     },
     "max_sets": { "type": "integer", "minimum": 1 },
     "ink_cost": {

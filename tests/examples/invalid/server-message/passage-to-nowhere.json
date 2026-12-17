@@ -1,3 +1,24 @@
-{ "api_v": "0.12", "type": "event", "seq": 13,
-  "payload": { "events": [ { "e": "entity_seen", "entity": { "id": "to_still_crypt", "kind": "passage", "at": [22, 14] } } ],
-               "turn": { "actor": "scribe_7c9e66797425", "available_actions": [] } } }
+{
+  "api_v": "0.13",
+  "type": "event",
+  "seq": 13,
+  "payload": {
+    "events": [
+      {
+        "e": "entity_seen",
+        "entity": {
+          "id": "to_still_crypt",
+          "kind": "passage",
+          "at": [
+            22,
+            14
+          ]
+        }
+      }
+    ],
+    "turn": {
+      "actor": "scribe_7c9e66797425",
+      "available_actions": []
+    }
+  }
+}
