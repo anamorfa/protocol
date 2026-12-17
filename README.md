@@ -23,7 +23,8 @@ This repository holds the contract between the server and any client:
 
 ## Status
 
-Protocol 0.14 — Parties draw enemies: each Scribe who joins a Rift draws one more Formless in (`enemy_joined`).
+Protocol 0.14 — Parties make Rifts harder: each Scribe who joins a Rift makes its enemies grow (`enemy_grew`) and
+draws one more Formless in (`enemy_joined`).
 On top of 0.13, essence grades and talismans: `raise_essence` spends fragments and Seals to give an essence an
 effect of its own (`bleeding`, `bled`, `resonated`), and `arrange_talismans` wears items with small passives. On top of
 0.12, weapons that improve: main-hand weapons are items (stacks with a `weapon` state: level

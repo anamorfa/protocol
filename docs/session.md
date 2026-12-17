@@ -294,8 +294,11 @@ someone inside asks for help.
   place in the order by it, stand in the `rear` line, and play from the next round
   (`scribe_joined {entity, name, d20, total, line, plays_from_round, participant}`, which everyone
   in the Rift gets; `participant` is the Scribe as the snapshot draws one). Your snapshot and messages carry the whole fight, every Scribe in it.
+- **The enemies grow with the party.** For each Scribe after the first, every enemy gains a share of its
+  creature's hp and some attack (`party_hp_percent`, `party_attack` in the server's balance). When a Scribe
+  joins, each standing enemy sends `enemy_grew {entity, hp, max_hp, attack_bonus}` with its new numbers.
 - **Drawn Formless.** Each Scribe after the first draws one more Formless into the Rift. Right after its
-  `scribe_joined` comes `enemy_joined {entity, d20, total, line, plays_from_round, participant}`: the enemy
+  `scribe_joined` (and the `enemy_grew` events) comes `enemy_joined {entity, d20, total, line, plays_from_round, participant}`: the enemy
   rolled initiative, stands in the `rear` line and plays from the same round as the Scribe who drew it. Its id is
   the creature's, `_d` and a number (`formless_hollow_d1`). It stays when that Scribe leaves. A Rift opened by
   several Scribes at once starts with its drawn enemies, in the first snapshot.

@@ -61,6 +61,13 @@
         }
       },
       {
+        "e": "enemy_grew",
+        "entity": "formless_eraser_1",
+        "hp": 13,
+        "max_hp": 18,
+        "attack_bonus": 2
+      },
+      {
         "e": "enemy_joined",
         "entity": "formless_hollow_d1",
         "d20": 9,

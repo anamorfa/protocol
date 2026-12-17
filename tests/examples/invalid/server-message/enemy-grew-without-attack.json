@@ -1,0 +1,32 @@
+{
+  "api_v": "0.14",
+  "type": "event",
+  "seq": 22,
+  "payload": {
+    "events": [
+      {
+        "e": "enemy_grew",
+        "entity": "formless_eraser_1",
+        "hp": 13,
+        "max_hp": 18
+      }
+    ],
+    "turn": {
+      "actor": "scribe_7c9e66797425",
+      "time_left_ms": 28000,
+      "reserve_left_ms": 60000,
+      "available_actions": [
+        {
+          "action": "cancel_help",
+          "actor_id": "scribe_7c9e66797425",
+          "params": {}
+        },
+        {
+          "action": "end_turn",
+          "actor_id": "scribe_7c9e66797425",
+          "params": {}
+        }
+      ]
+    }
+  }
+}
