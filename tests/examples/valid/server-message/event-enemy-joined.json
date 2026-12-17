@@ -1,0 +1,112 @@
+{
+  "api_v": "0.14",
+  "type": "event",
+  "seq": 22,
+  "payload": {
+    "events": [
+      {
+        "e": "scribe_joined",
+        "entity": "scribe_0b44e1d9a2f3",
+        "name": "Ilúria",
+        "d20": 14,
+        "total": 16,
+        "line": "rear",
+        "plays_from_round": 3,
+        "participant": {
+          "id": "scribe_0b44e1d9a2f3",
+          "kind": "scribe",
+          "player_name": "Ilúria",
+          "side": "scribes",
+          "line": "rear",
+          "hp": 20,
+          "max_hp": 20,
+          "ink": 6,
+          "max_ink": 6,
+          "attack_bonus": 4,
+          "defense": 13,
+          "sets": [
+            {
+              "main_hand": {
+                "weapon": {
+                  "stack_id": "stack_w18",
+                  "item": "edge_pole",
+                  "qty": 1,
+                  "weapon": {
+                    "reinforce": 0,
+                    "broken": false,
+                    "slots": 0,
+                    "options": [],
+                    "fail_points": 0,
+                    "next_reinforce": {
+                      "up": 1000,
+                      "stay": 0,
+                      "down1": 0,
+                      "down2": 0,
+                      "break": 0
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "active_set": 0,
+          "level": 1,
+          "attuned": false,
+          "essence_grades": {
+            "barrier": 1,
+            "cut": 1,
+            "echo": 1,
+            "pierce": 1
+          }
+        }
+      },
+      {
+        "e": "enemy_joined",
+        "entity": "formless_hollow_d1",
+        "d20": 9,
+        "total": 10,
+        "line": "rear",
+        "plays_from_round": 3,
+        "participant": {
+          "id": "formless_hollow_d1",
+          "kind": "formless",
+          "def_id": "formless_hollow",
+          "name_key": "creature.formless_hollow.name",
+          "tags": [
+            "formless",
+            "hostile"
+          ],
+          "side": "enemies",
+          "line": "rear",
+          "hp": 6,
+          "max_hp": 6,
+          "attack_bonus": 0,
+          "defense": 10,
+          "essence": "pierce",
+          "form": "projectile",
+          "grip": "two_hands",
+          "off_hand": null,
+          "fixed": false,
+          "stable": false
+        }
+      }
+    ],
+    "turn": {
+      "actor": "scribe_7c9e66797425",
+      "time_left_ms": 28000,
+      "reserve_left_ms": 60000,
+      "available_actions": [
+        {
+          "action": "cancel_help",
+          "actor_id": "scribe_7c9e66797425",
+          "params": {}
+        },
+        {
+          "action": "end_turn",
+          "actor_id": "scribe_7c9e66797425",
+          "params": {}
+        }
+      ]
+    }
+  }
+}
