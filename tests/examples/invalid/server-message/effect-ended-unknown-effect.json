@@ -1,0 +1,18 @@
+{
+  "api_v": "0.15",
+  "type": "event",
+  "seq": 82,
+  "payload": {
+    "events": [
+      {
+        "e": "effect_ended",
+        "entity": "scribe_7c9e66797425",
+        "effect": "haste"
+      }
+    ],
+    "turn": {
+      "actor": "scribe_7c9e66797425",
+      "available_actions": []
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "api_v": "0.15",
+  "type": "event",
+  "seq": 80,
+  "payload": {
+    "events": [
+      {
+        "e": "mastery_gained",
+        "essence": "cut",
+        "gained": 10,
+        "points": 20,
+        "level": 1
+      },
+      {
+        "e": "mastery_gained",
+        "essence": "barrier",
+        "gained": 10,
+        "points": 10,
+        "level": 0
+      },
+      {
+        "e": "technique_chosen",
+        "technique": "deep_cut",
+        "essence": "cut",
+        "level": 1,
+        "replaced": "cleave",
+        "spent": [
+          {
+            "item": "erasure_ink",
+            "qty": 1
+          }
+        ]
+      },
+      {
+        "e": "inventory_changed",
+        "reason": "technique",
+        "slots": 15,
+        "seals": 12,
+        "stacks": []
+      }
+    ],
+    "turn": {
+      "actor": "scribe_7c9e66797425",
+      "available_actions": [
+        {
+          "action": "choose_technique",
+          "actor_id": "scribe_7c9e66797425",
+          "params": {
+            "technique": "cleave"
+          }
+        }
+      ]
+    }
+  }
+}

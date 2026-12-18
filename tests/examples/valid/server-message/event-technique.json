@@ -1,0 +1,71 @@
+{
+  "api_v": "0.15",
+  "type": "event",
+  "seq": 70,
+  "payload": {
+    "events": [
+      {
+        "e": "ink_spent",
+        "entity": "scribe_7c9e66797425",
+        "amount": 2,
+        "remaining": 4
+      },
+      {
+        "e": "technique_used",
+        "actor": "scribe_7c9e66797425",
+        "technique": "cleave",
+        "essence": "cut",
+        "target": "enemy_1",
+        "ink": 2
+      },
+      {
+        "e": "attack_rolled",
+        "actor": "scribe_7c9e66797425",
+        "target": "enemy_1",
+        "essence": "cut",
+        "form": "short_blade",
+        "d20": 14,
+        "total": 18,
+        "defense": 11,
+        "result": "hit"
+      },
+      {
+        "e": "damaged",
+        "target": "enemy_1",
+        "rolled": 5,
+        "resisted": 2,
+        "absorbed": 0,
+        "dealt": 3,
+        "hp": 6
+      },
+      {
+        "e": "attack_rolled",
+        "actor": "scribe_7c9e66797425",
+        "target": "enemy_2",
+        "essence": "cut",
+        "form": "short_blade",
+        "d20": 3,
+        "total": 7,
+        "defense": 11,
+        "result": "miss"
+      },
+      {
+        "e": "turn_ended",
+        "entity": "scribe_7c9e66797425"
+      },
+      {
+        "e": "effect_ended",
+        "entity": "scribe_51aa09c2bb10",
+        "effect": "guard"
+      },
+      {
+        "e": "turn_started",
+        "entity": "enemy_1"
+      }
+    ],
+    "turn": {
+      "actor": "enemy_1",
+      "available_actions": []
+    }
+  }
+}

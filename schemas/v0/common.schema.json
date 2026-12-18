@@ -84,6 +84,29 @@
       "type": "object", "additionalProperties": false, "required": ["damage", "turns"],
       "properties": { "damage": { "type": "integer", "minimum": 1 }, "turns": { "type": "integer", "minimum": 1 } }
     },
+    "mastery": {
+      "description": "Mastery in each essence that has points: the points earned and the level (0 to 5) they reach, from mastery.levels in GET /rules.",
+      "type": "array",
+      "items": { "type": "object", "additionalProperties": false, "required": ["essence", "points", "level"],
+                 "properties": { "essence": { "$ref": "#/$defs/essence" }, "points": { "type": "integer", "minimum": 1 },
+                                 "level": { "type": "integer", "minimum": 0, "maximum": 5 } } }
+    },
+    "effects": {
+      "description": "What lasts on a participant: a ward (absorb and defense more, given by by), a guard (strikes at it hit by), a weakening (defense and attack less) or a riposte ready. Absent when there is none.",
+      "type": "array", "minItems": 1,
+      "items": { "oneOf": [
+        { "type": "object", "additionalProperties": false, "required": ["effect", "by", "absorb", "defense"],
+          "properties": { "effect": { "const": "ward" }, "by": { "$ref": "#/$defs/id" },
+                          "absorb": { "type": "integer", "minimum": 0 }, "defense": { "type": "integer", "minimum": 0 } } },
+        { "type": "object", "additionalProperties": false, "required": ["effect", "by"],
+          "properties": { "effect": { "const": "guard" }, "by": { "$ref": "#/$defs/id" } } },
+        { "type": "object", "additionalProperties": false, "required": ["effect", "defense", "attack"],
+          "properties": { "effect": { "const": "weaken" }, "defense": { "type": "integer", "minimum": 0 },
+                          "attack": { "type": "integer", "minimum": 0 } } },
+        { "type": "object", "additionalProperties": false, "required": ["effect"],
+          "properties": { "effect": { "const": "riposte" } } }
+      ] }
+    },
     "talisman_effect": {
       "description": "What a talisman adds: max_hp, max_ink, initiative, defense, xp_percent (XP of a Rift), seals_per_rift, walk_percent (walking speed) or vision (steps).",
       "enum": ["max_hp", "max_ink", "initiative", "defense", "xp_percent", "seals_per_rift", "walk_percent", "vision"]

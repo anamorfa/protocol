@@ -502,5 +502,37 @@
     "caps": {
       "max_hp": 12
     }
-  }
+  },
+  "mastery": {
+    "points_per_rift_level": 10,
+    "levels": [
+      20,
+      60,
+      140,
+      300,
+      600
+    ],
+    "change_item": "erasure_ink",
+    "change_qty": 1
+  },
+  "techniques": [
+    {
+      "id": "cleave",
+      "name_key": "technique.cleave.name",
+      "text_key": "technique.cleave.text",
+      "essence": "cut",
+      "mastery": 1,
+      "ink": 2,
+      "target": "enemy"
+    },
+    {
+      "id": "guard",
+      "name_key": "technique.guard.name",
+      "text_key": "technique.guard.text",
+      "essence": "barrier",
+      "mastery": 1,
+      "ink": 1,
+      "target": "ally"
+    }
+  ]
 }
