@@ -1,0 +1,23 @@
+{
+  "api_v": "0.15",
+  "type": "event",
+  "seq": 83,
+  "payload": {
+    "events": [],
+    "turn": {
+      "actor": "scribe_7c9e66797425",
+      "available_actions": [
+        {
+          "action": "technique",
+          "actor_id": "scribe_7c9e66797425",
+          "params": {
+            "technique": "brace"
+          },
+          "cost": {
+            "uses": "action"
+          }
+        }
+      ]
+    }
+  }
+}

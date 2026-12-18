@@ -1,0 +1,144 @@
+{
+  "api_v": "0.15",
+  "type": "event",
+  "seq": 71,
+  "payload": {
+    "events": [
+      {
+        "e": "ink_spent",
+        "entity": "scribe_51aa09c2bb10",
+        "amount": 1,
+        "remaining": 5
+      },
+      {
+        "e": "technique_used",
+        "actor": "scribe_51aa09c2bb10",
+        "technique": "guard",
+        "essence": "barrier",
+        "target": "scribe_7c9e66797425",
+        "ink": 1
+      },
+      {
+        "e": "guarded",
+        "entity": "scribe_7c9e66797425",
+        "by": "scribe_51aa09c2bb10"
+      },
+      {
+        "e": "warded",
+        "entity": "scribe_51aa09c2bb10",
+        "by": "scribe_51aa09c2bb10",
+        "absorb": 3,
+        "defense": 0
+      },
+      {
+        "e": "weakened",
+        "entity": "enemy_1",
+        "defense": 2,
+        "attack": 0
+      },
+      {
+        "e": "riposting",
+        "entity": "scribe_51aa09c2bb10"
+      },
+      {
+        "e": "pushed",
+        "entity": "enemy_2",
+        "from": "front",
+        "to": "middle"
+      },
+      {
+        "e": "intercepted",
+        "guard": "scribe_51aa09c2bb10",
+        "target": "scribe_7c9e66797425"
+      },
+      {
+        "e": "attack_rolled",
+        "actor": "enemy_1",
+        "target": "scribe_51aa09c2bb10",
+        "essence": "cut",
+        "form": "short_blade",
+        "d20": 12,
+        "total": 15,
+        "defense": 14,
+        "result": "hit"
+      },
+      {
+        "e": "damaged",
+        "target": "scribe_51aa09c2bb10",
+        "rolled": 4,
+        "resisted": 0,
+        "absorbed": 4,
+        "dealt": 0,
+        "hp": 20
+      },
+      {
+        "e": "riposted",
+        "actor": "scribe_51aa09c2bb10",
+        "target": "enemy_1"
+      },
+      {
+        "e": "effect_ended",
+        "entity": "scribe_51aa09c2bb10",
+        "effect": "riposte"
+      },
+      {
+        "e": "attack_rolled",
+        "actor": "scribe_51aa09c2bb10",
+        "target": "enemy_1",
+        "essence": "cut",
+        "form": "short_blade",
+        "d20": 9,
+        "total": 13,
+        "defense": 9,
+        "result": "hit"
+      },
+      {
+        "e": "damaged",
+        "target": "enemy_1",
+        "rolled": 3,
+        "resisted": 1,
+        "absorbed": 0,
+        "dealt": 2,
+        "hp": 4
+      },
+      {
+        "e": "effect_ended",
+        "entity": "enemy_1",
+        "effect": "weaken"
+      }
+    ],
+    "turn": {
+      "actor": "scribe_7c9e66797425",
+      "available_actions": [
+        {
+          "action": "technique",
+          "actor_id": "scribe_7c9e66797425",
+          "params": {
+            "technique": "cleave",
+            "target_id": "enemy_1"
+          },
+          "cost": {
+            "ink": 2,
+            "uses": "action"
+          }
+        },
+        {
+          "action": "technique",
+          "actor_id": "scribe_7c9e66797425",
+          "params": {
+            "technique": "brace"
+          },
+          "cost": {
+            "ink": 1,
+            "uses": "action"
+          }
+        },
+        {
+          "action": "end_turn",
+          "actor_id": "scribe_7c9e66797425",
+          "params": {}
+        }
+      ]
+    }
+  }
+}

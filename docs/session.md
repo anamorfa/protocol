@@ -179,7 +179,7 @@ Every message is in the envelope (`envelope`, `client-message`, `server-message`
 The connection stays alive only while the player's access does. Before the access token expires,
 refresh it and send the new one:
 
-    { "api_v": "0.14", "type": "reauth", "payload": { "access_token": "<new token>" } }
+    { "api_v": "0.15", "type": "reauth", "payload": { "access_token": "<new token>" } }
 
 There is no reply when it is accepted. The token must belong to the same player and client and carry
 `play`. If it does not, or if the access expires first (for example because the player revoked the
@@ -264,7 +264,7 @@ vision radius, with line of sight. Scribes never block each other: several may s
 - Changes come in `presence` messages, at most one per tick:
 
   ```json
-  { "api_v": "0.14", "type": "presence", "payload": {
+  { "api_v": "0.15", "type": "presence", "payload": {
       "seen":  [ { "entity": "scribe_0b44e1d9a2f3", "name": "Ilúria", "at": [12, 7], "facing": "s",
                    "main_hand": { "essence": "cut", "form": "polearm" }, "off_hand": null } ],
       "moved": [ { "entity": "scribe_51aa09c2bb10", "at": [13, 7], "facing": "e" } ],
@@ -316,7 +316,7 @@ someone inside asks for help.
   own numbered `watch_started`, then the fight comes in unnumbered `rift_view` messages:
 
   ```json
-  { "api_v": "0.14", "type": "rift_view", "payload": { "group": "group_first_steps", "kind": "full",
+  { "api_v": "0.15", "type": "rift_view", "payload": { "group": "group_first_steps", "kind": "full",
       "rift": { "...": "as in the snapshot" }, "turn": { "actor": "scribe_7c9e66797425" } } }
   ```
 
@@ -518,10 +518,42 @@ Items of `kind: talisman` add small passives while worn (`talisman.effects` in `
 - **Rejections:** `too_many_talismans`, `not_a_talisman`, `talisman_twice` (the same stack or the same item),
   `not_enough_items` (not the Scribe's) and `no_room` (what is taken off does not fit).
 
+## Mastery and techniques
+
+Each essence has a Mastery the Scribe earns by using it: the Scribe on the map has `mastery [{essence, points,
+level}]` and `techniques` (the ids it chose). `GET /rules` has `mastery {points_per_rift_level, levels, change_item,
+change_qty}` and `techniques [{id, name_key, text_key, essence, mastery, ink, target}]`. Mastery is never attuned.
+
+- **Earning.** In a won Rift, each essence the Scribe struck with or used a technique of gains
+  `points_per_rift_level × the encounter's level`: `mastery_gained {essence, gained, points, level}` after
+  `rift_ended`, one per essence, also for a Scribe that fell in the win.
+- **Choosing.** `choose_technique {technique}`, standing on an Anchor, picks a technique of a Mastery level reached:
+  one per essence and level. The first choice of a level is free; a change spends `change_qty` of `change_item`
+  (`erasure_ink`): `technique_chosen {technique, essence, level, replaced, spent}`, then `inventory_changed`
+  (`technique`) when something was spent. Available actions offer each `choose_technique` open now.
+- **Using.** In a fight, `technique {technique, target_id?}` on one's turn, for a technique chosen, of a Mastery level
+  reached, of an essence in the active set (main hand or off hand). It costs the action and its Ink: `ink_spent`,
+  `technique_used {actor, technique, essence, target, ink}`, then what it does:
+  - a strike: `attack_rolled` and `damaged` for each target of its area, as an attack, without `resonated`;
+  - `bleeding` for a technique that bleeds; `weakened {entity, defense, attack}`, to the end of that entity's next
+    turn; `warded {entity, by, absorb, defense}` and `guarded {entity, by}`, to the start of `by`'s next turn;
+    `riposting {entity}`, to the start of its next turn; `pushed {entity, from, to}`.
+  - A strike at a guarded Scribe hits its guard: `intercepted {guard, target}` comes before its `attack_rolled`. A
+    riposting participant struck by an enemy within its reach answers once: `riposted {actor, target}`, then its
+    `attack_rolled`.
+  - `effect_ended {entity, effect}` says when a `ward`, `guard`, `weaken` or `riposte` ends; whoever falls or leaves
+    loses its effects and ends those it gave. A participant has `effects` in the snapshot while any lasts.
+  - Available actions offer `technique` once per valid target (none for a technique that takes none), with
+    `cost {ink, uses: "action"}`.
+- **Rejections:** choosing: `not_on_anchor`, `no_such_technique`, `mastery_too_low`, `technique_chosen`,
+  `not_enough_items`; using: `unknown_technique`, `technique_not_known` (not chosen, or Mastery too low),
+  `essence_not_in_hand`, `not_enough_ink`, `no_action_left`, `target_not_ally`, `no_target_needed`, and the
+  target rejections of an attack.
+
 ## Versions
 
 Every message carries `api_v` (`MAJOR.MINOR`). While the major is 0, a different minor version is
-incompatible: a server on 0.14 answers `message.unsupported_version` to a client on 0.13, and the
+incompatible: a server on 0.15 answers `message.unsupported_version` to a client on 0.14, and the
 other way round.
 
 ## 6. Reconnect

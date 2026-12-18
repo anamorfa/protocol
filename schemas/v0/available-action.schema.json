@@ -37,7 +37,7 @@
                 "not": { "required": ["open_params"], "properties": { "open_params": true } } } },
     { "if": { "properties": { "action": { "const": "leave_rift" } }, "required": ["action"] },
       "then": { "required": ["cost"], "properties": { "cost": { "type": "object", "properties": { "uses": { "const": "action" } } } } } },
-    { "if": { "properties": { "action": { "enum": ["fix", "reshape"] } }, "required": ["action"] },
+    { "if": { "properties": { "action": { "enum": ["fix", "reshape", "technique"] } }, "required": ["action"] },
       "then": { "required": ["cost"],
                 "properties": { "cost": { "type": "object", "required": ["ink", "uses"], "properties": { "ink": true, "uses": { "const": "action" } } } } } }
   ],

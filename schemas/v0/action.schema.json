@@ -16,7 +16,7 @@
                               "use_item", "discard_item", "buy", "sell", "travel_to", "trade_request", "trade_accept", "trade_decline",
                               "trade_offer", "trade_confirm", "trade_cancel", "market_list", "market_search", "market_buy",
                               "market_cancel", "market_collect", "reinforce", "repair", "inscribe", "item_history",
-                              "raise_essence", "arrange_talismans"] },
+                              "raise_essence", "arrange_talismans", "choose_technique", "technique"] },
         "actor_id": { "$ref": "common.schema.json#/$defs/id" },
         "params": { "type": "object" }
       },
@@ -59,7 +59,9 @@
         { "type": "object", "properties": { "action": { "const": "inscribe" }, "params": { "$ref": "#/$defs/inscribe_params" } } },
         { "type": "object", "properties": { "action": { "const": "item_history" }, "params": { "$ref": "#/$defs/item_history_params" } } },
         { "type": "object", "properties": { "action": { "const": "raise_essence" }, "params": { "$ref": "#/$defs/raise_essence_params" } } },
-        { "type": "object", "properties": { "action": { "const": "arrange_talismans" }, "params": { "$ref": "#/$defs/arrange_talismans_params" } } }
+        { "type": "object", "properties": { "action": { "const": "arrange_talismans" }, "params": { "$ref": "#/$defs/arrange_talismans_params" } } },
+        { "type": "object", "properties": { "action": { "const": "choose_technique" }, "params": { "$ref": "#/$defs/choose_technique_params" } } },
+        { "type": "object", "properties": { "action": { "const": "technique" }, "params": { "$ref": "#/$defs/technique_params" } } }
       ]
     },
     "use_item_params": {
@@ -155,6 +157,18 @@
       "description": "At an Anchor, raise an essence by one grade, for its fragments and Seals (essence_grades in GET /rules). It never fails.",
       "type": "object", "required": ["essence"],
       "properties": { "essence": { "$ref": "common.schema.json#/$defs/essence" } },
+      "additionalProperties": false
+    },
+    "choose_technique_params": {
+      "description": "At an Anchor, choose a technique of a Mastery level the Scribe reached, one per essence and level. The first choice of a level is free; changing it spends mastery.change_qty of mastery.change_item (GET /rules).",
+      "type": "object", "required": ["technique"],
+      "properties": { "technique": { "$ref": "common.schema.json#/$defs/content_id" } },
+      "additionalProperties": false
+    },
+    "technique_params": {
+      "description": "In a fight, on one's turn: use a chosen technique of an essence in the active set. target_id names an enemy in the main hand's reach (target enemy) or a standing Scribe of one's side (target ally); a technique with target none takes none. Costs the action and the technique's Ink.",
+      "type": "object", "required": ["technique"],
+      "properties": { "technique": { "$ref": "common.schema.json#/$defs/content_id" }, "target_id": { "$ref": "common.schema.json#/$defs/id" } },
       "additionalProperties": false
     },
     "arrange_talismans_params": {

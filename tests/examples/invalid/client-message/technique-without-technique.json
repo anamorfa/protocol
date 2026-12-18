@@ -1,0 +1,12 @@
+{
+  "api_v": "0.15",
+  "type": "action",
+  "request_id": "c-44",
+  "payload": {
+    "action": "technique",
+    "actor_id": "scribe_7c9e66797425",
+    "params": {
+      "target_id": "enemy_1"
+    }
+  }
+}

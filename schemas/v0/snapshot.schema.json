@@ -59,7 +59,7 @@
       "type": "object",
       "required": ["id", "player_name", "at", "facing", "hp", "max_hp", "ink", "max_ink", "attack_bonus", "defense",
                    "sets", "active_set", "level", "xp", "seals", "max_sets", "faded_until", "inventory", "slots", "anchors_seen", "trade",
-                   "essence_grades", "talismans", "talisman_slots"],
+                   "essence_grades", "talismans", "talisman_slots", "mastery", "techniques"],
       "properties": {
         "id": { "$ref": "common.schema.json#/$defs/scribe_id" },
         "player_name": { "type": "string", "minLength": 1 },
@@ -79,6 +79,8 @@
         "essence_grades": { "$ref": "common.schema.json#/$defs/essence_grades" },
         "talismans": { "description": "The talismans worn: they are not in the inventory.", "type": "array", "items": { "$ref": "common.schema.json#/$defs/stack" } },
         "talisman_slots": { "description": "How many it may wear at its level.", "type": "integer", "minimum": 0 },
+        "mastery": { "$ref": "common.schema.json#/$defs/mastery" },
+        "techniques": { "description": "The techniques chosen, one per essence and Mastery level (GET /rules describes them).", "type": "array", "items": { "$ref": "common.schema.json#/$defs/content_id" } },
         "faded_until": { "description": "While fading (after a fall nobody remade): when it ends, or sooner if the Scribe rests at an Anchor. null when not fading.",
                          "oneOf": [{ "type": "string", "format": "date-time" }, { "type": "null" }] },
         "at": { "$ref": "common.schema.json#/$defs/tile" },
@@ -121,6 +123,8 @@
         "level": { "description": "The level the Scribe fights at (its attuned level).", "type": "integer", "minimum": 1 },
         "essence_grades": { "description": "The grades it fights with: attunement may lower them.", "$ref": "common.schema.json#/$defs/essence_grades" },
         "bleeding": { "$ref": "common.schema.json#/$defs/bleeding" },
+        "effects": { "$ref": "common.schema.json#/$defs/effects" },
+        "techniques": { "description": "The techniques it may use in this fight, chosen and of a Mastery level reached.", "type": "array", "items": { "$ref": "common.schema.json#/$defs/content_id" } },
         "attuned": { "description": "Whether that level is lower than its own, because the Rift is of a lower level.", "type": "boolean" },
         "player_name": { "type": "string", "minLength": 1 },
         "side": { "$ref": "common.schema.json#/$defs/side" },
@@ -158,7 +162,8 @@
         "off_hand": { "oneOf": [{ "$ref": "common.schema.json#/$defs/off_hand" }, { "type": "null" }] },
         "fixed": { "type": "boolean" },
         "stable": { "type": "boolean" },
-        "bleeding": { "$ref": "common.schema.json#/$defs/bleeding" }
+        "bleeding": { "$ref": "common.schema.json#/$defs/bleeding" },
+        "effects": { "$ref": "common.schema.json#/$defs/effects" }
       },
       "additionalProperties": false
     }

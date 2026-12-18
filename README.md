@@ -23,7 +23,12 @@ This repository holds the contract between the server and any client:
 
 ## Status
 
-Protocol 0.14 — Parties make Rifts harder: each Scribe who joins a Rift makes its enemies grow (`enemy_grew`) and
+Protocol 0.15 — Mastery and techniques: a won Rift gives Mastery to each essence the Scribe used (`mastery_gained`);
+at an Anchor, `choose_technique` picks one of two techniques per essence and Mastery level (changing a choice spends
+`erasure_ink`), and in a fight `technique` uses it (`technique_used`, then `warded`, `guarded`, `intercepted`,
+`weakened`, `riposting`, `riposted`, `pushed`, `effect_ended`). The snapshot carries `mastery`, `techniques` and each
+participant's `effects`; `GET /rules` carries `mastery` and `techniques`.
+On top of 0.14, parties make Rifts harder: each Scribe who joins a Rift makes its enemies grow (`enemy_grew`) and
 draws one more Formless in (`enemy_joined`).
 On top of 0.13, essence grades and talismans: `raise_essence` spends fragments and Seals to give an essence an
 effect of its own (`bleeding`, `bled`, `resonated`), and `arrange_talismans` wears items with small passives. On top of
