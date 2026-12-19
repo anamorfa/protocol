@@ -19,6 +19,20 @@
       "type": "string",
       "pattern": "^scribe_[0-9a-f]{12}$"
     },
+    "member_id": {
+      "description": "A member of a Scribe's roster: its Scribe's id, _, the member's definition (e.g. scribe_0123456789ab_ione).",
+      "type": "string",
+      "pattern": "^scribe_[0-9a-f]{12}_[a-z][a-z0-9_]*$"
+    },
+    "fighter_id": {
+      "description": "Who fights for a player: a member of its roster, or the Scribe itself when it has none (training).",
+      "anyOf": [{ "$ref": "#/$defs/scribe_id" }, { "$ref": "#/$defs/member_id" }]
+    },
+    "team_slot": {
+      "description": "A member in the team and the line it fights on; the first of a team leads.",
+      "type": "object", "required": ["member", "line"], "additionalProperties": false,
+      "properties": { "member": { "$ref": "#/$defs/member_id" }, "line": { "$ref": "#/$defs/line" } }
+    },
     "group_status": {
       "description": "present: on the map, waiting; in_rift: someone is fighting it in a Rift there; asking_help: a Rift there asks for help, and a Scribe beside it may enter while slots are free.",
       "enum": ["present", "in_rift", "asking_help"]

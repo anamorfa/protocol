@@ -55,7 +55,7 @@
       "additionalProperties": false
     },
     "walker": {
-      "description": "The Scribe on the map.",
+      "description": "The Scribe on the map. With a roster, its hp, Ink, sets, level, XP, Mastery, techniques, talismans and fading are its leader's (the first of team); roster has every member's.",
       "type": "object",
       "required": ["id", "player_name", "at", "facing", "hp", "max_hp", "ink", "max_ink", "attack_bonus", "defense",
                    "sets", "active_set", "level", "xp", "seals", "max_sets", "faded_until", "inventory", "slots", "anchors_seen", "trade",
@@ -92,7 +92,38 @@
         "attack_bonus": { "type": "integer" },
         "defense": { "type": "integer", "minimum": 0 },
         "sets": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/gear_set" }, "minItems": 1 },
-        "active_set": { "description": "0-based index into sets.", "type": "integer", "minimum": 0 }
+        "active_set": { "description": "0-based index into sets.", "type": "integer", "minimum": 0 },
+        "roster": { "description": "Every member of the Scribe's roster. Absent in training.", "type": "array", "items": { "$ref": "#/$defs/member" } },
+        "team": { "description": "The team, in order: the first leads. Absent in training.", "type": "array", "items": { "$ref": "common.schema.json#/$defs/team_slot" } }
+      },
+      "additionalProperties": false
+    },
+    "member": {
+      "description": "A member of the Scribe's roster, with what it carries between fights.",
+      "type": "object",
+      "required": ["id", "def_id", "name_key", "level", "xp", "hp", "max_hp", "ink", "max_ink", "attack_bonus", "defense",
+                   "sets", "active_set", "mastery", "techniques", "talismans", "talisman_slots", "faded_until"],
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/member_id" },
+        "def_id": { "$ref": "common.schema.json#/$defs/content_id" },
+        "name_key": { "$ref": "common.schema.json#/$defs/text_key" },
+        "level": { "type": "integer", "minimum": 1 },
+        "xp": { "description": "Total XP earned.", "type": "integer", "minimum": 0 },
+        "xp_next": { "description": "Total XP of the next level; absent at the maximum level.", "type": "integer", "minimum": 1 },
+        "hp": { "type": "integer", "minimum": 0 },
+        "max_hp": { "type": "integer", "minimum": 1 },
+        "ink": { "type": "integer", "minimum": 0 },
+        "max_ink": { "type": "integer", "minimum": 0 },
+        "attack_bonus": { "type": "integer" },
+        "defense": { "type": "integer", "minimum": 0 },
+        "sets": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/gear_set" }, "minItems": 1 },
+        "active_set": { "description": "0-based index into sets.", "type": "integer", "minimum": 0 },
+        "mastery": { "$ref": "common.schema.json#/$defs/mastery" },
+        "techniques": { "description": "The techniques chosen.", "type": "array", "items": { "$ref": "common.schema.json#/$defs/content_id" } },
+        "talismans": { "description": "The talismans it wears.", "type": "array", "items": { "$ref": "common.schema.json#/$defs/stack" } },
+        "talisman_slots": { "description": "How many it may wear at its level.", "type": "integer", "minimum": 0 },
+        "faded_until": { "description": "While fading: when it ends, or sooner if the Scribe rests at an Anchor. null when not fading.",
+                         "oneOf": [{ "type": "string", "format": "date-time" }, { "type": "null" }] }
       },
       "additionalProperties": false
     },
@@ -118,7 +149,7 @@
       "required": ["id", "kind", "player_name", "side", "line", "hp", "max_hp", "ink", "max_ink",
                    "attack_bonus", "defense", "sets", "active_set", "level", "attuned", "essence_grades"],
       "properties": {
-        "id": { "$ref": "common.schema.json#/$defs/scribe_id" },
+        "id": { "$ref": "common.schema.json#/$defs/fighter_id" },
         "kind": { "const": "scribe" },
         "level": { "description": "The level the Scribe fights at (its attuned level).", "type": "integer", "minimum": 1 },
         "essence_grades": { "description": "The grades it fights with: attunement may lower them.", "$ref": "common.schema.json#/$defs/essence_grades" },
@@ -126,7 +157,10 @@
         "effects": { "$ref": "common.schema.json#/$defs/effects" },
         "techniques": { "description": "The techniques it may use in this fight, chosen and of a Mastery level reached.", "type": "array", "items": { "$ref": "common.schema.json#/$defs/content_id" } },
         "attuned": { "description": "Whether that level is lower than its own, because the Rift is of a lower level.", "type": "boolean" },
-        "player_name": { "type": "string", "minLength": 1 },
+        "player_name": { "description": "The player of the Scribe it fights for.", "type": "string", "minLength": 1 },
+        "def_id": { "description": "A member's definition; absent for a Scribe that fights itself (training).", "$ref": "common.schema.json#/$defs/content_id" },
+        "name_key": { "description": "A member's name.", "$ref": "common.schema.json#/$defs/text_key" },
+        "owner": { "description": "The Scribe a member fights for.", "$ref": "common.schema.json#/$defs/scribe_id" },
         "side": { "$ref": "common.schema.json#/$defs/side" },
         "line": { "$ref": "common.schema.json#/$defs/line" },
         "hp": { "type": "integer", "minimum": 0 },

@@ -74,6 +74,10 @@
         "facing": {
           "$ref": "common.schema.json#/$defs/facing"
         },
+        "leader": {
+          "description": "The definition of the member that leads its team: how it looks. Absent for a Scribe with no roster.",
+          "$ref": "common.schema.json#/$defs/content_id"
+        },
         "main_hand": {
           "$ref": "#/$defs/hand"
         },

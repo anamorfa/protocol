@@ -1,0 +1,181 @@
+{
+  "api_v": "0.16",
+  "type": "snapshot",
+  "seq": 20,
+  "payload": {
+    "session_id": "s-0b44e1d9",
+    "character_id": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+    "mode": "rift",
+    "world": {
+      "map": {
+        "id": "first_clearing",
+        "name_key": "map.first_clearing.name",
+        "region": {
+          "id": "faded_reach",
+          "name_key": "region.faded_reach.name"
+        },
+        "width": 24,
+        "height": 16
+      },
+      "scribe": {
+        "id": "scribe_7c9e66797425",
+        "player_name": "Ronald",
+        "at": [
+          11,
+          7
+        ],
+        "facing": "e",
+        "hp": 20,
+        "max_hp": 20,
+        "ink": 6,
+        "max_ink": 6,
+        "attack_bonus": 4,
+        "defense": 13,
+        "sets": [
+          {
+            "main_hand": {
+              "weapon": {
+                "stack_id": "stack_w25",
+                "item": "point_long_caster",
+                "qty": 1,
+                "weapon": {
+                  "reinforce": 0,
+                  "broken": false,
+                  "slots": 0,
+                  "options": [],
+                  "fail_points": 0,
+                  "next_reinforce": {
+                    "up": 1000,
+                    "stay": 0,
+                    "down1": 0,
+                    "down2": 0,
+                    "break": 0
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "active_set": 0,
+        "level": 1,
+        "xp": 0,
+        "xp_next": 100,
+        "seals": 0,
+        "max_sets": 2,
+        "faded_until": null,
+        "inventory": [],
+        "slots": 15,
+        "anchors_seen": [],
+        "trade": null,
+        "essence_grades": {
+          "barrier": 1,
+          "cut": 1,
+          "echo": 1,
+          "pierce": 1
+        },
+        "talismans": [],
+        "talisman_slots": 1,
+        "mastery": [],
+        "techniques": []
+      },
+      "bound_anchor": "anchor_clearing",
+      "tiles": [
+        [
+          11,
+          7,
+          "ground"
+        ],
+        [
+          11,
+          8,
+          "ground"
+        ]
+      ],
+      "entities": [],
+      "path": [],
+      "quests": [],
+      "others": []
+    },
+    "rift": {
+      "group": "group_trial",
+      "encounter": {
+        "id": "rift_trial",
+        "name_key": "encounter.rift_trial.name"
+      },
+      "round": 2,
+      "winner": null,
+      "participants": [
+        {
+          "id": "scribe_7c9e66797425_ione",
+          "kind": "scribe",
+          "player_name": "Ronald",
+          "side": "scribes",
+          "line": "rear",
+          "hp": 14,
+          "max_hp": 20,
+          "ink": 4,
+          "max_ink": 6,
+          "attack_bonus": 4,
+          "defense": 13,
+          "sets": [
+            {
+              "main_hand": {
+                "weapon": {
+                  "stack_id": "stack_w26",
+                  "item": "point_long_caster",
+                  "qty": 1,
+                  "weapon": {
+                    "reinforce": 0,
+                    "broken": false,
+                    "slots": 0,
+                    "options": [],
+                    "fail_points": 0,
+                    "next_reinforce": {
+                      "up": 1000,
+                      "stay": 0,
+                      "down1": 0,
+                      "down2": 0,
+                      "break": 0
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "active_set": 0,
+          "level": 1,
+          "attuned": false,
+          "essence_grades": {
+            "barrier": 1,
+            "cut": 1,
+            "echo": 1,
+            "pierce": 1
+          },
+          "def_id": "ione",
+          "name_key": "member.ione.name",
+          "owner": "scribe_7c9e66797425"
+        }
+      ]
+    },
+    "turn": {
+      "actor": "scribe_7c9e66797425_ione",
+      "time_left_ms": 21500,
+      "reserve_left_ms": 60000,
+      "available_actions": [
+        {
+          "action": "leave_rift",
+          "actor_id": "scribe_7c9e66797425_ione",
+          "params": {},
+          "cost": {
+            "uses": "action"
+          }
+        },
+        {
+          "action": "end_turn",
+          "actor_id": "scribe_7c9e66797425_ione",
+          "params": {}
+        }
+      ]
+    }
+  }
+}

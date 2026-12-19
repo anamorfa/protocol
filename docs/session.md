@@ -55,7 +55,8 @@ Schemas: `character-request`, `character`, `character-list`, `sets-request`.
   character (+0, no slots), each with a `granted_start` entry in its history. `POST /characters`
   takes no `sets`: arrange them afterwards with `PUT …/sets`.
 - A name is trimmed, then must be 3 to 20 characters of letters, digits, spaces, `-` and `_`, and
-  unique in the account, ignoring case. An account has up to 5 characters.
+  unique in the account, ignoring case. An account has one character: its Scribe, who leads a roster
+  (see "Roster and team").
 - Sets change freely outside Rifts. A main hand is `{weapon: stack_id}`, naming a weapon the
   Scribe owns, in its inventory or in one of its sets (see "Weapons"). The weapons named leave the
   inventory and the ones that leave the sets go back to it, in one write. If the character's session
@@ -179,7 +180,7 @@ Every message is in the envelope (`envelope`, `client-message`, `server-message`
 The connection stays alive only while the player's access does. Before the access token expires,
 refresh it and send the new one:
 
-    { "api_v": "0.15", "type": "reauth", "payload": { "access_token": "<new token>" } }
+    { "api_v": "0.16", "type": "reauth", "payload": { "access_token": "<new token>" } }
 
 There is no reply when it is accepted. The token must belong to the same player and client and carry
 `play`. If it does not, or if the access expires first (for example because the player revoked the
@@ -264,7 +265,7 @@ vision radius, with line of sight. Scribes never block each other: several may s
 - Changes come in `presence` messages, at most one per tick:
 
   ```json
-  { "api_v": "0.15", "type": "presence", "payload": {
+  { "api_v": "0.16", "type": "presence", "payload": {
       "seen":  [ { "entity": "scribe_0b44e1d9a2f3", "name": "Ilúria", "at": [12, 7], "facing": "s",
                    "main_hand": { "essence": "cut", "form": "polearm" }, "off_hand": null } ],
       "moved": [ { "entity": "scribe_51aa09c2bb10", "at": [13, 7], "facing": "e" } ],
@@ -279,7 +280,7 @@ vision radius, with line of sight. Scribes never block each other: several may s
 
 ## Rifts with several Scribes
 
-Up to `rift_max_scribes` (`GET /rules`) Scribes fight in one Rift. Nobody enters a Rift uninvited:
+Up to `rift_max_scribes` (`GET /rules`) fighters, the members of every Scribe in it, fight in one Rift. Nobody enters a Rift uninvited:
 someone inside asks for help.
 
 - **Asking for help.** Any Scribe in the Rift, standing or down, may send `ask_help` at any time (not
@@ -316,7 +317,7 @@ someone inside asks for help.
   own numbered `watch_started`, then the fight comes in unnumbered `rift_view` messages:
 
   ```json
-  { "api_v": "0.15", "type": "rift_view", "payload": { "group": "group_first_steps", "kind": "full",
+  { "api_v": "0.16", "type": "rift_view", "payload": { "group": "group_first_steps", "kind": "full",
       "rift": { "...": "as in the snapshot" }, "turn": { "actor": "scribe_7c9e66797425" } } }
   ```
 
@@ -326,6 +327,40 @@ someone inside asks for help.
   your session closed). There is no delay. Like `presence`, `rift_view` has no `seq` and is never
   replayed. At most `rift_max_spectators` watch one Rift: beyond that, `spectators_full`; with no
   fight there, `no_rift`.
+
+## Roster and team
+
+A Scribe does not fight itself: it leads a **roster** of characters, its members, and takes a **team** of
+up to `roster.team_size` of them into a Rift (`GET /rules`). There is no gacha: members come from quests.
+
+- **Members.** `GET /rules` describes each in `members` (`name_key`, `text_key`, `tags`, `base`, its numbers at
+  level 1). A member's id is its Scribe's id, `_` and its definition (`scribe_7c9e66797425_ione`). A new
+  character starts with `roster.starter` alone, in its team, with that member's starting sets.
+- **The snapshot.** The Scribe carries `roster`: every member with its level, XP, hp, Ink, sets, Mastery,
+  techniques, talismans and fading. `team` lists the members in the team, in order, each with its `line`;
+  the first leads. The Scribe's own hp, Ink, sets, level, XP, Mastery, techniques, talismans and
+  `faded_until` are its leader's, so a client that knows nothing of rosters still draws one character. The
+  Scribe's position, inventory, Seals, quests and essence grades are shared by all its members.
+- **Choosing the team.** At an Anchor, outside Rifts: `set_team {team: [{member, line}]}`, from 1 to
+  `team_size` members, each once, none fading: `team_set {team}`. Rejections:
+  `action.rejected.team_empty`, `team_too_big`, `no_such_member`, `member_twice`, `member_fading`.
+- **Whose gear.** `use_item`, `choose_technique` and `arrange_talismans` take an optional `member`, and so
+  does `PUT /characters/{id}/sets`; without it they are the leader's.
+- **Recruits.** A quest may bring a member (`recruited {member, def_id, level}`). It joins at the level of the
+  lowest member of the roster, after the quest's XP, with its starting sets (their weapons are made,
+  `weapon_made` with `granted_start`). It waits outside the team until `set_team`.
+- **In a Rift.** Every member of the team fights, each a participant with its own turn and clock:
+  `id` is the member's, with `def_id`, `name_key` and `owner` (its Scribe). `turn.actor` and `actor_id` name
+  the member who plays. All Scribes in a Rift share `rift_max_scribes` places (the same number as
+  `team_size`): asking for help fills only the free ones, and a Scribe who joins brings members of its team,
+  in order, up to the places left. `enter_rift` is refused with `action.rejected.team_cannot_fight` when
+  every member of the team is fading. Events about a fighter (`scribe_joined`, `revived`, `level_up`,
+  `faded`, `fade_ended`) name the member.
+- **XP.** A won Rift gives its XP to each member of the team that played, and a share,
+  `roster.bench_xp_percent`, to the members outside it: `rift_ended.members` lists each one's. Seals come
+  once, to the Scribe. Quest XP goes to every member. `mastery_gained` and `technique_chosen` carry `member`.
+- **Others.** `presence` may carry `leader`, the definition of the member that leads another Scribe's team:
+  draw that one.
 
 ## Progression
 
@@ -553,7 +588,7 @@ change_qty}` and `techniques [{id, name_key, text_key, essence, mastery, ink, ta
 ## Versions
 
 Every message carries `api_v` (`MAJOR.MINOR`). While the major is 0, a different minor version is
-incompatible: a server on 0.15 answers `message.unsupported_version` to a client on 0.14, and the
+incompatible: a server on 0.16 answers `message.unsupported_version` to a client on 0.15, and the
 other way round.
 
 ## 6. Reconnect

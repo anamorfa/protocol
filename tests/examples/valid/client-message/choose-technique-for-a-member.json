@@ -1,0 +1,13 @@
+{
+  "api_v": "0.16",
+  "type": "action",
+  "request_id": "c-41",
+  "payload": {
+    "action": "choose_technique",
+    "actor_id": "scribe_7c9e66797425",
+    "params": {
+      "technique": "cleave",
+      "member": "scribe_7c9e66797425_bram"
+    }
+  }
+}

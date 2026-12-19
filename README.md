@@ -23,7 +23,11 @@ This repository holds the contract between the server and any client:
 
 ## Status
 
-Protocol 0.15 — Mastery and techniques: a won Rift gives Mastery to each essence the Scribe used (`mastery_gained`);
+Protocol 0.16 — The team: a Scribe leads a roster of members, from quests (`recruited`), and takes a team of
+up to four into a Rift (`set_team`, `team_set`); the snapshot carries `roster` and `team`, each participant
+is a member (`def_id`, `owner`), `rift_ended.members` lists the XP of each, and `GET /rules` carries `roster` and
+`members`. Accounts hold one character. See "Roster and team" in [docs/session.md](docs/session.md).
+On top of 0.15, Mastery and techniques: a won Rift gives Mastery to each essence the Scribe used (`mastery_gained`);
 at an Anchor, `choose_technique` picks one of two techniques per essence and Mastery level (changing a choice spends
 `erasure_ink`), and in a fight `technique` uses it (`technique_used`, then `warded`, `guarded`, `intercepted`,
 `weakened`, `riposting`, `riposted`, `pushed`, `effect_ended`). The snapshot carries `mastery`, `techniques` and each

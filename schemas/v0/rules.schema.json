@@ -5,7 +5,8 @@
   "description": "Body of GET /rules: what clients need to explain the game and build gear sets, never to decide a fight.",
   "type": "object",
   "required": ["forms", "essences", "gear", "max_sets", "ink_cost", "ink_gain", "world",
-               "rift_max_scribes", "rift_max_spectators", "progression", "essence_grades", "talismans", "mastery", "techniques"],
+               "rift_max_scribes", "rift_max_spectators", "progression", "essence_grades", "talismans", "mastery", "techniques",
+               "roster", "members"],
   "properties": {
     "forms": {
       "type": "object",
@@ -151,7 +152,35 @@
         "per_downed_enemy": { "type": "integer", "minimum": 0 }
       }
     },
-    "rift_max_scribes": { "description": "Most Scribes in one Rift, the down ones included.", "type": "integer", "minimum": 1 },
+    "rift_max_scribes": { "description": "Most fighters on the players' side of one Rift, the down ones included: roster.team_size, every Scribe's members together.", "type": "integer", "minimum": 1 },
+    "roster": {
+      "description": "How rosters work: the member a new character starts with, how many members a team (and one Rift) holds, and the share of a won Rift's XP that members outside the team get.",
+      "type": "object", "additionalProperties": false, "required": ["starter", "team_size", "bench_xp_percent"],
+      "properties": {
+        "starter": { "$ref": "common.schema.json#/$defs/content_id" },
+        "team_size": { "type": "integer", "minimum": 1 },
+        "bench_xp_percent": { "type": "integer", "minimum": 0, "maximum": 100 }
+      }
+    },
+    "members": {
+      "description": "Every member a roster may hold, by definition id. Members come from quests (recruit).",
+      "type": "object",
+      "propertyNames": { "$ref": "common.schema.json#/$defs/content_id" },
+      "additionalProperties": {
+        "type": "object", "additionalProperties": false, "required": ["name_key", "text_key", "tags", "base"],
+        "properties": {
+          "name_key": { "$ref": "common.schema.json#/$defs/text_key" },
+          "text_key": { "$ref": "common.schema.json#/$defs/text_key" },
+          "tags": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/content_id" } },
+          "base": {
+            "description": "Its numbers at level 1, before gear; levels add to them as progression says.",
+            "type": "object", "additionalProperties": false, "required": ["hp", "attack_bonus", "defense", "initiative_bonus", "ink"],
+            "properties": { "hp": { "type": "integer", "minimum": 1 }, "attack_bonus": { "type": "integer" }, "defense": { "type": "integer", "minimum": 0 },
+                            "initiative_bonus": { "type": "integer" }, "ink": { "type": "integer", "minimum": 0 } }
+          }
+        }
+      }
+    },
     "rift_max_spectators": { "description": "Most players watching one Rift.", "type": "integer", "minimum": 0 },
     "progression": {
       "description": "What clients need to show levels and death: the XP curve and the numbers of remaking and fading.",
