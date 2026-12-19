@@ -1,0 +1,21 @@
+{
+  "api_v": "0.16",
+  "type": "action",
+  "request_id": "c-41",
+  "payload": {
+    "action": "set_team",
+    "actor_id": "scribe_7c9e66797425",
+    "params": {
+      "team": [
+        {
+          "member": "scribe_7c9e66797425_ione",
+          "line": "front"
+        },
+        {
+          "member": "scribe_7c9e66797425_tavi",
+          "line": "rear"
+        }
+      ]
+    }
+  }
+}

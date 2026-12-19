@@ -210,7 +210,7 @@
       }
     }
   },
-  "rift_max_scribes": 6,
+  "rift_max_scribes": 4,
   "rift_max_spectators": 20,
   "progression": {
     "max_level": 5,
@@ -521,5 +521,40 @@
       "ink": 1,
       "target": "ally"
     }
-  ]
+  ],
+  "roster": {
+    "starter": "ione",
+    "team_size": 4,
+    "bench_xp_percent": 50
+  },
+  "members": {
+    "ione": {
+      "name_key": "member.ione.name",
+      "text_key": "member.ione.text",
+      "tags": [
+        "member"
+      ],
+      "base": {
+        "hp": 30,
+        "attack_bonus": 4,
+        "defense": 13,
+        "initiative_bonus": 2,
+        "ink": 6
+      }
+    },
+    "bram": {
+      "name_key": "member.bram.name",
+      "text_key": "member.bram.text",
+      "tags": [
+        "member"
+      ],
+      "base": {
+        "hp": 36,
+        "attack_bonus": 3,
+        "defense": 15,
+        "initiative_bonus": 1,
+        "ink": 6
+      }
+    }
+  }
 }

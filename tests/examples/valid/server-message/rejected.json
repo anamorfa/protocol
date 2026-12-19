@@ -1,5 +1,5 @@
 {
-  "api_v": "0.15",
+  "api_v": "0.16",
   "type": "action_rejected",
   "request_id": "c-1",
   "payload": {

@@ -16,7 +16,7 @@
                               "use_item", "discard_item", "buy", "sell", "travel_to", "trade_request", "trade_accept", "trade_decline",
                               "trade_offer", "trade_confirm", "trade_cancel", "market_list", "market_search", "market_buy",
                               "market_cancel", "market_collect", "reinforce", "repair", "inscribe", "item_history",
-                              "raise_essence", "arrange_talismans", "choose_technique", "technique"] },
+                              "raise_essence", "arrange_talismans", "choose_technique", "technique", "set_team"] },
         "actor_id": { "$ref": "common.schema.json#/$defs/id" },
         "params": { "type": "object" }
       },
@@ -61,13 +61,25 @@
         { "type": "object", "properties": { "action": { "const": "raise_essence" }, "params": { "$ref": "#/$defs/raise_essence_params" } } },
         { "type": "object", "properties": { "action": { "const": "arrange_talismans" }, "params": { "$ref": "#/$defs/arrange_talismans_params" } } },
         { "type": "object", "properties": { "action": { "const": "choose_technique" }, "params": { "$ref": "#/$defs/choose_technique_params" } } },
+        { "type": "object", "properties": { "action": { "const": "set_team" }, "params": { "$ref": "#/$defs/set_team_params" } } },
         { "type": "object", "properties": { "action": { "const": "technique" }, "params": { "$ref": "#/$defs/technique_params" } } }
       ]
     },
     "use_item_params": {
       "description": "Use one unit of a consumable stack, outside Rifts.",
       "type": "object", "required": ["stack_id"],
-      "properties": { "stack_id": { "$ref": "common.schema.json#/$defs/id" } }, "additionalProperties": false
+      "properties": { "stack_id": { "$ref": "common.schema.json#/$defs/id" }, "member": { "$ref": "#/$defs/member" } },
+      "additionalProperties": false
+    },
+    "member": {
+      "description": "The member of the roster it is for; the leader when absent.",
+      "$ref": "common.schema.json#/$defs/member_id"
+    },
+    "set_team_params": {
+      "description": "At an Anchor, outside Rifts: the team, in order (the first leads), each member on its line. From 1 to roster.team_size members of the roster (GET /rules), each once, none fading.",
+      "type": "object", "required": ["team"],
+      "properties": { "team": { "type": "array", "minItems": 1, "items": { "$ref": "common.schema.json#/$defs/team_slot" } } },
+      "additionalProperties": false
     },
     "discard_item_params": {
       "description": "Destroy qty units of a stack.",
@@ -162,7 +174,7 @@
     "choose_technique_params": {
       "description": "At an Anchor, choose a technique of a Mastery level the Scribe reached, one per essence and level. The first choice of a level is free; changing it spends mastery.change_qty of mastery.change_item (GET /rules).",
       "type": "object", "required": ["technique"],
-      "properties": { "technique": { "$ref": "common.schema.json#/$defs/content_id" } },
+      "properties": { "technique": { "$ref": "common.schema.json#/$defs/content_id" }, "member": { "$ref": "#/$defs/member" } },
       "additionalProperties": false
     },
     "technique_params": {
@@ -174,7 +186,8 @@
     "arrange_talismans_params": {
       "description": "Outside Rifts, the talismans to wear: the whole list, by stack id, in the inventory or worn already. Those left out go back to the inventory; an empty list takes all off.",
       "type": "object", "required": ["stacks"],
-      "properties": { "stacks": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/id" }, "uniqueItems": true } },
+      "properties": { "stacks": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/id" }, "uniqueItems": true },
+                      "member": { "$ref": "#/$defs/member" } },
       "additionalProperties": false
     },
     "attack_params": {

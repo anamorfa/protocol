@@ -1,0 +1,56 @@
+{
+  "api_v": "0.16",
+  "type": "event",
+  "seq": 90,
+  "payload": {
+    "events": [
+      {
+        "e": "recruited",
+        "member": "scribe_7c9e66797425_bram",
+        "def_id": "bram",
+        "level": 2
+      },
+      {
+        "e": "team_set",
+        "team": [
+          {
+            "member": "scribe_7c9e66797425_ione",
+            "line": "front"
+          },
+          {
+            "member": "scribe_7c9e66797425_bram",
+            "line": "front"
+          }
+        ]
+      },
+      {
+        "e": "level_up",
+        "entity": "scribe_7c9e66797425_ione",
+        "level": 3,
+        "max_hp": 34,
+        "max_ink": 7
+      },
+      {
+        "e": "mastery_gained",
+        "member": "scribe_7c9e66797425_ione",
+        "essence": "cut",
+        "gained": 10,
+        "points": 20,
+        "level": 1
+      },
+      {
+        "e": "faded",
+        "entity": "scribe_7c9e66797425_bram",
+        "until": "2026-12-19T12:30:00Z"
+      },
+      {
+        "e": "fade_ended",
+        "entity": "scribe_7c9e66797425_bram"
+      }
+    ],
+    "turn": {
+      "actor": "scribe_7c9e66797425",
+      "available_actions": []
+    }
+  }
+}
