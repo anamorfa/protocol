@@ -385,7 +385,7 @@ gives `looks.slots` (each with its default, a free look) and `looks.pieces` (eac
   is in no inventory: take it off to trade, sell or list it.
 - Events `look_changed {slot, look}` and `look_removed {slot, look}` (the free look shown again), each followed
   by `inventory_changed` with reason `look` when the inventory changed. Others see the change in `presence`.
-- Rejections: `action.rejected.unknown_look`, `not_owned`, `no_mirror`, `not_on_anchor`, `inventory_full`.
+- Rejections: `action.rejected.unknown_look`, `not_owned`, `no_mirror`, `not_on_anchor`, `nothing_to_do` (it is worn already, or no paid look to take off), `no_room` (what comes back does not fit).
 
 ## Progression
 
