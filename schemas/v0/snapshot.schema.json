@@ -55,14 +55,15 @@
       "additionalProperties": false
     },
     "walker": {
-      "description": "The Scribe on the map. With a roster, its hp, Ink, sets, level, XP, Mastery, techniques, talismans and fading are its leader's (the first of team); roster has every member's.",
+      "description": "The Scribe on the map: it fights too, so hp, Ink, sets, level, XP, Mastery, techniques, talismans and fading are its own; roster has every member's. looks: what it wears in each slot.",
       "type": "object",
       "required": ["id", "player_name", "at", "facing", "hp", "max_hp", "ink", "max_ink", "attack_bonus", "defense",
                    "sets", "active_set", "level", "xp", "seals", "max_sets", "faded_until", "inventory", "slots", "anchors_seen", "trade",
-                   "essence_grades", "talismans", "talisman_slots", "mastery", "techniques"],
+                   "essence_grades", "talismans", "talisman_slots", "mastery", "techniques", "looks"],
       "properties": {
         "id": { "$ref": "common.schema.json#/$defs/scribe_id" },
         "player_name": { "type": "string", "minLength": 1 },
+        "looks": { "$ref": "common.schema.json#/$defs/looks" },
         "level": { "type": "integer", "minimum": 1 },
         "xp": { "description": "Total XP earned.", "type": "integer", "minimum": 0 },
         "xp_next": { "description": "Total XP of the next level; absent at the maximum level.", "type": "integer", "minimum": 1 },
@@ -94,7 +95,7 @@
         "sets": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/gear_set" }, "minItems": 1 },
         "active_set": { "description": "0-based index into sets.", "type": "integer", "minimum": 0 },
         "roster": { "description": "Every member of the Scribe's roster. Absent in training.", "type": "array", "items": { "$ref": "#/$defs/member" } },
-        "team": { "description": "The team, in order: the first leads. Absent in training.", "type": "array", "items": { "$ref": "common.schema.json#/$defs/team_slot" } }
+        "team": { "description": "The team, in order: the Scribe and members. Absent in training.", "type": "array", "items": { "$ref": "common.schema.json#/$defs/team_slot" } }
       },
       "additionalProperties": false
     },
@@ -158,7 +159,7 @@
         "techniques": { "description": "The techniques it may use in this fight, chosen and of a Mastery level reached.", "type": "array", "items": { "$ref": "common.schema.json#/$defs/content_id" } },
         "attuned": { "description": "Whether that level is lower than its own, because the Rift is of a lower level.", "type": "boolean" },
         "player_name": { "description": "The player of the Scribe it fights for.", "type": "string", "minLength": 1 },
-        "def_id": { "description": "A member's definition; absent for a Scribe that fights itself (training).", "$ref": "common.schema.json#/$defs/content_id" },
+        "def_id": { "description": "A member's definition; absent for the Scribe itself.", "$ref": "common.schema.json#/$defs/content_id" },
         "name_key": { "description": "A member's name.", "$ref": "common.schema.json#/$defs/text_key" },
         "owner": { "description": "The Scribe a member fights for.", "$ref": "common.schema.json#/$defs/scribe_id" },
         "side": { "$ref": "common.schema.json#/$defs/side" },

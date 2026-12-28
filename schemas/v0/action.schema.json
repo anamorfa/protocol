@@ -16,7 +16,7 @@
                               "use_item", "discard_item", "buy", "sell", "travel_to", "trade_request", "trade_accept", "trade_decline",
                               "trade_offer", "trade_confirm", "trade_cancel", "market_list", "market_search", "market_buy",
                               "market_cancel", "market_collect", "reinforce", "repair", "inscribe", "item_history",
-                              "raise_essence", "arrange_talismans", "choose_technique", "technique", "set_team"] },
+                              "raise_essence", "arrange_talismans", "choose_technique", "technique", "set_team", "change_look", "remove_look"] },
         "actor_id": { "$ref": "common.schema.json#/$defs/id" },
         "params": { "type": "object" }
       },
@@ -62,6 +62,8 @@
         { "type": "object", "properties": { "action": { "const": "arrange_talismans" }, "params": { "$ref": "#/$defs/arrange_talismans_params" } } },
         { "type": "object", "properties": { "action": { "const": "choose_technique" }, "params": { "$ref": "#/$defs/choose_technique_params" } } },
         { "type": "object", "properties": { "action": { "const": "set_team" }, "params": { "$ref": "#/$defs/set_team_params" } } },
+        { "type": "object", "properties": { "action": { "const": "change_look" }, "params": { "$ref": "#/$defs/change_look_params" } } },
+        { "type": "object", "properties": { "action": { "const": "remove_look" }, "params": { "$ref": "#/$defs/remove_look_params" } } },
         { "type": "object", "properties": { "action": { "const": "technique" }, "params": { "$ref": "#/$defs/technique_params" } } }
       ]
     },
@@ -72,13 +74,25 @@
       "additionalProperties": false
     },
     "member": {
-      "description": "The member of the roster it is for; the leader when absent.",
+      "description": "The member of the roster it is for; the Scribe itself when absent.",
       "$ref": "common.schema.json#/$defs/member_id"
     },
     "set_team_params": {
-      "description": "At an Anchor, outside Rifts: the team, in order (the first leads), each member on its line. From 1 to roster.team_size members of the roster (GET /rules), each once, none fading.",
+      "description": "At an Anchor, outside Rifts: the team, in order, each fighter on its line. The Scribe always, and members of the roster, from 1 to roster.team_size (GET /rules), each once, no member fading.",
       "type": "object", "required": ["team"],
       "properties": { "team": { "type": "array", "minItems": 1, "items": { "$ref": "common.schema.json#/$defs/team_slot" } } },
+      "additionalProperties": false
+    },
+    "change_look_params": {
+      "description": "At an Anchor, outside Rifts: wear look in slot. A free look spends looks.change_qty of looks.change_item (GET /rules); a paid look needs its item in the inventory, which moves out of it and is worn (a paid look it replaces goes back).",
+      "type": "object", "required": ["slot", "look"],
+      "properties": { "slot": { "$ref": "common.schema.json#/$defs/slot_id" }, "look": { "$ref": "common.schema.json#/$defs/content_id" } },
+      "additionalProperties": false
+    },
+    "remove_look_params": {
+      "description": "At an Anchor, outside Rifts: take off the paid look worn in slot. Its item goes back to the inventory; the slot shows the free look chosen last.",
+      "type": "object", "required": ["slot"],
+      "properties": { "slot": { "$ref": "common.schema.json#/$defs/slot_id" } },
       "additionalProperties": false
     },
     "discard_item_params": {

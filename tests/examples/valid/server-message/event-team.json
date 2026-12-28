@@ -1,5 +1,5 @@
 {
-  "api_v": "0.16",
+  "api_v": "0.17",
   "type": "event",
   "seq": 90,
   "payload": {
@@ -8,11 +8,16 @@
         "e": "recruited",
         "member": "scribe_7c9e66797425_bram",
         "def_id": "bram",
-        "level": 2
+        "level": 2,
+        "joined_team": true
       },
       {
         "e": "team_set",
         "team": [
+          {
+            "member": "scribe_7c9e66797425",
+            "line": "front"
+          },
           {
             "member": "scribe_7c9e66797425_ione",
             "line": "front"
@@ -22,6 +27,16 @@
             "line": "front"
           }
         ]
+      },
+      {
+        "e": "look_changed",
+        "slot": "cover",
+        "look": "dusk_mantle"
+      },
+      {
+        "e": "look_removed",
+        "slot": "cover",
+        "look": "plain_wrap"
       },
       {
         "e": "level_up",

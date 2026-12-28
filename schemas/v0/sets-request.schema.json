@@ -12,7 +12,7 @@
       "items": { "$ref": "common.schema.json#/$defs/set_request" }
     },
     "member": {
-      "description": "The member of the roster whose sets these are; the leader when absent.",
+      "description": "The member of the roster whose sets these are; the Scribe itself when absent.",
       "$ref": "common.schema.json#/$defs/member_id"
     }
   },

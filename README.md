@@ -23,6 +23,10 @@ This repository holds the contract between the server and any client:
 
 ## Status
 
+Protocol 0.17 — The Scribe: the Scribe fights again, always in its team, beside members of its roster; looks
+worn in generic slots (`change_look`, `remove_look`, `looks` in the snapshot and `presence`, `GET /rules`
+`looks`); `recruited.joined_team`; `roster.starter` removed.
+
 Protocol 0.16 — The team: a Scribe leads a roster of members, from quests (`recruited`), and takes a team of
 up to four into a Rift (`set_team`, `team_set`); the snapshot carries `roster` and `team`, each participant
 is a member (`def_id`, `owner`), `rift_ended.members` lists the XP of each, and `GET /rules` carries `roster` and
