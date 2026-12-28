@@ -1,5 +1,5 @@
 {
-  "api_v": "0.16",
+  "api_v": "0.17",
   "type": "action",
   "request_id": "c-41",
   "payload": {
@@ -7,6 +7,10 @@
     "actor_id": "scribe_7c9e66797425",
     "params": {
       "team": [
+        {
+          "member": "scribe_7c9e66797425",
+          "line": "rear"
+        },
         {
           "member": "scribe_7c9e66797425_ione",
           "line": "front"

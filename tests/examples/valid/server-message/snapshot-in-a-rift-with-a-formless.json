@@ -1,5 +1,5 @@
 {
-  "api_v": "0.16",
+  "api_v": "0.17",
   "type": "snapshot",
   "seq": 20,
   "payload": {
@@ -76,7 +76,12 @@
         "talismans": [],
         "talisman_slots": 1,
         "mastery": [],
-        "techniques": []
+        "techniques": [],
+        "looks": {
+          "base": "stone",
+          "mark": "three_lines",
+          "cover": "plain_wrap"
+        }
       },
       "bound_anchor": "anchor_clearing",
       "tiles": [

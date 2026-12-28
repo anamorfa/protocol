@@ -13,7 +13,7 @@
         "type": "object", "additionalProperties": false, "required": ["name_key", "kind", "tags", "stack_max"],
         "properties": {
           "name_key": { "$ref": "common.schema.json#/$defs/text_key" },
-          "kind": { "enum": ["consumable", "material", "weapon", "talisman"] },
+          "kind": { "enum": ["consumable", "material", "weapon", "talisman", "look"] },
           "tags": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/id" }, "uniqueItems": true },
           "stack_max": { "description": "Most units in one stack.", "type": "integer", "minimum": 1 },
           "buy_price": { "description": "Seals a merchant asks for it; only for what a merchant sells.", "type": "integer", "minimum": 1 },

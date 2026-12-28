@@ -536,7 +536,6 @@
     }
   ],
   "roster": {
-    "starter": "ione",
     "team_size": 4,
     "bench_xp_percent": 50
   },
@@ -569,5 +568,73 @@
         "ink": 6
       }
     }
+  },
+  "looks": {
+    "slots": [
+      {
+        "id": "base",
+        "name_key": "look.slot.base",
+        "default": "stone"
+      },
+      {
+        "id": "mark",
+        "name_key": "look.slot.mark",
+        "default": "three_lines"
+      },
+      {
+        "id": "cover",
+        "name_key": "look.slot.cover",
+        "default": "plain_wrap"
+      }
+    ],
+    "pieces": {
+      "stone": {
+        "slot": "base",
+        "name_key": "look.stone.name",
+        "text_key": "look.stone.text",
+        "tags": [
+          "base",
+          "grey",
+          "rough"
+        ],
+        "free": true
+      },
+      "three_lines": {
+        "slot": "mark",
+        "name_key": "look.three_lines.name",
+        "text_key": "look.three_lines.text",
+        "tags": [
+          "mark",
+          "lines"
+        ],
+        "free": true
+      },
+      "plain_wrap": {
+        "slot": "cover",
+        "name_key": "look.plain_wrap.name",
+        "text_key": "look.plain_wrap.text",
+        "tags": [
+          "cover",
+          "simple",
+          "light"
+        ],
+        "free": true
+      },
+      "dusk_mantle": {
+        "slot": "cover",
+        "name_key": "look.dusk_mantle.name",
+        "text_key": "look.dusk_mantle.text",
+        "tags": [
+          "cover",
+          "long",
+          "dark",
+          "flowing"
+        ],
+        "free": false,
+        "item": "dusk_mantle"
+      }
+    },
+    "change_item": "mirror",
+    "change_qty": 1
   }
 }

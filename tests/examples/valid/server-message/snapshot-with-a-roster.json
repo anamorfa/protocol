@@ -1,5 +1,5 @@
 {
-  "api_v": "0.16",
+  "api_v": "0.17",
   "type": "snapshot",
   "seq": 12,
   "payload": {
@@ -179,7 +179,12 @@
             "member": "scribe_7c9e66797425_bram",
             "line": "front"
           }
-        ]
+        ],
+        "looks": {
+          "base": "stone",
+          "mark": "three_lines",
+          "cover": "plain_wrap"
+        }
       },
       "bound_anchor": "anchor_clearing",
       "tiles": [

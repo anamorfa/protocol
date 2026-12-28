@@ -2,7 +2,7 @@
   "seen": [
     {
       "entity": "scribe_0b44e1d9a2f3",
-      "name": "Il\u00faria",
+      "name": "Ilúria",
       "at": [
         12,
         7
@@ -13,7 +13,11 @@
         "form": "polearm"
       },
       "off_hand": null,
-      "leader": "ione"
+      "looks": {
+        "base": "stone",
+        "mark": "three_lines",
+        "cover": "plain_wrap"
+      }
     }
   ],
   "moved": [],

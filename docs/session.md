@@ -38,7 +38,7 @@ from the account. Refusals:
 ## 1. Characters
 
 ```
-POST /characters      { "name": "Ronald", "map": "first_clearing" }   (characters.manage)
+POST /characters      { "name": "Ronald", "map": "first_clearing", "looks": { "base": "stone" } }   (characters.manage)
 → 201                 { "id": "7c9e…", "name": "Ronald", "map": "first_clearing", "in_rift": false }
 
 GET /characters       (profile.read)
@@ -54,9 +54,11 @@ Schemas: `character-request`, `character`, `character-list`, `sets-request`.
   `still_crypt`) with the starting loadout, which the server decides: its weapons are made for the
   character (+0, no slots), each with a `granted_start` entry in its history. `POST /characters`
   takes no `sets`: arrange them afterwards with `PUT …/sets`.
+- `looks` chooses a free look for some slots (`GET /rules`, `looks`); every slot left out gets its default.
+  A look that does not exist, is of another slot, or is not free: `character.invalid_look`.
 - A name is trimmed, then must be 3 to 20 characters of letters, digits, spaces, `-` and `_`, and
-  unique in the account, ignoring case. An account has one character: its Scribe, who leads a roster
-  (see "Roster and team").
+  unique in the account, ignoring case. An account has one character: its Scribe, who fights beside a
+  roster of members (see "Roster and team").
 - Sets change freely outside Rifts. A main hand is `{weapon: stack_id}`, naming a weapon the
   Scribe owns, in its inventory or in one of its sets (see "Weapons"). The weapons named leave the
   inventory and the ones that leave the sets go back to it, in one write. If the character's session
@@ -71,6 +73,7 @@ Refusals, besides the sign-in ones of section 0 and the set keys of section 2:
 | Status | `reason_key` | When |
 | --- | --- | --- |
 | 400 | `character.invalid_name` | the name is too short, too long, or has other characters |
+| 400 | `character.invalid_look` | `looks` names a look that does not exist, is of another slot, or is not free |
 | 409 | `character.name_taken` | the account already has a character with that name |
 | 409 | `character.too_many` | the account has as many characters as it may |
 | 409 | `character.in_rift` | `PUT …/sets` while the character fights |
@@ -330,37 +333,59 @@ someone inside asks for help.
 
 ## Roster and team
 
-A Scribe does not fight itself: it leads a **roster** of characters, its members, and takes a **team** of
-up to `roster.team_size` of them into a Rift (`GET /rules`). There is no gacha: members come from quests.
+The Scribe is the player's own character: it fights, always in its team. Beside it fight members of its
+**roster**, recruited by quests (there is no gacha). A **team** holds up to `roster.team_size` fighters, the
+Scribe included (`GET /rules`).
 
 - **Members.** `GET /rules` describes each in `members` (`name_key`, `text_key`, `tags`, `base`, its numbers at
   level 1). A member's id is its Scribe's id, `_` and its definition (`scribe_7c9e66797425_ione`). A new
-  character starts with `roster.starter` alone, in its team, with that member's starting sets.
-- **The snapshot.** The Scribe carries `roster`: every member with its level, XP, hp, Ink, sets, Mastery,
-  techniques, talismans and fading. `team` lists the members in the team, in order, each with its `line`;
-  the first leads. The Scribe's own hp, Ink, sets, level, XP, Mastery, techniques, talismans and
-  `faded_until` are its leader's, so a client that knows nothing of rosters still draws one character. The
-  Scribe's position, inventory, Seals, quests and essence grades are shared by all its members.
-- **Choosing the team.** At an Anchor, outside Rifts: `set_team {team: [{member, line}]}`, from 1 to
-  `team_size` members, each once, none fading: `team_set {team}`. Rejections:
-  `action.rejected.team_empty`, `team_too_big`, `no_such_member`, `member_twice`, `member_fading`.
+  character has no member: its Scribe fights alone until a quest brings one.
+- **The snapshot.** The Scribe's hp, Ink, sets, level, XP, Mastery, techniques, talismans and `faded_until` are
+  its own. `roster` lists every member with the same, and `team` the fighters in the team, in order, each with
+  its `line`. The Scribe's position, inventory, Seals, quests and essence grades are shared by its members.
+- **Choosing the team.** At an Anchor, outside Rifts: `set_team {team: [{member, line}]}`, the Scribe (its own
+  id) and members, from 1 to `team_size`, each once, no member fading: `team_set {team}`. Rejections:
+  `action.rejected.scribe_must_fight`, `team_empty`, `team_too_big`, `no_such_member`, `member_twice`,
+  `member_fading`.
 - **Whose gear.** `use_item`, `choose_technique` and `arrange_talismans` take an optional `member`, and so
-  does `PUT /characters/{id}/sets`; without it they are the leader's.
-- **Recruits.** A quest may bring a member (`recruited {member, def_id, level}`). It joins at the level of the
-  lowest member of the roster, after the quest's XP, with its starting sets (their weapons are made,
-  `weapon_made` with `granted_start`). It waits outside the team until `set_team`.
-- **In a Rift.** Every member of the team fights, each a participant with its own turn and clock:
-  `id` is the member's, with `def_id`, `name_key` and `owner` (its Scribe). `turn.actor` and `actor_id` name
-  the member who plays. All Scribes in a Rift share `rift_max_scribes` places (the same number as
-  `team_size`): asking for help fills only the free ones, and a Scribe who joins brings members of its team,
-  in order, up to the places left. `enter_rift` is refused with `action.rejected.team_cannot_fight` when
-  every member of the team is fading. Events about a fighter (`scribe_joined`, `revived`, `level_up`,
-  `faded`, `fade_ended`) name the member.
-- **XP.** A won Rift gives its XP to each member of the team that played, and a share,
-  `roster.bench_xp_percent`, to the members outside it: `rift_ended.members` lists each one's. Seals come
-  once, to the Scribe. Quest XP goes to every member. `mastery_gained` and `technique_chosen` carry `member`.
-- **Others.** `presence` may carry `leader`, the definition of the member that leads another Scribe's team:
-  draw that one.
+  does `PUT /characters/{id}/sets`; without it they are the Scribe's own.
+- **Recruits.** A quest may bring a member (`recruited {member, def_id, level, joined_team}`). It joins at the
+  lowest level among the Scribe and its members, after the quest's XP, with its starting sets (their weapons
+  are made, `weapon_made` with `granted_start`). With a free place it joins the end of the team on the front
+  line (`joined_team: true`); otherwise it waits on the bench until `set_team`.
+- **In a Rift.** Every fighter of the team fights, each a participant with its own turn and clock: a
+  member's `id` is its own, with `def_id`, `name_key` and `owner` (its Scribe). `turn.actor` and `actor_id`
+  name the fighter who plays. All Scribes in a Rift share `rift_max_scribes` places (the same number as
+  `team_size`): asking for help fills only the free ones, and a Scribe who joins brings its team, itself
+  first, up to the places left. `enter_rift` is refused with `action.rejected.team_cannot_fight` when no
+  fighter of the team can fight. Events about a fighter (`scribe_joined`, `revived`, `level_up`, `faded`,
+  `fade_ended`) name it. A Scribe that falls is like any member: an ally may remake it, and it fades if
+  it ends the Rift down.
+- **XP.** A won Rift gives its XP to each fighter of the team that played, and a share,
+  `roster.bench_xp_percent`, to the members outside it: `rift_ended.reward` is the Scribe's own, and
+  `rift_ended.members` lists each member's. Seals and drops come once, to the Scribe. Quest XP goes to the
+  Scribe and every member. `mastery_gained` and `technique_chosen` carry `member` for a member.
+
+## Looks
+
+A Scribe's appearance is made of **looks** worn in **slots**. Slots are generic (`base`, `mark`, `cover`):
+the server never says what a slot is, and each client draws it as it likes, or ignores it. `GET /rules`
+gives `looks.slots` (each with its default, a free look) and `looks.pieces` (each look: its slot, texts,
+`tags` for clients that do not know it by id, and whether it is free or needs an `item`).
+
+- Every Scribe has a look in every slot: `looks` in the snapshot's walker and in `presence`.
+- A client must draw something for each slot it knows: a known look by id; an unknown one by its tags, or by
+  its own default for that slot. Looks are never drawn at random and mean the same in every client: what is
+  worth something is a paid look, an item the server knows the owner of.
+- **Free looks** are chosen when the character is made (`POST /characters`, `looks`). Later, at an Anchor,
+  `change_look {slot, look}` spends `looks.change_qty` of `looks.change_item` (a mirror).
+- **Paid looks** are items of kind `look`, bought, traded and sold like others. At an Anchor,
+  `change_look {slot, look}` moves the item out of the inventory and wears it (a paid look it replaces goes
+  back), for free; `remove_look {slot}` puts it back, and the slot shows the free look chosen last. A worn item
+  is in no inventory: take it off to trade, sell or list it.
+- Events `look_changed {slot, look}` and `look_removed {slot, look}` (the free look shown again), each followed
+  by `inventory_changed` with reason `look` when the inventory changed. Others see the change in `presence`.
+- Rejections: `action.rejected.unknown_look`, `not_owned`, `no_mirror`, `not_on_anchor`, `inventory_full`.
 
 ## Progression
 

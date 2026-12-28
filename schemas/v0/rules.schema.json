@@ -6,7 +6,7 @@
   "type": "object",
   "required": ["forms", "essences", "gear", "max_sets", "ink_cost", "ink_gain", "world",
                "rift_max_scribes", "rift_max_spectators", "progression", "essence_grades", "talismans", "mastery", "techniques",
-               "roster", "members"],
+               "roster", "members", "looks"],
   "properties": {
     "forms": {
       "type": "object",
@@ -152,12 +152,11 @@
         "per_downed_enemy": { "type": "integer", "minimum": 0 }
       }
     },
-    "rift_max_scribes": { "description": "Most fighters on the players' side of one Rift, the down ones included: roster.team_size, every Scribe's members together.", "type": "integer", "minimum": 1 },
+    "rift_max_scribes": { "description": "Most fighters on the players' side of one Rift, the down ones included: roster.team_size, every Scribe's fighters together.", "type": "integer", "minimum": 1 },
     "roster": {
-      "description": "How rosters work: the member a new character starts with, how many members a team (and one Rift) holds, and the share of a won Rift's XP that members outside the team get.",
-      "type": "object", "additionalProperties": false, "required": ["starter", "team_size", "bench_xp_percent"],
+      "description": "How rosters work: how many fighters a team (and one Rift) holds, the Scribe included, and the share of a won Rift's XP that members outside the team get.",
+      "type": "object", "additionalProperties": false, "required": ["team_size", "bench_xp_percent"],
       "properties": {
-        "starter": { "$ref": "common.schema.json#/$defs/content_id" },
         "team_size": { "type": "integer", "minimum": 1 },
         "bench_xp_percent": { "type": "integer", "minimum": 0, "maximum": 100 }
       }
@@ -179,6 +178,25 @@
                             "initiative_bonus": { "type": "integer" }, "ink": { "type": "integer", "minimum": 0 } }
           }
         }
+      }
+    },
+    "looks": {
+      "description": "How a Scribe may look. slots: the generic places, in order, each with the free look it has by default. pieces: every look by id, free or needing an item (a paid look). Changing a free look after making the Scribe spends change_qty of change_item.",
+      "type": "object", "additionalProperties": false, "required": ["slots", "pieces", "change_item", "change_qty"],
+      "properties": {
+        "slots": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["id", "name_key", "default"],
+                   "properties": { "id": { "$ref": "common.schema.json#/$defs/slot_id" }, "name_key": { "$ref": "common.schema.json#/$defs/text_key" },
+                                   "default": { "$ref": "common.schema.json#/$defs/content_id" } } } },
+        "pieces": { "type": "object", "propertyNames": { "$ref": "common.schema.json#/$defs/content_id" },
+                    "additionalProperties": { "type": "object", "additionalProperties": false, "required": ["slot", "name_key", "text_key", "tags", "free"],
+                      "properties": { "slot": { "$ref": "common.schema.json#/$defs/slot_id" },
+                                      "name_key": { "$ref": "common.schema.json#/$defs/text_key" },
+                                      "text_key": { "$ref": "common.schema.json#/$defs/text_key" },
+                                      "tags": { "description": "What it looks like, for clients that do not know it by id.", "type": "array", "items": { "$ref": "common.schema.json#/$defs/content_id" } },
+                                      "free": { "type": "boolean" },
+                                      "item": { "description": "A paid look: the item that must be worn.", "$ref": "common.schema.json#/$defs/content_id" } } } },
+        "change_item": { "$ref": "common.schema.json#/$defs/content_id" },
+        "change_qty": { "type": "integer", "minimum": 1 }
       }
     },
     "rift_max_spectators": { "description": "Most players watching one Rift.", "type": "integer", "minimum": 0 },

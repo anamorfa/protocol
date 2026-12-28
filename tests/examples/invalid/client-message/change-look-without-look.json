@@ -1,0 +1,12 @@
+{
+  "api_v": "0.17",
+  "type": "action",
+  "request_id": "c-52",
+  "payload": {
+    "action": "change_look",
+    "actor_id": "scribe_7c9e66797425",
+    "params": {
+      "slot": "cover"
+    }
+  }
+}
