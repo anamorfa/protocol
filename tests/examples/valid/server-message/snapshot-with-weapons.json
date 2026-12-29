@@ -1,5 +1,5 @@
 {
-  "api_v": "0.18",
+  "api_v": "0.19",
   "type": "snapshot",
   "seq": 12,
   "payload": {
@@ -211,7 +211,8 @@
           "base": "stone",
           "mark": "three_lines",
           "cover": "plain_wrap"
-        }
+        },
+        "affinity": "surge"
       },
       "bound_anchor": "anchor_clearing",
       "tiles": [

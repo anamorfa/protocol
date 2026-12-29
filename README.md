@@ -23,6 +23,11 @@ This repository holds the contract between the server and any client:
 
 ## Status
 
+Protocol 0.19 — Affinities: every fighter may have an affinity (`erode`, `still`, `drift`, `surge`) that its hits
+leave as stacks (`affinity_stacked`, `affinity_burst`, `turn_lost`, an `affinity` effect); `GET /rules` `affinities`
+and `affinity`, `affinity` on members, the Scribe and fight participants; the Scribe chooses its own when made and
+changes it with a prism (`change_affinity`, `affinity_changed`). See "Affinities" in [docs/session.md](docs/session.md).
+
 Protocol 0.18 — Classes: members have a class (`warden`, `blade`, `marksman`, `herald`, `mender`; the Scribe's
 is `scribe`), which limits their forms and gives them class skills, chosen through Mastery like techniques
 (`GET /rules` `classes`, `class` on techniques and members); only a class that remakes may `fix` a fallen ally

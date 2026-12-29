@@ -1,0 +1,67 @@
+{
+  "api_v": "0.19",
+  "type": "event",
+  "seq": 40,
+  "payload": {
+    "events": [
+      {
+        "e": "attack_rolled",
+        "actor": "scribe_7c9e66797425_bram",
+        "target": "enemy_1",
+        "essence": "cut",
+        "form": "short_blade",
+        "d20": 14,
+        "total": 17,
+        "defense": 12,
+        "result": "hit"
+      },
+      {
+        "e": "affinity_stacked",
+        "entity": "enemy_1",
+        "affinity": "still",
+        "stacks": 3
+      },
+      {
+        "e": "affinity_burst",
+        "entity": "enemy_1",
+        "affinity": "still"
+      },
+      {
+        "e": "affinity_stacked",
+        "entity": "enemy_2",
+        "affinity": "drift",
+        "stacks": 2
+      },
+      {
+        "e": "affinity_burst",
+        "entity": "enemy_2",
+        "affinity": "drift"
+      },
+      {
+        "e": "pushed",
+        "entity": "enemy_2",
+        "from": "front",
+        "to": "middle"
+      },
+      {
+        "e": "affinity_burst",
+        "entity": "scribe_7c9e66797425",
+        "affinity": "surge",
+        "bonus": 4
+      },
+      {
+        "e": "turn_lost",
+        "entity": "enemy_1"
+      },
+      {
+        "e": "effect_ended",
+        "entity": "enemy_3",
+        "effect": "erode"
+      }
+    ],
+    "turn": {
+      "actor": "enemy_1",
+      "available_actions": []
+    }
+  }
+}

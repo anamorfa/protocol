@@ -1,0 +1,8 @@
+{
+  "name": "Ronald",
+  "looks": {
+    "base": "stone",
+    "cover": "plain_wrap"
+  },
+  "affinity": "still"
+}

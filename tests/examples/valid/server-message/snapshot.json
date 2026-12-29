@@ -1,5 +1,5 @@
 {
-  "api_v": "0.18",
+  "api_v": "0.19",
   "type": "snapshot",
   "seq": 1,
   "payload": {
@@ -113,7 +113,8 @@
             "cut": 1,
             "echo": 1,
             "pierce": 1
-          }
+          },
+          "affinity": "surge"
         }
       ]
     },

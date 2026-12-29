@@ -544,6 +544,7 @@
   "members": {
     "ione": {
       "class": "blade",
+      "affinity": "surge",
       "name_key": "member.ione.name",
       "text_key": "member.ione.text",
       "tags": [
@@ -559,6 +560,7 @@
     },
     "bram": {
       "class": "blade",
+      "affinity": "still",
       "name_key": "member.bram.name",
       "text_key": "member.bram.text",
       "tags": [
@@ -608,6 +610,40 @@
       "remakes": true,
       "remake_ink": 2
     }
+  },
+  "affinities": {
+    "erode": {
+      "name_key": "affinity.erode.name",
+      "text_key": "affinity.erode.text",
+      "effect": "erode",
+      "stacks": 3,
+      "value": 1,
+      "turns": 2
+    },
+    "still": {
+      "name_key": "affinity.still.name",
+      "text_key": "affinity.still.text",
+      "effect": "still",
+      "stacks": 3
+    },
+    "drift": {
+      "name_key": "affinity.drift.name",
+      "text_key": "affinity.drift.text",
+      "effect": "drift",
+      "stacks": 2
+    },
+    "surge": {
+      "name_key": "affinity.surge.name",
+      "text_key": "affinity.surge.text",
+      "effect": "surge",
+      "stacks": 3,
+      "value": 4
+    }
+  },
+  "affinity": {
+    "default": "surge",
+    "change_item": "prism",
+    "change_qty": 1
   },
   "looks": {
     "slots": [

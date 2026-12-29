@@ -6,7 +6,7 @@
   "type": "object",
   "required": ["forms", "essences", "gear", "max_sets", "ink_cost", "ink_gain", "world",
                "rift_max_scribes", "rift_max_spectators", "progression", "essence_grades", "talismans", "mastery", "techniques",
-               "roster", "members", "classes", "looks"],
+               "roster", "members", "classes", "affinities", "affinity", "looks"],
   "properties": {
     "forms": {
       "type": "object",
@@ -167,9 +167,10 @@
       "type": "object",
       "propertyNames": { "$ref": "common.schema.json#/$defs/content_id" },
       "additionalProperties": {
-        "type": "object", "additionalProperties": false, "required": ["name_key", "text_key", "class", "tags", "base"],
+        "type": "object", "additionalProperties": false, "required": ["name_key", "text_key", "class", "affinity", "tags", "base"],
         "properties": {
           "class": { "description": "Its class, a key of classes.", "$ref": "common.schema.json#/$defs/content_id" },
+          "affinity": { "description": "Its affinity, a key of affinities. It does not change.", "$ref": "common.schema.json#/$defs/content_id" },
           "name_key": { "$ref": "common.schema.json#/$defs/text_key" },
           "text_key": { "$ref": "common.schema.json#/$defs/text_key" },
           "tags": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/content_id" } },
@@ -195,6 +196,31 @@
           "remakes": { "type": "boolean" },
           "remake_ink": { "description": "Present when remakes is true.", "type": "integer", "minimum": 0 }
         }
+      }
+    },
+    "affinities": {
+      "description": "Every affinity by id: what a fighter's hits leave behind, with no strong-against. effect is what it does: erode (value defense less per stack on the target, up to stacks, for turns of its turns, renewed by each hit), still (at stacks on the target, it loses its next turn), drift (at stacks on the target, it is pushed one line back), surge (the attacker gains a charge per hit, up to stacks; a hit with full charge adds value damage and empties it). The name says what it does, never an element: draw it as you like.",
+      "type": "object",
+      "propertyNames": { "$ref": "common.schema.json#/$defs/content_id" },
+      "additionalProperties": {
+        "type": "object", "additionalProperties": false, "required": ["name_key", "text_key", "effect", "stacks"],
+        "properties": {
+          "name_key": { "$ref": "common.schema.json#/$defs/text_key" },
+          "text_key": { "$ref": "common.schema.json#/$defs/text_key" },
+          "effect": { "enum": ["erode", "still", "drift", "surge"] },
+          "stacks": { "type": "integer", "minimum": 1 },
+          "value": { "description": "erode and surge only.", "type": "integer", "minimum": 1 },
+          "turns": { "description": "erode only.", "type": "integer", "minimum": 1 }
+        }
+      }
+    },
+    "affinity": {
+      "description": "The Scribe's affinity: default is the one it gets when made without choosing; change_affinity spends change_qty of change_item.",
+      "type": "object", "additionalProperties": false, "required": ["default", "change_item", "change_qty"],
+      "properties": {
+        "default": { "$ref": "common.schema.json#/$defs/content_id" },
+        "change_item": { "$ref": "common.schema.json#/$defs/content_id" },
+        "change_qty": { "type": "integer", "minimum": 1 }
       }
     },
     "looks": {

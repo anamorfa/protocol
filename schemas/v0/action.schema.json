@@ -16,7 +16,7 @@
                               "use_item", "discard_item", "buy", "sell", "travel_to", "trade_request", "trade_accept", "trade_decline",
                               "trade_offer", "trade_confirm", "trade_cancel", "market_list", "market_search", "market_buy",
                               "market_cancel", "market_collect", "reinforce", "repair", "inscribe", "item_history",
-                              "raise_essence", "arrange_talismans", "choose_technique", "technique", "set_team", "change_look", "remove_look"] },
+                              "raise_essence", "arrange_talismans", "choose_technique", "technique", "set_team", "change_look", "remove_look", "change_affinity"] },
         "actor_id": { "$ref": "common.schema.json#/$defs/id" },
         "params": { "type": "object" }
       },
@@ -64,6 +64,7 @@
         { "type": "object", "properties": { "action": { "const": "set_team" }, "params": { "$ref": "#/$defs/set_team_params" } } },
         { "type": "object", "properties": { "action": { "const": "change_look" }, "params": { "$ref": "#/$defs/change_look_params" } } },
         { "type": "object", "properties": { "action": { "const": "remove_look" }, "params": { "$ref": "#/$defs/remove_look_params" } } },
+        { "type": "object", "properties": { "action": { "const": "change_affinity" }, "params": { "$ref": "#/$defs/change_affinity_params" } } },
         { "type": "object", "properties": { "action": { "const": "technique" }, "params": { "$ref": "#/$defs/technique_params" } } }
       ]
     },
@@ -81,6 +82,12 @@
       "description": "At an Anchor, outside Rifts: the team, in order, each fighter on its line. The Scribe always, and members of the roster, from 1 to roster.team_size (GET /rules), each once, no member fading.",
       "type": "object", "required": ["team"],
       "properties": { "team": { "type": "array", "minItems": 1, "items": { "$ref": "common.schema.json#/$defs/team_slot" } } },
+      "additionalProperties": false
+    },
+    "change_affinity_params": {
+      "description": "At an Anchor, outside Rifts: the Scribe's affinity becomes affinity, spending affinity.change_qty of affinity.change_item (GET /rules). Refused with not_on_anchor, unknown_affinity, nothing_to_do (it has it already) or no_prism. A member's affinity does not change.",
+      "type": "object", "required": ["affinity"],
+      "properties": { "affinity": { "$ref": "common.schema.json#/$defs/content_id" } },
       "additionalProperties": false
     },
     "change_look_params": {

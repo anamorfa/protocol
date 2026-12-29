@@ -59,11 +59,12 @@
       "type": "object",
       "required": ["id", "player_name", "at", "facing", "hp", "max_hp", "ink", "max_ink", "attack_bonus", "defense",
                    "sets", "active_set", "level", "xp", "seals", "max_sets", "faded_until", "inventory", "slots", "anchors_seen", "trade",
-                   "essence_grades", "talismans", "talisman_slots", "mastery", "techniques", "looks"],
+                   "essence_grades", "talismans", "talisman_slots", "mastery", "techniques", "looks", "affinity"],
       "properties": {
         "id": { "$ref": "common.schema.json#/$defs/scribe_id" },
         "player_name": { "type": "string", "minLength": 1 },
         "looks": { "$ref": "common.schema.json#/$defs/looks" },
+        "affinity": { "description": "The Scribe's own affinity (affinities in GET /rules); members have theirs in members.", "$ref": "common.schema.json#/$defs/content_id" },
         "level": { "type": "integer", "minimum": 1 },
         "xp": { "description": "Total XP earned.", "type": "integer", "minimum": 0 },
         "xp_next": { "description": "Total XP of the next level; absent at the maximum level.", "type": "integer", "minimum": 1 },
@@ -156,6 +157,7 @@
         "essence_grades": { "description": "The grades it fights with: attunement may lower them.", "$ref": "common.schema.json#/$defs/essence_grades" },
         "bleeding": { "$ref": "common.schema.json#/$defs/bleeding" },
         "effects": { "$ref": "common.schema.json#/$defs/effects" },
+        "affinity": { "description": "Its affinity, when it has one: what its hits leave (affinities in GET /rules).", "$ref": "common.schema.json#/$defs/content_id" },
         "techniques": { "description": "The techniques it may use in this fight, chosen and of a Mastery level reached.", "type": "array", "items": { "$ref": "common.schema.json#/$defs/content_id" } },
         "attuned": { "description": "Whether that level is lower than its own, because the Rift is of a lower level.", "type": "boolean" },
         "player_name": { "description": "The player of the Scribe it fights for.", "type": "string", "minLength": 1 },
@@ -198,7 +200,8 @@
         "fixed": { "type": "boolean" },
         "stable": { "type": "boolean" },
         "bleeding": { "$ref": "common.schema.json#/$defs/bleeding" },
-        "effects": { "$ref": "common.schema.json#/$defs/effects" }
+        "effects": { "$ref": "common.schema.json#/$defs/effects" },
+        "affinity": { "description": "Its affinity, when it has one: what its hits leave (affinities in GET /rules).", "$ref": "common.schema.json#/$defs/content_id" }
       },
       "additionalProperties": false
     }

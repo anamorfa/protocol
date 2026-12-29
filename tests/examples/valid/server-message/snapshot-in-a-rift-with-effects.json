@@ -1,5 +1,5 @@
 {
-  "api_v": "0.18",
+  "api_v": "0.19",
   "type": "snapshot",
   "seq": 20,
   "payload": {
@@ -81,7 +81,8 @@
           "base": "stone",
           "mark": "three_lines",
           "cover": "plain_wrap"
-        }
+        },
+        "affinity": "surge"
       },
       "bound_anchor": "anchor_clearing",
       "tiles": [
@@ -165,12 +166,18 @@
             },
             {
               "effect": "riposte"
+            },
+            {
+              "effect": "affinity",
+              "affinity": "surge",
+              "stacks": 2
             }
           ],
           "techniques": [
             "brace",
             "riposte"
-          ]
+          ],
+          "affinity": "surge"
         },
         {
           "id": "formless_wanderer_1",
@@ -198,8 +205,21 @@
               "effect": "weaken",
               "defense": 2,
               "attack": 0
+            },
+            {
+              "effect": "affinity",
+              "affinity": "still",
+              "stacks": 3,
+              "loses_turn": true
+            },
+            {
+              "effect": "affinity",
+              "affinity": "erode",
+              "stacks": 2,
+              "turns": 2
             }
-          ]
+          ],
+          "affinity": "erode"
         }
       ]
     },
