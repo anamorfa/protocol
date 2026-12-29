@@ -6,7 +6,7 @@
   "type": "object",
   "required": ["forms", "essences", "gear", "max_sets", "ink_cost", "ink_gain", "world",
                "rift_max_scribes", "rift_max_spectators", "progression", "essence_grades", "talismans", "mastery", "techniques",
-               "roster", "members", "looks"],
+               "roster", "members", "classes", "looks"],
   "properties": {
     "forms": {
       "type": "object",
@@ -125,12 +125,13 @@
       }
     },
     "techniques": {
-      "description": "Every technique: each essence offers two at each Mastery level; a Scribe chooses one of them at an Anchor.",
+      "description": "Every technique and class skill: for each class, each essence it holds offers two at each Mastery level; a fighter chooses one of its class's two at an Anchor.",
       "type": "array", "items": {
         "type": "object", "additionalProperties": false,
-        "required": ["id", "name_key", "text_key", "essence", "mastery", "ink", "target"],
+        "required": ["id", "name_key", "text_key", "class", "essence", "mastery", "ink", "target"],
         "properties": {
           "id": { "$ref": "common.schema.json#/$defs/content_id" },
+          "class": { "description": "The class whose fighters may choose it: scribe for the Scribe's techniques, else a companion class (a class skill).", "$ref": "common.schema.json#/$defs/content_id" },
           "name_key": { "$ref": "common.schema.json#/$defs/text_key" },
           "text_key": { "$ref": "common.schema.json#/$defs/text_key" },
           "essence": { "$ref": "common.schema.json#/$defs/essence" },
@@ -166,8 +167,9 @@
       "type": "object",
       "propertyNames": { "$ref": "common.schema.json#/$defs/content_id" },
       "additionalProperties": {
-        "type": "object", "additionalProperties": false, "required": ["name_key", "text_key", "tags", "base"],
+        "type": "object", "additionalProperties": false, "required": ["name_key", "text_key", "class", "tags", "base"],
         "properties": {
+          "class": { "description": "Its class, a key of classes.", "$ref": "common.schema.json#/$defs/content_id" },
           "name_key": { "$ref": "common.schema.json#/$defs/text_key" },
           "text_key": { "$ref": "common.schema.json#/$defs/text_key" },
           "tags": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/content_id" } },
@@ -177,6 +179,21 @@
             "properties": { "hp": { "type": "integer", "minimum": 1 }, "attack_bonus": { "type": "integer" }, "defense": { "type": "integer", "minimum": 0 },
                             "initiative_bonus": { "type": "integer" }, "ink": { "type": "integer", "minimum": 0 } }
           }
+        }
+      }
+    },
+    "classes": {
+      "description": "Every class by id. The Scribe's class is scribe; members name theirs. forms: the forms a fighter of the class may hold. remakes: whether its fix may remake a fallen ally, for remake_ink Ink.",
+      "type": "object",
+      "propertyNames": { "$ref": "common.schema.json#/$defs/content_id" },
+      "additionalProperties": {
+        "type": "object", "additionalProperties": false, "required": ["name_key", "text_key", "forms", "remakes"],
+        "properties": {
+          "name_key": { "$ref": "common.schema.json#/$defs/text_key" },
+          "text_key": { "$ref": "common.schema.json#/$defs/text_key" },
+          "forms": { "type": "array", "minItems": 1, "items": { "$ref": "common.schema.json#/$defs/form" } },
+          "remakes": { "type": "boolean" },
+          "remake_ink": { "description": "Present when remakes is true.", "type": "integer", "minimum": 0 }
         }
       }
     },
