@@ -23,6 +23,11 @@ This repository holds the contract between the server and any client:
 
 ## Status
 
+Protocol 0.18 — Classes: members have a class (`warden`, `blade`, `marksman`, `herald`, `mender`; the Scribe's
+is `scribe`), which limits their forms and gives them class skills, chosen through Mastery like techniques
+(`GET /rules` `classes`, `class` on techniques and members); only a class that remakes may `fix` a fallen ally
+(`cannot_remake`); `healed`.
+
 Protocol 0.17 — The Scribe: the Scribe fights again, always in its team, beside members of its roster; looks
 worn in generic slots (`change_look`, `remove_look`, `looks` in the snapshot and `presence`, `GET /rules`
 `looks`); `recruited.joined_team`; `roster.starter` removed.

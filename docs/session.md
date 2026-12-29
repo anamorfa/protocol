@@ -404,7 +404,9 @@ gives `looks.slots` (each with its default, a free look) and `looks.pieces` (eac
   fell in, costs the action and the server's remake Ink (`ink_cost.revive` in its balance), shown
   in that `fix` action's `cost.ink`, not in `GET /rules`: `revived {actor, target, hp}`, with
   `death.revive_hp`. Later: `action.rejected.revive_too_late`; on a Scribe not down:
-  `action.rejected.not_down`. `available_actions` offers it while it is allowed.
+  `action.rejected.not_down`. Only a fighter whose class remakes (`classes.<id>.remakes` in `GET /rules`: the
+  Scribe and the Mender) may remake, for its class's `remake_ink`; anyone else gets
+  `action.rejected.cannot_remake`. `available_actions` offers it while it is allowed, and only to those.
 - **Fading.** A Scribe that fell and was not remade respawns fading for `death.faded_minutes`:
   `faded {entity, until}`, with lowered attributes. It ends at that time or when it rests at an
   Anchor: `fade_ended {entity}`.
@@ -582,7 +584,7 @@ Items of `kind: talisman` add small passives while worn (`talisman.effects` in `
 
 Each essence has a Mastery the Scribe earns by using it: the Scribe on the map has `mastery [{essence, points,
 level}]` and `techniques` (the ids it chose). `GET /rules` has `mastery {points_per_rift_level, levels, change_item,
-change_qty}` and `techniques [{id, name_key, text_key, essence, mastery, ink, target}]`. Mastery is never attuned.
+change_qty}` and `techniques [{id, name_key, text_key, class, essence, mastery, ink, target}]`. Mastery is never attuned.
 
 - **Earning.** In a won Rift, each essence the Scribe struck with or used a technique of gains
   `points_per_rift_level × the encounter's level`: `mastery_gained {essence, gained, points, level}` after
@@ -609,6 +611,21 @@ change_qty}` and `techniques [{id, name_key, text_key, essence, mastery, ink, ta
   `not_enough_items`; using: `unknown_technique`, `technique_not_known` (not chosen, or Mastery too low),
   `essence_not_in_hand`, `not_enough_ink`, `no_action_left`, `target_not_ally`, `no_target_needed`, and the
   target rejections of an attack.
+
+## Classes
+
+Every fighter has a class. The Scribe's is `scribe`; each member's is `members.<id>.class` in `GET /rules`, which
+also lists `classes {<id>: {name_key, text_key, forms, remakes, remake_ink?}}`. There are five companion classes:
+`warden`, `blade`, `marksman`, `herald` and `mender`.
+
+- **Forms.** A fighter may hold only its class's `forms`. `arrange_sets` with a form outside them is rejected with
+  `set.form_not_known`.
+- **Class skills.** A class's skills are techniques whose `class` is that class (`techniques[].class` in
+  `GET /rules`; the Scribe's techniques have `class: scribe`). They are chosen and used exactly like techniques
+  (see Mastery and techniques), but only by a fighter of that class: another class's is `no_such_technique` when
+  choosing and `unknown_technique` when using.
+- **Remaking.** Only a class with `remakes` may `fix` a fallen ally (see Progression). Everyone may fix a Formless.
+- **Healing.** Some skills heal a standing ally: `healed {actor, target, amount, hp}`, never above its most hp.
 
 ## Versions
 

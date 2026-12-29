@@ -520,6 +520,7 @@
       "id": "cleave",
       "name_key": "technique.cleave.name",
       "text_key": "technique.cleave.text",
+      "class": "scribe",
       "essence": "cut",
       "mastery": 1,
       "ink": 2,
@@ -529,6 +530,7 @@
       "id": "guard",
       "name_key": "technique.guard.name",
       "text_key": "technique.guard.text",
+      "class": "scribe",
       "essence": "barrier",
       "mastery": 1,
       "ink": 1,
@@ -541,6 +543,7 @@
   },
   "members": {
     "ione": {
+      "class": "blade",
       "name_key": "member.ione.name",
       "text_key": "member.ione.text",
       "tags": [
@@ -555,6 +558,7 @@
       }
     },
     "bram": {
+      "class": "blade",
       "name_key": "member.bram.name",
       "text_key": "member.bram.text",
       "tags": [
@@ -567,6 +571,42 @@
         "initiative_bonus": 1,
         "ink": 6
       }
+    }
+  },
+  "classes": {
+    "scribe": {
+      "name_key": "class.scribe.name",
+      "text_key": "class.scribe.text",
+      "forms": [
+        "short_blade",
+        "polearm",
+        "projectile",
+        "conduit",
+        "resonator",
+        "shield",
+        "amplifier"
+      ],
+      "remakes": true,
+      "remake_ink": 3
+    },
+    "blade": {
+      "name_key": "class.blade.name",
+      "text_key": "class.blade.text",
+      "forms": [
+        "short_blade",
+        "polearm"
+      ],
+      "remakes": false
+    },
+    "mender": {
+      "name_key": "class.mender.name",
+      "text_key": "class.mender.text",
+      "forms": [
+        "conduit",
+        "shield"
+      ],
+      "remakes": true,
+      "remake_ink": 2
     }
   },
   "looks": {

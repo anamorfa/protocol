@@ -1,0 +1,19 @@
+{
+  "api_v": "0.18",
+  "type": "event",
+  "seq": 31,
+  "payload": {
+    "events": [
+      {
+        "e": "healed",
+        "actor": "scribe_7c9e66797425_sefa",
+        "target": "scribe_7c9e66797425_bram",
+        "amount": 6
+      }
+    ],
+    "turn": {
+      "actor": "enemy_1",
+      "available_actions": []
+    }
+  }
+}
