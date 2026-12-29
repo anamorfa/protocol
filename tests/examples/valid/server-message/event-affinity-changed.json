@@ -1,0 +1,24 @@
+{
+  "api_v": "0.19",
+  "type": "event",
+  "seq": 40,
+  "payload": {
+    "events": [
+      {
+        "e": "affinity_changed",
+        "affinity": "drift"
+      },
+      {
+        "e": "inventory_changed",
+        "stacks": [],
+        "slots": 12,
+        "seals": 30,
+        "reason": "affinity"
+      }
+    ],
+    "turn": {
+      "actor": "scribe_7c9e66797425",
+      "available_actions": []
+    }
+  }
+}

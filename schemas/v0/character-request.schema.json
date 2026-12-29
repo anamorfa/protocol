@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://anamorfa.github.io/protocol/schemas/v0/character-request.schema.json",
   "title": "Create character request",
-  "description": "Body of POST /characters (scope characters.manage). The Scribe starts on the start Anchor of map, with the starting loadout from the server: its weapons are made for it, +0, with a granted_start entry in their history. It takes no sets: arrange them afterwards with PUT /characters/{id}/sets. looks chooses free looks by slot; a slot left out gets its default. Refused with character.invalid_name, character.invalid_look, character.name_taken or character.too_many.",
+  "description": "Body of POST /characters (scope characters.manage). The Scribe starts on the start Anchor of map, with the starting loadout from the server: its weapons are made for it, +0, with a granted_start entry in their history. It takes no sets: arrange them afterwards with PUT /characters/{id}/sets. looks chooses free looks by slot; a slot left out gets its default. affinity chooses its affinity; left out, it gets affinity.default (GET /rules). Refused with character.invalid_name, character.invalid_look, character.invalid_affinity, character.name_taken or character.too_many.",
   "type": "object",
   "required": ["name"],
   "properties": {
@@ -14,6 +14,10 @@
     "looks": {
       "description": "Optional. Free looks by slot (GET /rules, looks).",
       "$ref": "common.schema.json#/$defs/looks"
+    },
+    "affinity": {
+      "description": "Optional. The Scribe's affinity, a key of affinities in GET /rules.",
+      "$ref": "common.schema.json#/$defs/content_id"
     }
   },
   "additionalProperties": false

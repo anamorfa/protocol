@@ -1,5 +1,5 @@
 {
-  "api_v": "0.18",
+  "api_v": "0.19",
   "type": "snapshot",
   "seq": 20,
   "payload": {
@@ -81,7 +81,8 @@
           "base": "stone",
           "mark": "three_lines",
           "cover": "plain_wrap"
-        }
+        },
+        "affinity": "surge"
       },
       "bound_anchor": "anchor_clearing",
       "tiles": [
@@ -158,7 +159,8 @@
           },
           "def_id": "ione",
           "name_key": "member.ione.name",
-          "owner": "scribe_7c9e66797425"
+          "owner": "scribe_7c9e66797425",
+          "affinity": "surge"
         }
       ]
     },

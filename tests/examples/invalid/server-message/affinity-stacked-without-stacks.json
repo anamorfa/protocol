@@ -1,0 +1,18 @@
+{
+  "api_v": "0.19",
+  "type": "event",
+  "seq": 40,
+  "payload": {
+    "events": [
+      {
+        "e": "affinity_stacked",
+        "entity": "enemy_1",
+        "affinity": "still"
+      }
+    ],
+    "turn": {
+      "actor": "enemy_1",
+      "available_actions": []
+    }
+  }
+}

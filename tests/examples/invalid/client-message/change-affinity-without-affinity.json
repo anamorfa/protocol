@@ -1,0 +1,10 @@
+{
+  "api_v": "0.19",
+  "type": "action",
+  "request_id": "c-51",
+  "payload": {
+    "action": "change_affinity",
+    "actor_id": "scribe_7c9e66797425",
+    "params": {}
+  }
+}

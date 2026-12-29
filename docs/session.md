@@ -627,6 +627,31 @@ also lists `classes {<id>: {name_key, text_key, forms, remakes, remake_ink?}}`. 
 - **Remaking.** Only a class with `remakes` may `fix` a fallen ally (see Progression). Everyone may fix a Formless.
 - **Healing.** Some skills heal a standing ally: `healed {actor, target, amount, hp}`, never above its most hp.
 
+## Affinities
+
+Every fighter may have an affinity: what its hits leave behind. `GET /rules` lists
+`affinities {<id>: {name_key, text_key, effect, stacks, value?, turns?}}` and `affinity {default, change_item,
+change_qty}`; each member has `members.<id>.affinity`; the Scribe's is `affinity` in the snapshot; fight participants
+(Scribes, members, Formless) carry `affinity` when they have one. There is no strong-against, and an affinity's name
+says what it does, never an element: draw it as you like.
+
+- **When.** A `hit` or `critical` that takes hp from a target still standing applies the attacker's affinity, with
+  no Ink. Techniques that strike apply it too; a riposte and the extra strike of `resonate` do not.
+- **erode:** `value` defense less per stack on the target, up to `stacks`, for `turns` of the target's turns, renewed
+  by each hit; then `effect_ended {effect: erode}`.
+- **still:** at `stacks` on the target, `affinity_burst`, and it loses its next turn: `turn_lost {entity}`. A lost turn
+  still ends what it gave (wards, guards), its weakening, and counts its erode down; bleeding still hits.
+- **drift:** at `stacks` on the target, `affinity_burst` and a `pushed` one line back (front to middle, middle to rear;
+  nothing in the rear).
+- **surge:** the attacker gains a charge per hit, up to `stacks`. A hit with full charge has `affinity_burst
+  {bonus}` (`value` damage more) and empties it; that hit adds no charge.
+- Each new stack is `affinity_stacked {entity, affinity, stacks}`. Stacks show in a participant's `effects` as
+  `{effect: affinity, affinity, stacks, turns?, loses_turn?}`, and go when it falls or the fight ends.
+- **The Scribe's.** `POST /characters` takes `affinity` (else `affinity.default`; `character.invalid_affinity`). At an
+  Anchor, `change_affinity {affinity}` spends `affinity.change_qty` of `affinity.change_item` (a prism):
+  `affinity_changed {affinity}` and an `inventory_changed` with reason `affinity`. Rejections:
+  `action.rejected.unknown_affinity`, `no_prism`, `not_on_anchor`, `nothing_to_do`. A member's affinity never changes.
+
 ## Versions
 
 Every message carries `api_v` (`MAJOR.MINOR`). While the major is 0, a different minor version is
