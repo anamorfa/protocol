@@ -652,6 +652,22 @@ says what it does, never an element: draw it as you like.
   `affinity_changed {affinity}` and an `inventory_changed` with reason `affinity`. Rejections:
   `action.rejected.unknown_affinity`, `no_prism`, `not_on_anchor`, `nothing_to_do`. A member's affinity never changes.
 
+## Playing in a group
+
+- **The 4 places are shared.** A Rift holds at most `rift_max_scribes` fighters, every Scribe's together. To play
+  with a friend, set a smaller team at an Anchor (`set_team`) and enter: the friend joins when you ask for help and
+  brings the first members of its team, up to the free places.
+- **Help is a rescue.** While someone asks for help, the free places (`slots` in `help_asked` and `group_changed`)
+  are the empty ones plus every fighter that is down, except the last fighter of each Scribe in the Rift (that one
+  stays, and may be remade). Joining fills the empty places first, then takes down fighters' places in turn order.
+  A fighter whose place is taken leaves with `removed` `rescued`: it is back on its feet with 1 HP, gets no XP from
+  the Rift and does not fade. Taking a place does not make the enemies grow nor draw another Formless; filling an
+  empty one does, as before.
+- **The group bonus.** In a won Rift, each other Scribe who had a fighter play a turn and stay counts once:
+  every fighter's XP gets `group.xp_percent_per_scribe` percent more, and its Scribe's drop chances get
+  `group.drop_percent_per_scribe` percent more of themselves (40% becomes 44% at 10). `rift_ended`'s
+  `reward.group_scribes` says how many counted.
+
 ## Versions
 
 Every message carries `api_v` (`MAJOR.MINOR`). While the major is 0, a different minor version is

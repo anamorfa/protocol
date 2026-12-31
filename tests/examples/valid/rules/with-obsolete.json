@@ -699,5 +699,9 @@
     },
     "change_item": "mirror",
     "change_qty": 1
+  },
+  "group": {
+    "xp_percent_per_scribe": 10,
+    "drop_percent_per_scribe": 10
   }
 }

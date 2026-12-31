@@ -1,5 +1,5 @@
 {
-  "api_v": "0.19",
+  "api_v": "0.20",
   "type": "event",
   "seq": 44,
   "payload": {
@@ -22,7 +22,8 @@
               "item": "tincture",
               "qty": 1
             }
-          ]
+          ],
+          "group_scribes": 1
         },
         "respawn_at": "2026-11-28T15:05:00Z",
         "members": [

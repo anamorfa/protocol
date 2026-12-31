@@ -23,6 +23,11 @@ This repository holds the contract between the server and any client:
 
 ## Status
 
+Protocol 0.20 — Playing in a group: a Rift's 4 places are shared between the Scribes in it; help may take the place
+of a fighter that is down (never a Scribe's last one), which leaves with `removed` `rescued`; a won Rift with other
+Scribes gives more XP and drops (`GET /rules` `group`, `reward.group_scribes` in `rift_ended`). See "Playing in a
+group" in [docs/session.md](docs/session.md).
+
 Protocol 0.19 — Affinities: every fighter may have an affinity (`erode`, `still`, `drift`, `surge`) that its hits
 leave as stacks (`affinity_stacked`, `affinity_burst`, `turn_lost`, an `affinity` effect); `GET /rules` `affinities`
 and `affinity`, `affinity` on members, the Scribe and fight participants; the Scribe chooses its own when made and
