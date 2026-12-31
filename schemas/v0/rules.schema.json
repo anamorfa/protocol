@@ -6,7 +6,7 @@
   "type": "object",
   "required": ["forms", "essences", "gear", "max_sets", "ink_cost", "ink_gain", "world",
                "rift_max_scribes", "rift_max_spectators", "progression", "essence_grades", "talismans", "mastery", "techniques",
-               "roster", "members", "classes", "affinities", "affinity", "looks"],
+               "roster", "members", "classes", "affinities", "affinity", "looks", "group"],
   "properties": {
     "forms": {
       "type": "object",
@@ -221,6 +221,14 @@
         "default": { "$ref": "common.schema.json#/$defs/content_id" },
         "change_item": { "$ref": "common.schema.json#/$defs/content_id" },
         "change_qty": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "group": {
+      "description": "The bonus of playing in a group: in a won Rift, for each other Scribe who had a fighter play a turn and stay, every fighter's XP gets xp_percent_per_scribe percent more and its Scribe's drop chances drop_percent_per_scribe percent more (of themselves).",
+      "type": "object", "additionalProperties": false, "required": ["xp_percent_per_scribe", "drop_percent_per_scribe"],
+      "properties": {
+        "xp_percent_per_scribe": { "type": "integer", "minimum": 0 },
+        "drop_percent_per_scribe": { "type": "integer", "minimum": 0 }
       }
     },
     "looks": {

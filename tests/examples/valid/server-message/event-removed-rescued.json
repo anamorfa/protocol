@@ -1,0 +1,18 @@
+{
+  "api_v": "0.20",
+  "type": "event",
+  "seq": 51,
+  "payload": {
+    "events": [
+      {
+        "e": "removed",
+        "entity": "scribe_7c9e66797425_bram",
+        "reason": "rescued"
+      }
+    ],
+    "turn": {
+      "actor": "scribe_7c9e66797425",
+      "available_actions": []
+    }
+  }
+}
