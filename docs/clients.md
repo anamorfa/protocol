@@ -26,8 +26,9 @@ A client that skips one of these breaks the player's game or the other players'.
 7. **Ignore what you do not know.** New fields, events, content ids and tags arrive in new versions and new content.
    Skip an unknown event; draw an unknown id through the fallback below. Never fail on them.
 8. **Draw anything through a fallback.** Look a thing up by its exact id, then by a combination of its tags, then by
-   its main tag (the first), then use a generic of its category (terrain, item, creature, Scribe, ...). Every id the
-   server sends must show as something.
+   one of its tags alone, then use a generic of its category (terrain, item, creature, Scribe, ...). Tags come sorted,
+   so no tag is "first": your own visuals decide which single tag wins. Every id the server sends must show as
+   something.
 9. **Send only what `available_actions` offers**, with its `actor_id` and `params`. The server refuses the rest with
    a `reason_key` you can show.
 
