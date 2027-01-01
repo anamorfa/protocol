@@ -1,5 +1,5 @@
 {
-  "api_v": "0.20",
+  "api_v": "0.21",
   "type": "snapshot",
   "seq": 20,
   "payload": {
@@ -89,12 +89,14 @@
         [
           11,
           7,
-          "ground"
+          "ground",
+          0
         ],
         [
           11,
           8,
-          "ground"
+          "ground",
+          1
         ]
       ],
       "entities": [],

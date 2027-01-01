@@ -190,9 +190,14 @@
       "prefixItems": [{ "type": "integer", "minimum": 0 }, { "type": "integer", "minimum": 0 }]
     },
     "known_tile": {
-      "description": "A tile the Scribe has seen, as [x, y, terrain id].",
-      "type": "array", "minItems": 3, "maxItems": 3, "items": false,
-      "prefixItems": [{ "type": "integer", "minimum": 0 }, { "type": "integer", "minimum": 0 }, { "$ref": "#/$defs/content_id" }]
+      "description": "A tile the Scribe has seen, as [x, y, terrain id, z]. z is the tile's height, 0 to 9, from the map; the rules do not use it yet.",
+      "type": "array", "minItems": 4, "maxItems": 4, "items": false,
+      "prefixItems": [{ "type": "integer", "minimum": 0 }, { "type": "integer", "minimum": 0 }, { "$ref": "#/$defs/content_id" },
+                      { "type": "integer", "minimum": 0, "maximum": 9 }]
+    },
+    "style": {
+      "description": "How a client draws the world. A session declares it; the other Scribes see it.",
+      "enum": ["ascii", "pixel_2d", "isometric", "3d"]
     },
     "facing": { "description": "One of the 8 directions; y grows to the south.", "enum": ["n", "ne", "e", "se", "s", "sw", "w", "nw"] },
     "named": {

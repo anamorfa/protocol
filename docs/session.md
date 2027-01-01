@@ -96,6 +96,9 @@ POST /sessions        { "encounter": "rift_trial", "seed": 42 }
 
 - `{character_id}` opens the character where it stands, a fight in progress included. Its map and
   sets belong to it: they are not part of the request.
+- Both forms take an optional `style`: how this client draws the world (`ascii`, `pixel_2d`, `isometric` or
+  `3d`). The other Scribes see it, with the client you signed in through (see "Other Scribes"). Without it,
+  they see no style and draw you in their own.
 - `{encounter, sets?, seed?}` opens a training fight (`rift_trial`, `rift_first_steps` or
   `rift_echoes`). It changes no character. `seed` is 0..2147483647.
 - **One open session per account.** Opening a session closes the account's open one, whatever it
@@ -218,7 +221,9 @@ Only Scribes' turns have a clock; enemy turns resolve at once.
 ## 5. Walk the world
 
 - **Known tiles only.** `world.tiles` lists every tile of the current map the Scribe has seen, as
-  `[x, y, terrain]`; x grows to the east, y to the south. Terrain once seen stays known. New tiles
+  `[x, y, terrain, z]`; x grows to the east, y to the south, and `z` is the tile's height (0 to 9) from the map.
+  Every client sees the same heights. The rules do not use `z` yet: walking, sight and fights ignore it.
+  Positions (`at`, `from`, `to`, `path`) stay `[x, y]`: read the height from the known tile. Terrain once seen stays known. New tiles
   arrive in `tiles_revealed` events. Right after `map_changed` or `respawned`, `tiles_revealed`
   carries every known tile of that map, not only new ones, so a client may keep only the current
   map's tiles. `GET /rules` describes each terrain (`world.terrains`).
@@ -262,14 +267,18 @@ vision radius, with line of sight. Scribes never block each other: several may s
 
 - Your own Scribe's id is in `world.scribe.id` and `turn.actor`, as `scribe_` and twelve hex digits.
   Use it as `actor_id`; never assume `scribe_1`.
-- The snapshot lists the others in sight in `world.others`: each with `entity`, `name`, `at`,
+- The snapshot lists the others in sight in `world.others`: each with `entity`, `name`, `client`, `at`,
   `facing` and the hands of its active set (`main_hand`, `off_hand`: essence and form), for its look.
   Their hp and Ink are never sent.
+- `client` is the OIDC client the other plays through (the server takes it from the access token), and
+  `style` how that client draws the world, when its session said so. A client may draw someone of another
+  style differently, for example a flat figure inside a 3D world: a Scribe who sees the world another way.
 - Changes come in `presence` messages, at most one per tick:
 
   ```json
-  { "api_v": "0.16", "type": "presence", "payload": {
-      "seen":  [ { "entity": "scribe_0b44e1d9a2f3", "name": "Ilúria", "at": [12, 7], "facing": "s",
+  { "api_v": "0.21", "type": "presence", "payload": {
+      "seen":  [ { "entity": "scribe_0b44e1d9a2f3", "name": "Ilúria", "client": "client-ascii", "style": "ascii",
+                   "at": [12, 7], "facing": "s",
                    "main_hand": { "essence": "cut", "form": "polearm" }, "off_hand": null } ],
       "moved": [ { "entity": "scribe_51aa09c2bb10", "at": [13, 7], "facing": "e" } ],
       "lost":  [ "scribe_7d01aa44c3b2" ] } }

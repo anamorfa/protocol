@@ -1,0 +1,7 @@
+{ "seen": [ { "entity": "scribe_0b44e1d9a2f3", "name": "Ilúria", "client": "client-ascii", "style": "ascii", "at": [12, 7], "facing": "s",
+              "main_hand": { "essence": "cut", "form": "polearm" }, "off_hand": null },
+            { "entity": "scribe_7d21c0aa4b19", "name": "Tomé", "client": "client-godot", "style": "3d", "at": [13, 7], "facing": "w",
+              "main_hand": { "essence": "impact", "form": "short_blade" }, "off_hand": null },
+            { "entity": "scribe_4e5f6a7b8c9d", "name": "Vera", "client": "some-studio-game", "at": [12, 9], "facing": "n",
+              "main_hand": { "essence": "pierce", "form": "projectile" }, "off_hand": null } ],
+  "moved": [], "lost": [] }
