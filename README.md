@@ -23,6 +23,10 @@ This repository holds the contract between the server and any client:
 
 ## Status
 
+Protocol 0.21 — Styles and relief: a session may declare its `style` (`ascii`, `pixel_2d`, `isometric`, `3d`), and
+the other Scribes see it with the `client` it plays through; every known tile carries its height, `[x, y, terrain, z]`.
+A short guide for whoever builds a client: [docs/clients.md](docs/clients.md).
+
 Protocol 0.20 — Playing in a group: a Rift's 4 places are shared between the Scribes in it; help may take the place
 of a fighter that is down (never a Scribe's last one), which leaves with `removed` `rescued`; a won Rift with other
 Scribes gives more XP and drops (`GET /rules` `group`, `reward.group_scribes` in `rift_ended`). See "Playing in a

@@ -1,5 +1,5 @@
 {
-  "api_v": "0.20",
+  "api_v": "0.21",
   "type": "event",
   "seq": 13,
   "payload": {
@@ -24,12 +24,14 @@
           [
             10,
             4,
-            "ground"
+            "ground",
+            0
           ],
           [
             10,
             5,
-            "ground"
+            "ground",
+            0
           ]
         ]
       },

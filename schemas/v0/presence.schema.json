@@ -54,6 +54,7 @@
       "required": [
         "entity",
         "name",
+        "client",
         "at",
         "facing",
         "main_hand",
@@ -67,6 +68,15 @@
         "name": {
           "type": "string",
           "minLength": 1
+        },
+        "client": {
+          "description": "The OIDC client it plays through, as the server knows it from the access token.",
+          "type": "string",
+          "minLength": 1
+        },
+        "style": {
+          "description": "How its client draws the world. Absent when its session declared none.",
+          "$ref": "common.schema.json#/$defs/style"
         },
         "at": {
           "$ref": "common.schema.json#/$defs/tile"

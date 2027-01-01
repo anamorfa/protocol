@@ -1,5 +1,5 @@
 {
-  "api_v": "0.20",
+  "api_v": "0.21",
   "type": "snapshot",
   "seq": 12,
   "payload": {
@@ -90,27 +90,32 @@
         [
           3,
           2,
-          "ground"
+          "ground",
+          0
         ],
         [
           4,
           2,
-          "ground"
+          "ground",
+          0
         ],
         [
           5,
           2,
-          "ground"
+          "ground",
+          1
         ],
         [
           5,
           3,
-          "water"
+          "water",
+          0
         ],
         [
           4,
           4,
-          "ground"
+          "ground",
+          0
         ]
       ],
       "entities": [
@@ -156,6 +161,7 @@
         {
           "entity": "scribe_0b44e1d9a2f3",
           "name": "Ilúria",
+          "client": "client-ascii",
           "at": [
             3,
             2

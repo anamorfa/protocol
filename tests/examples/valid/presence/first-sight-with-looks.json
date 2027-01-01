@@ -3,6 +3,7 @@
     {
       "entity": "scribe_0b44e1d9a2f3",
       "name": "Ilúria",
+      "client": "client-ascii",
       "at": [
         12,
         7

@@ -10,7 +10,10 @@
       "description": "Opens or resumes the character where it is, a fight in progress included. Its map and sets belong to it (see POST /characters).",
       "type": "object",
       "required": ["character_id"],
-      "properties": { "character_id": { "$ref": "common.schema.json#/$defs/uuid" } },
+      "properties": {
+        "character_id": { "$ref": "common.schema.json#/$defs/uuid" },
+        "style": { "description": "Optional. How this client draws the world; the other Scribes see it.", "$ref": "common.schema.json#/$defs/style" }
+      },
       "additionalProperties": false
     },
     {
@@ -20,6 +23,7 @@
       "required": ["encounter"],
       "properties": {
         "encounter": { "enum": ["rift_trial", "rift_first_steps", "rift_echoes"] },
+        "style": { "description": "Optional. How this client draws the world.", "$ref": "common.schema.json#/$defs/style" },
         "sets": {
           "description": "Optional. The gear sets the Scribe prepares; the first one is active. Defaults to the starting loadout. A training Scribe has no inventory: each main hand names its essence, form and grip, and the server makes a basic weapon of it.",
           "$ref": "#/$defs/sets"
